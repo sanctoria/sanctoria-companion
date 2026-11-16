@@ -1,0 +1,20 @@
+Starter site images: license notes
+==================================
+
+The photos in starter-sites/church, nonprofit and restaurant were generated with an
+AI image model for Sanctoria and then resized and compressed for this plugin. The
+images for business, portfolio and shop were created for this plugin as well (the portfolio
+and shop photos are shared with the Sanctoria Companion Pro starters, made the same way). They show no
+real, identifiable people, no real brands or logos and no real buildings or places
+that could be recognised. Thumbnails (thumbnail.jpg) are screenshots of the starter sites.
+
+The team photos used on some pages come from the plugin's section library
+(assets/library/img in Sanctoria Companion) and are covered by the same terms.
+
+License: these images are distributed with the plugin under the GNU General Public
+License v2 or later, like the rest of the plugin. You may use them on sites built
+with the plugin. Replace them with your own photos before publishing a real site.
+
+Starter site text is original placeholder copy written for Sanctoria. Names,
+prices, hours, addresses (Example Street), phone numbers (555-01xx) and email
+addresses (example.com) are samples, not real details.

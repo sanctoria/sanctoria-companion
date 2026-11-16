@@ -1,0 +1,59 @@
+/* Sanctoria mega menus and menu icons. Logical properties only (RTL-safe). */
+.menu-item-icon { flex: none; height: 1.1em; margin-inline-end: 0.45em; vertical-align: -0.15em; width: 1.1em; }
+.main-navigation .menu-item-has-icon > a,
+.mobile-navigation .menu-item-has-icon > a { align-items: center; display: flex; }
+.menu-item-text { display: flex; flex-direction: column; min-width: 0; }
+.menu-item-has-icon > a:has(.menu-item-description) { align-items: flex-start; }
+.menu-item-has-icon > a:has(.menu-item-description) .menu-item-icon { margin-top: 0.2em; }
+.mobile-navigation .menu-item-description { display: none; }
+.menu-item-description { display: block; font-size: var(--wp--preset--font-size--x-small); font-weight: 400; line-height: 1.4; margin-top: 0.15rem; opacity: 0.72; }
+.mega-cols-2 { --mega-cols: 2; }
+.mega-cols-3 { --mega-cols: 3; }
+.mega-cols-4 { --mega-cols: 4; }
+.mega-cols-5 { --mega-cols: 5; }
+.mega-cols-6 { --mega-cols: 6; }
+
+@media (min-width: 901px) {
+	.main-navigation li.menu-item-mega { position: static; }
+	.main-navigation .menu-item-mega > .sub-menu {
+		gap: 1.25rem 2rem;
+		grid-template-columns: var(--mega-template-columns, repeat(var(--mega-cols, 4), minmax(0, 1fr)));
+		inset-inline: var(--wp--preset--spacing--30);
+		margin-inline: auto;
+		max-width: var(--mega-max-width, var(--wp--style--global--wide-size, 1200px));
+		padding: 1.5rem 1.75rem;
+		top: 100%;
+	}
+	.main-navigation .menu-item-mega.mega-width-full > .sub-menu { border-radius: 0; inset-inline: 0; max-width: none; }
+	/* Hover bridge below the item so the pointer can travel down to the panel
+	   (the panel stacks above it, so it never blocks clicks inside the panel). */
+	.main-navigation .menu-item-mega > a { position: relative; }
+	.main-navigation .menu-item-mega:hover > a::after { content: ""; height: 2.5rem; inset-inline: -1rem; position: absolute; top: 100%; }
+	.no-js .main-navigation li.menu-item-mega:hover > .sub-menu,
+	.no-js .main-navigation li.menu-item-mega:focus-within > .sub-menu,
+	.main-navigation li.menu-item-mega.is-open > .sub-menu { display: grid; }
+	.main-navigation .menu-item-mega > .sub-menu > li { align-items: stretch; display: block; width: auto; }
+	.main-navigation .menu-item-mega > .sub-menu > li > a {
+		font-size: var(--wp--preset--font-size--x-small);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		padding: 0.35em 0.5em;
+		text-transform: uppercase;
+	}
+	.main-navigation .menu-item-mega > .sub-menu > li > a[href="#"] { cursor: default; pointer-events: none; }
+	.main-navigation .menu-item-mega > .sub-menu > li > .submenu-toggle { display: none; }
+	.main-navigation .menu-item-mega .sub-menu .sub-menu {
+		border: 0;
+		box-shadow: none;
+		display: block;
+		min-width: 0;
+		padding: 0;
+		position: static;
+	}
+	.main-navigation .menu-item-mega .sub-menu .sub-menu a { font-weight: 500; padding: 0.4em 0.5em; }
+	.main-navigation .menu-item-mega .sub-menu .sub-menu a:hover { background: rgba(127, 127, 127, 0.1); text-decoration: none; }
+	.main-navigation .menu-item-mega .menu-item-description { max-width: 32ch; }
+}
+@media (hover: hover) and (min-width: 901px) {
+	.main-navigation li.menu-item-mega:hover > .sub-menu { display: grid; }
+}

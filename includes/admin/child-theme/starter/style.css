@@ -1,0 +1,24 @@
+/*
+Theme Name: Sanctoria Child
+Theme URI: https://sanctoria.com/sanctoria-theme/
+Author: Sanctoria
+Author URI: https://sanctoria.com/
+Description: A starter child theme for Sanctoria. Activate it instead of Sanctoria when you want to add your own CSS or PHP: your changes live here and are kept when Sanctoria updates. Everything else (Customizer settings, menus, widgets, Elementor designs) keeps working as before.
+Template: sanctoria
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sanctoria-child
+*/
+
+/*
+ * Your CSS goes below this line. It loads after Sanctoria's own styles, so a
+ * rule here wins over the same rule in the parent theme. For example:
+ *
+ * .site-title { letter-spacing: 0; }
+ *
+ * Tip: colors, fonts and widths are easier to change in Appearance > Customize.
+ */

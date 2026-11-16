@@ -1,0 +1,42 @@
+.sce-icon-list {
+	--sce-il-gap: .65em;
+	--sce-il-size: 1.15em;
+	--sce-il-icon: var(--sce-secondary);
+	--sce-il-line: var(--sce-line);
+	--sce-il-justify: flex-start;
+	display: flex;
+	flex-direction: column;
+	gap: var(--sce-il-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.sce-icon-list--inline { flex-flow: row wrap; align-items: center; justify-content: var(--sce-il-justify); column-gap: calc(var(--sce-il-gap) * 2.2); }
+.sce-icon-list--list { align-items: var(--sce-il-justify); }
+.sce-icon-list__item { margin: 0; }
+.sce-icon-list__item > a,
+.sce-icon-list__item { display: flex; align-items: flex-start; gap: .6em; }
+.sce-icon-list__item > a { color: inherit; text-decoration: none; }
+.sce-icon-list__item > a:hover .sce-icon-list__text,
+.sce-icon-list__item > a:focus-visible .sce-icon-list__text { text-decoration: underline; text-underline-offset: .18em; }
+.sce-icon-list__icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--sce-il-size);
+	height: var(--sce-il-size);
+	margin-top: .15em;
+	box-sizing: content-box;
+	color: var(--sce-il-icon);
+	font-size: var(--sce-il-size);
+	line-height: 1;
+}
+.sce-icon-list__icon svg { width: 1em; height: 1em; fill: currentColor; }
+.sce-icon-list__icon svg[fill="none"], .sce-icon-list__icon .sc-svg-icon { fill: none; stroke: currentColor; }
+.sce-icon-list.has-divider.sce-icon-list--list .sce-icon-list__item:not(:last-child) { padding-bottom: var(--sce-il-gap); border-bottom: 1px solid var(--sce-il-line); }
+.sce-icon-list.has-divider.sce-icon-list--list { gap: var(--sce-il-gap); }
+.sce-icon-list.has-divider.sce-icon-list--inline .sce-icon-list__item:not(:last-child) { padding-inline-end: calc(var(--sce-il-gap) * 2.2); border-inline-end: 1px solid var(--sce-il-line); }
+.sce-icon-list.has-divider.sce-icon-list--inline { column-gap: 0; }
+.sce-icon-list.has-divider.sce-icon-list--inline .sce-icon-list__item:not(:first-child) { padding-inline-start: calc(var(--sce-il-gap) * 2.2); }
+@media (forced-colors: active) { .sce-icon-list__icon { color: CanvasText; } }

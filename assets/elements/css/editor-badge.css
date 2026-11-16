@@ -1,0 +1,18 @@
+/* Small Sanctoria mark on Sanctoria Elements in the Elementor panel.
+   Not loaded when white label is on. */
+.elementor-element .sce-icon::after {
+	content: "S";
+	position: absolute;
+	top: 5px;
+	inset-inline-start: 5px;
+	display: grid;
+	place-items: center;
+	width: 14px;
+	height: 14px;
+	border-radius: 4px;
+	background: #1b2a4a;
+	color: #e2c47c;
+	font: 700 9px/1 Georgia, "Times New Roman", serif;
+	letter-spacing: 0;
+}
+.elementor-element:hover .sce-icon::after { background: #0f1a30; }

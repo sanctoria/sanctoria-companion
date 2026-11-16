@@ -1,0 +1,409 @@
+[
+ {
+  "id": "hero-image-center",
+  "title": "Hero: centered on a photo",
+  "category": "hero",
+  "tags": [
+   "banner",
+   "header",
+   "image",
+   "welcome"
+  ]
+ },
+ {
+  "id": "hero-split-image",
+  "title": "Hero: text with image",
+  "category": "hero",
+  "tags": [
+   "banner",
+   "header",
+   "split",
+   "two columns"
+  ]
+ },
+ {
+  "id": "hero-soft-rating",
+  "title": "Hero: soft with rating",
+  "category": "hero",
+  "tags": [
+   "banner",
+   "reviews",
+   "stars",
+   "trust"
+  ]
+ },
+ {
+  "id": "hero-full-image-start",
+  "title": "Hero: full photo, text left",
+  "category": "hero",
+  "tags": [
+   "banner",
+   "image",
+   "cover",
+   "left"
+  ]
+ },
+ {
+  "id": "hero-animated-headline",
+  "title": "Hero: animated headline",
+  "category": "hero",
+  "tags": [
+   "banner",
+   "animation",
+   "typing",
+   "minimal"
+  ]
+ },
+ {
+  "id": "about-image-text",
+  "title": "About: image and story",
+  "category": "about",
+  "tags": [
+   "story",
+   "history",
+   "split"
+  ]
+ },
+ {
+  "id": "about-checklist",
+  "title": "About: text with checklist",
+  "category": "about",
+  "tags": [
+   "values",
+   "list",
+   "checks"
+  ]
+ },
+ {
+  "id": "about-timeline",
+  "title": "About: milestones timeline",
+  "category": "about",
+  "tags": [
+   "history",
+   "timeline",
+   "milestones"
+  ]
+ },
+ {
+  "id": "about-values",
+  "title": "About: three values",
+  "category": "about",
+  "tags": [
+   "mission",
+   "values",
+   "cards"
+  ]
+ },
+ {
+  "id": "features-info-boxes",
+  "title": "Features: three info boxes",
+  "category": "features",
+  "tags": [
+   "services",
+   "icons",
+   "cards"
+  ]
+ },
+ {
+  "id": "features-icon-grid",
+  "title": "Features: four icons",
+  "category": "features",
+  "tags": [
+   "icons",
+   "grid",
+   "benefits"
+  ]
+ },
+ {
+  "id": "features-image-cards",
+  "title": "Features: image cards",
+  "category": "features",
+  "tags": [
+   "services",
+   "images",
+   "cards"
+  ]
+ },
+ {
+  "id": "features-split-list",
+  "title": "Features: image with feature list",
+  "category": "features",
+  "tags": [
+   "split",
+   "list",
+   "benefits"
+  ]
+ },
+ {
+  "id": "features-tabs",
+  "title": "Features: tabs",
+  "category": "features",
+  "tags": [
+   "tabs",
+   "programs",
+   "groups"
+  ]
+ },
+ {
+  "id": "cta-primary",
+  "title": "Call to action: primary",
+  "category": "cta",
+  "tags": [
+   "banner",
+   "button",
+   "signup"
+  ]
+ },
+ {
+  "id": "cta-dark-band",
+  "title": "Call to action: dark band",
+  "category": "cta",
+  "tags": [
+   "banner",
+   "dark",
+   "contact"
+  ]
+ },
+ {
+  "id": "cta-accent-center",
+  "title": "Call to action: centered accent",
+  "category": "cta",
+  "tags": [
+   "banner",
+   "accent",
+   "volunteer"
+  ]
+ },
+ {
+  "id": "cta-image",
+  "title": "Call to action: on a photo",
+  "category": "cta",
+  "tags": [
+   "banner",
+   "image",
+   "event"
+  ]
+ },
+ {
+  "id": "testimonials-grid",
+  "title": "Testimonials: three cards",
+  "category": "testimonials",
+  "tags": [
+   "reviews",
+   "quotes",
+   "cards"
+  ]
+ },
+ {
+  "id": "testimonials-quote",
+  "title": "Testimonials: one big quote",
+  "category": "testimonials",
+  "tags": [
+   "quote",
+   "review",
+   "centered"
+  ]
+ },
+ {
+  "id": "team-three",
+  "title": "Team: three people",
+  "category": "team",
+  "tags": [
+   "staff",
+   "people",
+   "clergy"
+  ]
+ },
+ {
+  "id": "team-four-side",
+  "title": "Team: four, side by side",
+  "category": "team",
+  "tags": [
+   "staff",
+   "people",
+   "compact"
+  ]
+ },
+ {
+  "id": "stats-dark-counters",
+  "title": "Numbers: counters on dark",
+  "category": "stats",
+  "tags": [
+   "counter",
+   "numbers",
+   "impact"
+  ]
+ },
+ {
+  "id": "stats-split",
+  "title": "Numbers: text with counters",
+  "category": "stats",
+  "tags": [
+   "counter",
+   "about",
+   "split"
+  ]
+ },
+ {
+  "id": "stats-progress",
+  "title": "Numbers: progress bars",
+  "category": "stats",
+  "tags": [
+   "skills",
+   "progress",
+   "goals"
+  ]
+ },
+ {
+  "id": "pricing-three-plans",
+  "title": "Pricing: three plans",
+  "category": "pricing",
+  "tags": [
+   "plans",
+   "prices",
+   "packages"
+  ]
+ },
+ {
+  "id": "faq-accordion",
+  "title": "FAQ: accordion with schema",
+  "category": "faq",
+  "tags": [
+   "questions",
+   "accordion",
+   "help"
+  ]
+ },
+ {
+  "id": "faq-two-column",
+  "title": "FAQ: two columns",
+  "category": "faq",
+  "tags": [
+   "questions",
+   "split",
+   "contact"
+  ]
+ },
+ {
+  "id": "contact-map-details",
+  "title": "Contact: map and details",
+  "category": "contact",
+  "tags": [
+   "map",
+   "address",
+   "directions"
+  ]
+ },
+ {
+  "id": "contact-cards",
+  "title": "Contact: three contact cards",
+  "category": "contact",
+  "tags": [
+   "phone",
+   "email",
+   "social"
+  ]
+ },
+ {
+  "id": "contact-notice-hours",
+  "title": "Contact: notice and office hours",
+  "category": "contact",
+  "tags": [
+   "alert",
+   "hours",
+   "office"
+  ]
+ },
+ {
+  "id": "gallery-grid",
+  "title": "Gallery: six photos",
+  "category": "gallery",
+  "tags": [
+   "photos",
+   "images",
+   "grid"
+  ]
+ },
+ {
+  "id": "gallery-before-after",
+  "title": "Gallery: before and after",
+  "category": "gallery",
+  "tags": [
+   "compare",
+   "renovation",
+   "slider"
+  ]
+ },
+ {
+  "id": "events-mass-times",
+  "title": "Mass times",
+  "category": "events",
+  "tags": [
+   "schedule",
+   "services",
+   "worship",
+   "church"
+  ]
+ },
+ {
+  "id": "events-upcoming",
+  "title": "Events: three upcoming",
+  "category": "events",
+  "tags": [
+   "calendar",
+   "dates",
+   "cards"
+  ]
+ },
+ {
+  "id": "giving-appeal",
+  "title": "Giving: appeal with progress",
+  "category": "giving",
+  "tags": [
+   "donate",
+   "fundraising",
+   "goal"
+  ]
+ },
+ {
+  "id": "giving-ways",
+  "title": "Giving: ways to give",
+  "category": "giving",
+  "tags": [
+   "donate",
+   "support",
+   "cards"
+  ]
+ },
+ {
+  "id": "newsletter-simple",
+  "title": "Newsletter: sign-up band",
+  "category": "newsletter",
+  "tags": [
+   "email",
+   "subscribe",
+   "updates"
+  ]
+ },
+ {
+  "id": "notice-announcement",
+  "title": "Notice: announcement",
+  "category": "other",
+  "tags": [
+   "alert",
+   "notice",
+   "banner",
+   "news"
+  ]
+ },
+ {
+  "id": "page-header-breadcrumbs",
+  "title": "Page header with breadcrumbs",
+  "category": "other",
+  "tags": [
+   "title",
+   "breadcrumbs",
+   "header"
+  ]
+ }
+]

@@ -1,0 +1,37 @@
+/* Sanctoria Animated Headline */
+.sce-headline { margin: 0; }
+.sce-headline__accent { color: var(--sce-primary); }
+/* Rotating words: every word shares one grid cell, so the width never jumps. */
+.sce-headline__words { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-block: .05em; }
+.sce-headline__word { grid-area: 1 / 1; white-space: nowrap; opacity: 0; visibility: hidden; text-align: start; }
+.sce-headline__word.is-active { opacity: 1; visibility: visible; }
+.sce-headline--fade .sce-headline__word { transition: opacity .5s var(--sce-ease), visibility .5s; }
+.sce-headline--slide .sce-headline__word { transform: translateY(100%); transition: transform .55s var(--sce-ease), opacity .55s var(--sce-ease), visibility .55s; }
+.sce-headline--slide .sce-headline__word.is-active { transform: none; }
+.sce-headline--slide .sce-headline__word.is-leaving { transform: translateY(-100%); }
+.sce-headline--flip .sce-headline__words { perspective: 600px; overflow: visible; }
+.sce-headline--flip .sce-headline__word { transform: rotateX(-90deg); transform-origin: 50% 50% -0.5em; transition: transform .6s var(--sce-ease), opacity .6s, visibility .6s; backface-visibility: hidden; }
+.sce-headline--flip .sce-headline__word.is-active { transform: none; }
+.sce-headline--flip .sce-headline__word.is-leaving { transform: rotateX(90deg); }
+.sce-headline--type .sce-headline__word.is-active { animation: sce-type 1s steps(18, end) both; }
+.sce-headline--type .sce-headline__words::after { content: ""; grid-area: 1 / 1; justify-self: end; width: 2px; margin-inline-end: -4px; background: currentColor; animation: sce-caret 1s steps(1) infinite; }
+.sce-headline--type.is-done .sce-headline__words::after { display: none; }
+@keyframes sce-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+[dir="rtl"] .sce-headline--type .sce-headline__word.is-active { animation-name: sce-type-rtl; }
+@keyframes sce-type-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sce-caret { 50% { opacity: 0; } }
+/* Highlight shapes */
+.sce-headline__mark { position: relative; display: inline-block; z-index: 0; }
+.sce-headline__shape { position: absolute; z-index: -1; left: -4%; width: 108%; top: -10%; height: 120%; overflow: visible; pointer-events: none; }
+.sce-headline__shape path { fill: none; stroke: var(--sce-accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.sce-headline--shape-circle .sce-headline__shape { left: -10%; width: 120%; top: -25%; height: 150%; }
+.sce-reveal-ready .sce-headline__mark .sce-headline__shape path { transition: stroke-dashoffset 1.1s var(--sce-ease) .2s; }
+.sce-reveal-ready .sce-headline__mark:not(.is-visible) .sce-headline__shape path { stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) {
+	.sce-headline__word, .sce-headline__word.is-active, .sce-headline__word.is-leaving { transition: none !important; animation: none !important; transform: none !important; }
+	.sce-headline--type .sce-headline__words::after { display: none; }
+	.sce-reveal-ready .sce-headline__mark .sce-headline__shape path { transition: none; stroke-dashoffset: 0; }
+}
+@media (forced-colors: active) {
+	.sce-headline__shape path { stroke: Highlight; }
+}

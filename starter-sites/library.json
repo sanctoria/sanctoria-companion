@@ -1,0 +1,120 @@
+{
+	"version": 1,
+	"sites": [
+		{
+			"id": "business",
+			"title": "Business",
+			"description": "A consulting or small business site with services, process, FAQ, team and contact pages.",
+			"categories": [
+				"business"
+			],
+			"tags": [
+				"Business",
+				"Consulting",
+				"Services"
+			],
+			"thumbnail": "business/thumbnail.jpg",
+			"preview_url": "https://demo-business.sanctoria.com/",
+			"required_plugins": [
+				"elementor"
+			],
+			"pro": false
+		},
+		{
+			"id": "portfolio",
+			"title": "Portfolio",
+			"description": "A design studio portfolio: full-width project hero, filterable project grid with lightbox, case-study pages, studio and contact pages.",
+			"categories": [
+				"creative"
+			],
+			"tags": [
+				"Portfolio",
+				"Creative",
+				"Designer"
+			],
+			"thumbnail": "portfolio/thumbnail.jpg",
+			"preview_url": "https://demo-portfolio.sanctoria.com/",
+			"required_plugins": [
+				"elementor"
+			],
+			"pro": false
+		},
+		{
+			"id": "shop",
+			"title": "Shop",
+			"description": "A modern store: campaign hero, trust row, collection tiles, product grids with quick view, wishlist and side cart, sale countdown, FAQ and about page.",
+			"categories": [
+				"shop"
+			],
+			"tags": [
+				"Shop",
+				"WooCommerce",
+				"Products"
+			],
+			"thumbnail": "shop/thumbnail.jpg",
+			"preview_url": "https://demo-shop.sanctoria.com/",
+			"required_plugins": [
+				"elementor",
+				"woocommerce"
+			],
+			"pro": false
+		},
+		{
+			"id": "church",
+			"title": "Church and Parish",
+			"description": "A parish or church site with Mass and service times, sacraments, a news page, staff and a visitor guide.",
+			"categories": [
+				"community"
+			],
+			"tags": [
+				"Church",
+				"Parish",
+				"Catholic"
+			],
+			"thumbnail": "church/thumbnail.jpg",
+			"preview_url": "",
+			"required_plugins": [
+				"elementor"
+			],
+			"pro": false
+		},
+		{
+			"id": "nonprofit",
+			"title": "Nonprofit",
+			"description": "A charity or nonprofit site with programmes, donate and volunteer pages, a news page and a transparency section.",
+			"categories": [
+				"community"
+			],
+			"tags": [
+				"Nonprofit",
+				"Charity",
+				"Donations"
+			],
+			"thumbnail": "nonprofit/thumbnail.jpg",
+			"preview_url": "",
+			"required_plugins": [
+				"elementor"
+			],
+			"pro": false
+		},
+		{
+			"id": "restaurant",
+			"title": "Restaurant",
+			"description": "A restaurant or cafe site with a tabbed menu, opening hours, reservations and an about page.",
+			"categories": [
+				"food"
+			],
+			"tags": [
+				"Restaurant",
+				"Cafe",
+				"Food"
+			],
+			"thumbnail": "restaurant/thumbnail.jpg",
+			"preview_url": "",
+			"required_plugins": [
+				"elementor"
+			],
+			"pro": false
+		}
+	]
+}

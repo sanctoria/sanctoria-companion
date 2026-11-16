@@ -1,0 +1,19 @@
+/* Sanctoria Breadcrumbs */
+.sce-breadcrumbs { --sce-crumb-gap: .5em; --sce-sep-color: var(--sce-muted); font-size: .95em; }
+.sce-breadcrumbs__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sce-crumb-gap); margin: 0; padding: 0; list-style: none; }
+.sce-breadcrumbs__item { display: inline-flex; align-items: center; gap: var(--sce-crumb-gap); }
+.sce-breadcrumbs__item + .sce-breadcrumbs__item::before { color: var(--sce-sep-color); content: "/"; }
+.sce-breadcrumbs--chevron .sce-breadcrumbs__item + .sce-breadcrumbs__item::before {
+	content: "";
+	width: .55em;
+	height: .55em;
+	border-block-start: 1.5px solid var(--sce-sep-color);
+	border-inline-end: 1.5px solid var(--sce-sep-color);
+	transform: rotate(45deg);
+}
+[dir="rtl"] .sce-breadcrumbs--chevron .sce-breadcrumbs__item + .sce-breadcrumbs__item::before { transform: rotate(-45deg); }
+.sce-breadcrumbs--dot .sce-breadcrumbs__item + .sce-breadcrumbs__item::before { content: "\00B7"; font-weight: 700; }
+.sce-breadcrumbs--line .sce-breadcrumbs__item + .sce-breadcrumbs__item::before { content: "|"; }
+.sce-breadcrumbs a { color: var(--sce-primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sce-breadcrumbs a:hover { text-decoration-thickness: 2px; }
+.sce-breadcrumbs__current { color: var(--sce-text); }

@@ -1,0 +1,18 @@
+/* Sanctoria Library button in the editor's "add section" areas (preview frame only). */
+.elementor-add-section-area-button.sce-library-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	background-color: #1b2a4a;
+	color: #e2c47c;
+}
+.elementor-add-section-area-button.sce-library-button svg { width: 18px; height: 18px; }
+.elementor-add-section-area-button.sce-library-button:hover,
+.elementor-add-section-area-button.sce-library-button:focus-visible { background-color: #0f1a30; color: #f0d79a; }
+.elementor-add-section-area-button.sce-library-button:focus-visible { outline: 2px solid #2f6fdb; outline-offset: 2px; }
+.elementor-add-section-area-button.sce-library-button--plain { background-color: #515962; color: #fff; }
+.elementor-add-section-area-button.sce-library-button--plain svg { fill: currentColor; width: 16px; height: 16px; }
+.elementor-add-section-area-button.sce-library-button--plain:hover,
+.elementor-add-section-area-button.sce-library-button--plain:focus-visible { background-color: #3f444b; color: #fff; }

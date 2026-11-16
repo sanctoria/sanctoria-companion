@@ -1,0 +1,4431 @@
+# Copyright (C) 2026 Sanctoria
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sanctoria Companion 0.11.7\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sanctoria-companion\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-16T01:14:13+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sanctoria-companion\n"
+
+#. Plugin Name of the plugin
+#. translators: %s: version.
+#: sanctoria-companion.php
+#: includes/admin/system-status.php:34
+msgid "Sanctoria Companion"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: sanctoria-companion.php
+msgid "https://sanctoria.com/"
+msgstr ""
+
+#. Description of the plugin
+#: sanctoria-companion.php
+msgid "Companion for the Sanctoria theme: a Sanctoria admin menu with dashboard and system status, one-click Elementor starter sites, recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands."
+msgstr ""
+
+#. Author of the plugin
+#: sanctoria-companion.php
+#: includes/helpers.php:37
+msgid "Sanctoria"
+msgstr ""
+
+#: includes/admin/ajax.php:17
+msgid "You are not allowed to import starter sites."
+msgstr ""
+
+#: includes/admin/ajax.php:20
+msgid "Your session expired. Reload the page and try again."
+msgstr ""
+
+#. translators: 1: posts, 2: terms, 3: menus.
+#: includes/admin/ajax.php:55
+#, php-format
+msgid "Removed %1$d items, %2$d categories and %3$d menus."
+msgstr ""
+
+#: includes/admin/child-theme.php:20
+#: includes/admin/child-theme.php:67
+#: includes/admin/child-theme.php:81
+msgid "Child Theme"
+msgstr ""
+
+#: includes/admin/child-theme.php:88
+msgid "Do you need a child theme?"
+msgstr ""
+
+#: includes/admin/child-theme.php:89
+msgid "Most sites do not. Colors, fonts, layouts, the header and the footer are all changed in the Customizer, in Header & Footer, or in Elementor. Those settings are stored in the database and are kept when the theme is updated. You only need a child theme if you want to add your own CSS or PHP files that should survive those updates."
+msgstr ""
+
+#: includes/admin/child-theme.php:90
+msgid "A child theme is a small extra theme that uses Sanctoria underneath. WordPress loads your files from the child, and everything else from Sanctoria. After it is created, this site will switch to the child automatically and will look the same as it does now: your Customizer settings, menus and widgets are copied over."
+msgstr ""
+
+#. translators: %s: active child theme name.
+#: includes/admin/child-theme.php:95
+#, php-format
+msgid "This site is already using the child theme “%s”. You can still create another child, but only one can be active at a time."
+msgstr ""
+
+#: includes/admin/child-theme.php:102
+msgid "Create a child theme"
+msgstr ""
+
+#: includes/admin/child-theme.php:108
+#: includes/admin/post-type-builder.php:261
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:72
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:216
+msgid "Name"
+msgstr ""
+
+#: includes/admin/child-theme.php:111
+msgid "Shown under Appearance > Themes. A folder name is generated from this."
+msgstr ""
+
+#: includes/admin/child-theme.php:115
+msgid "Screenshot (optional)"
+msgstr ""
+
+#: includes/admin/child-theme.php:120
+msgid "Choose a screenshot"
+msgstr ""
+
+#: includes/admin/child-theme.php:120
+msgid "Choose image"
+msgstr ""
+
+#: includes/admin/child-theme.php:121
+#: includes/admin/post-type-builder.php:315
+#: includes/modules/post-types/post-types.php:687
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/child-theme.php:123
+msgid "Used on the Themes screen. If you skip this, a default image is used."
+msgstr ""
+
+#: includes/admin/child-theme.php:127
+msgid "Create and activate child theme"
+msgstr ""
+
+#: includes/admin/child-theme.php:132
+msgid "Or download the ready-made starter"
+msgstr ""
+
+#: includes/admin/child-theme.php:133
+msgid "Prefer to install it yourself? Download Sanctoria Child as a zip, then go to Appearance > Themes > Add New > Upload Theme."
+msgstr ""
+
+#: includes/admin/child-theme.php:137
+msgid "Download Sanctoria Child zip"
+msgstr ""
+
+#: includes/admin/child-theme.php:180
+msgid "Please enter a longer name."
+msgstr ""
+
+#: includes/admin/child-theme.php:191
+msgid "A child theme with this name already exists. Choose a different name."
+msgstr ""
+
+#: includes/admin/child-theme.php:231
+msgid "You are not allowed to create a child theme."
+msgstr ""
+
+#: includes/admin/child-theme.php:235
+msgid "Activate the Sanctoria theme first."
+msgstr ""
+
+#: includes/admin/child-theme.php:241
+msgid "Please enter a name for the child theme."
+msgstr ""
+
+#: includes/admin/child-theme.php:259
+msgid "Could not create the theme folder. Check that WordPress can write to wp-content/themes."
+msgstr ""
+
+#. translators: %s: parent brand name.
+#: includes/admin/child-theme.php:270
+#, php-format
+msgid "A child theme of %s. Add your own CSS and PHP here so they are kept when the parent theme is updated."
+msgstr ""
+
+#: includes/admin/child-theme.php:302
+msgid "Could not write the child theme files."
+msgstr ""
+
+#. translators: %s: child theme name.
+#: includes/admin/child-theme.php:330
+#, php-format
+msgid "“%s” is now the active theme. Your Customizer settings, menus and widgets were copied across, so the site should look the same. Add your own CSS in the child’s style.css, or PHP in functions.php."
+msgstr ""
+
+#: includes/admin/child-theme.php:340
+msgid "You are not allowed to download this file."
+msgstr ""
+
+#: includes/admin/child-theme.php:346
+msgid "The starter child theme is missing from this plugin."
+msgstr ""
+
+#: includes/admin/child-theme.php:350
+msgid "This server cannot build a zip file (the ZipArchive PHP extension is not available)."
+msgstr ""
+
+#: includes/admin/child-theme.php:356
+msgid "Could not create the zip file."
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:96
+msgid "Plugin"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:97
+msgid "Source"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:98
+msgid "Version"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:99
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:100
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: count.
+#: includes/admin/class-sanctoria-companion-plugins-table.php:112
+#, php-format
+msgctxt "plugins"
+msgid "All <span class=\"count\">(%s)</span>"
+msgid_plural "All <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: count.
+#: includes/admin/class-sanctoria-companion-plugins-table.php:114
+#, php-format
+msgctxt "plugins"
+msgid "To Install <span class=\"count\">(%s)</span>"
+msgid_plural "To Install <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: count.
+#: includes/admin/class-sanctoria-companion-plugins-table.php:116
+#, php-format
+msgctxt "plugins"
+msgid "Update Available <span class=\"count\">(%s)</span>"
+msgid_plural "Update Available <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: count.
+#: includes/admin/class-sanctoria-companion-plugins-table.php:118
+#, php-format
+msgctxt "plugins"
+msgid "Active <span class=\"count\">(%s)</span>"
+msgid_plural "Active <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:152
+#: includes/admin/class-sanctoria-companion-plugins-table.php:271
+#: assets/js/templates.js:113
+msgid "Install"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:155
+#: includes/admin/class-sanctoria-companion-plugins-table.php:273
+#: assets/js/templates.js:113
+msgid "Activate"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:158
+#: includes/admin/class-sanctoria-companion-plugins-table.php:275
+msgid "Update"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/admin/class-sanctoria-companion-plugins-table.php:177
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:193
+#: includes/admin/dashboard.php:198
+#: includes/admin/header-footer.php:127
+#: includes/admin/header-footer.php:185
+#: includes/admin/templates.php:94
+#: includes/admin/templates.php:115
+#: includes/admin/templates.php:130
+#: includes/admin/white-label-teaser.php:45
+#: includes/library.php:229
+#: includes/mega-menu.php:131
+#: includes/modules/sections/sections.php:211
+#: includes/modules/sections/sections.php:223
+msgid "Pro"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:196
+msgid "Required for templates"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:209
+msgid "WordPress.org"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:212
+msgid "Premium"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:214
+msgid "Theme author"
+msgstr ""
+
+#. translators: %s: version.
+#: includes/admin/class-sanctoria-companion-plugins-table.php:232
+#, php-format
+msgid "%s available"
+msgstr ""
+
+#. translators: %s: version.
+#: includes/admin/class-sanctoria-companion-plugins-table.php:237
+#, php-format
+msgid "Latest: %s"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:250
+#: assets/js/templates.js:86
+msgid "Active"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:251
+msgid "Update available"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:252
+#: assets/js/templates.js:86
+msgid "Installed, not active"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:253
+#: assets/js/templates.js:86
+msgid "Not installed"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:254
+msgid "Coming soon"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:255
+msgid "Premium add-on"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:279
+#: includes/header-footer/builder.php:173
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:128
+msgid "Learn more"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:279
+#: includes/admin/templates.php:109
+#: includes/admin/templates.php:135
+#: includes/header-footer/render.php:380
+#: includes/header-footer/render.php:409
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:305
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:288
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/admin/class-sanctoria-companion-plugins-table.php:290
+msgid "Nothing here. All recommended plugins in this view are taken care of."
+msgstr ""
+
+#: includes/admin/dashboard.php:20
+#: includes/admin/dashboard.php:115
+msgid "Welcome"
+msgstr ""
+
+#: includes/admin/dashboard.php:25
+msgid "Modules"
+msgstr ""
+
+#: includes/admin/dashboard.php:70
+msgid "Dashboard sections"
+msgstr ""
+
+#: includes/admin/dashboard.php:96
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:213
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:153
+msgid "Colors"
+msgstr ""
+
+#: includes/admin/dashboard.php:97
+msgid "Typography"
+msgstr ""
+
+#: includes/admin/dashboard.php:98
+msgid "Layout and sidebars"
+msgstr ""
+
+#: includes/admin/dashboard.php:99
+#: includes/admin/header-footer.php:136
+msgid "Header"
+msgstr ""
+
+#: includes/admin/dashboard.php:100
+#: includes/admin/header-footer.php:137
+#: includes/header-footer/render.php:455
+msgid "Footer"
+msgstr ""
+
+#: includes/admin/dashboard.php:101
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:258
+#: includes/modules/sections/sections.php:101
+msgid "Blog"
+msgstr ""
+
+#: includes/admin/dashboard.php:102
+msgid "Buttons"
+msgstr ""
+
+#: includes/admin/dashboard.php:103
+msgid "Dark mode"
+msgstr ""
+
+#: includes/admin/dashboard.php:104
+msgid "Logo and site title"
+msgstr ""
+
+#: includes/admin/dashboard.php:107
+msgid "Shop layout"
+msgstr ""
+
+#. translators: %s: theme version.
+#: includes/admin/dashboard.php:118
+#, php-format
+msgid "Welcome to Sanctoria %s"
+msgstr ""
+
+#: includes/admin/dashboard.php:122
+msgid "Start from a pre-made website, or set your colors, fonts and layout in the Customizer and build pages with blocks or Elementor."
+msgstr ""
+
+#: includes/admin/dashboard.php:125
+msgid "Browse pre-made templates"
+msgstr ""
+
+#: includes/admin/dashboard.php:127
+msgid "Open Theme Options"
+msgstr ""
+
+#: includes/admin/dashboard.php:132
+msgid "Getting started"
+msgstr ""
+
+#: includes/admin/dashboard.php:134
+msgid "Import a starter site, or start from scratch"
+msgstr ""
+
+#: includes/admin/dashboard.php:135
+msgid "Upload your logo and set the site title"
+msgstr ""
+
+#: includes/admin/dashboard.php:136
+msgid "Choose your brand colors and fonts"
+msgstr ""
+
+#: includes/admin/dashboard.php:137
+msgid "Create a menu and assign it to Primary Menu"
+msgstr ""
+
+#: includes/admin/dashboard.php:138
+msgid "Choose your front page"
+msgstr ""
+
+#. translators: %s: starter site name.
+#: includes/admin/dashboard.php:144
+#, php-format
+msgid "Imported starter site: %s."
+msgstr ""
+
+#: includes/admin/dashboard.php:150
+msgid "Customize"
+msgstr ""
+
+#: includes/admin/dashboard.php:158
+msgid "System status"
+msgstr ""
+
+#: includes/admin/dashboard.php:160
+msgid "Full system status"
+msgstr ""
+
+#: includes/admin/dashboard.php:181
+msgid "Modules saved."
+msgstr ""
+
+#: includes/admin/dashboard.php:187
+msgid "Turn off what you do not use. Disabled modules load no code."
+msgstr ""
+
+#: includes/admin/dashboard.php:203
+msgid "Save modules"
+msgstr ""
+
+#: includes/admin/header-footer.php:20
+msgid "Header & Footer"
+msgstr ""
+
+#: includes/admin/header-footer.php:40
+msgid "Separate mobile header layout"
+msgstr ""
+
+#: includes/admin/header-footer.php:41
+msgid "Headers and footers built with Elementor, shown by conditions (pages, posts, archives, shop, specific IDs)"
+msgstr ""
+
+#: includes/admin/header-footer.php:42
+msgid "Per-page header and footer choice"
+msgstr ""
+
+#: includes/admin/header-footer.php:43
+msgid "Account, widget area, off-canvas button and Elementor template elements"
+msgstr ""
+
+#: includes/admin/header-footer.php:44
+msgid "Sticky effects: shrink, color change, hide on scroll down, logo swap"
+msgstr ""
+
+#: includes/admin/header-footer.php:45
+msgid "Full-screen off-canvas menu with extra content"
+msgstr ""
+
+#: includes/admin/header-footer.php:46
+msgid "Mega menus with images, custom widths and Elementor template content"
+msgstr ""
+
+#: includes/admin/header-footer.php:47
+msgid "Single, archive, search and 404 templates with Site Builder widgets"
+msgstr ""
+
+#: includes/admin/header-footer.php:48
+msgid "One-page effects: section snapping, dot navigation, scroll progress, back to top"
+msgstr ""
+
+#: includes/admin/header-footer.php:91
+msgid "Top row"
+msgstr ""
+
+#: includes/admin/header-footer.php:92
+msgid "Main row"
+msgstr ""
+
+#: includes/admin/header-footer.php:93
+msgid "Bottom row"
+msgstr ""
+
+#: includes/admin/header-footer.php:96
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:155
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:108
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:167
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:146
+msgid "Start"
+msgstr ""
+
+#: includes/admin/header-footer.php:97
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:413
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:112
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:147
+msgid "Center"
+msgstr ""
+
+#: includes/admin/header-footer.php:98
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:156
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:116
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:175
+msgid "End"
+msgstr ""
+
+#: includes/admin/header-footer.php:99
+msgid "Column 1"
+msgstr ""
+
+#: includes/admin/header-footer.php:100
+msgid "Column 2"
+msgstr ""
+
+#: includes/admin/header-footer.php:101
+msgid "Column 3"
+msgstr ""
+
+#: includes/admin/header-footer.php:102
+msgid "Column 4"
+msgstr ""
+
+#: includes/admin/header-footer.php:104
+msgid "Add element"
+msgstr ""
+
+#. translators: %s: zone name, e.g. "Main row, End".
+#: includes/admin/header-footer.php:106
+#, php-format
+msgid "Add element to %s"
+msgstr ""
+
+#: includes/admin/header-footer.php:107
+msgid "Every element is already placed."
+msgstr ""
+
+#: includes/admin/header-footer.php:108
+msgid "Settings"
+msgstr ""
+
+#. translators: %s: element name.
+#. translators: %s: row name.
+#: includes/admin/header-footer.php:110
+#: includes/admin/header-footer.php:114
+#, php-format
+msgid "%s settings"
+msgstr ""
+
+#. translators: %s: element name.
+#: includes/admin/header-footer.php:112
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: includes/admin/header-footer.php:115
+#: includes/admin/templates.php:146
+#: includes/modules/post-types/portfolio-single.php:165
+#: includes/modules/sections/sections.php:214
+#: assets/js/templates.js:181
+msgid "Close"
+msgstr ""
+
+#: includes/admin/header-footer.php:116
+msgid "Done"
+msgstr ""
+
+#. translators: 1: element name, 2: zone name.
+#: includes/admin/header-footer.php:118
+#, php-format
+msgid "%1$s moved to %2$s."
+msgstr ""
+
+#. translators: 1: element name, 2: zone name.
+#: includes/admin/header-footer.php:120
+#, php-format
+msgid "%1$s added to %2$s."
+msgstr ""
+
+#. translators: %s: element name.
+#: includes/admin/header-footer.php:122
+#, php-format
+msgid "%s removed."
+msgstr ""
+
+#: includes/admin/header-footer.php:123
+msgid "Drag to move, or focus an element and use the left and right arrow keys."
+msgstr ""
+
+#: includes/admin/header-footer.php:124
+msgid "Locked: activate your Sanctoria Pro license to edit. It keeps showing on your site."
+msgstr ""
+
+#: includes/admin/header-footer.php:125
+msgid "This layout is locked until a Pro license is activated. If one is saved, it keeps showing on your site."
+msgstr ""
+
+#: includes/admin/header-footer.php:126
+msgid "Activate license"
+msgstr ""
+
+#: includes/admin/header-footer.php:128
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:99
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:110
+msgid "Network"
+msgstr ""
+
+#: includes/admin/header-footer.php:129
+msgid "Link, email or phone"
+msgstr ""
+
+#: includes/admin/header-footer.php:130
+msgid "Add link"
+msgstr ""
+
+#: includes/admin/header-footer.php:131
+msgid "Remove link"
+msgstr ""
+
+#: includes/admin/header-footer.php:132
+msgid "You have unsaved changes."
+msgstr ""
+
+#: includes/admin/header-footer.php:133
+msgid "On phones, menus move into the slide-in menu (opened by a menu button added to the main row), the center zone stays, and buttons hide on small screens."
+msgstr ""
+
+#: includes/admin/header-footer.php:134
+msgid "Drop elements here"
+msgstr ""
+
+#: includes/admin/header-footer.php:135
+msgid "Area"
+msgstr ""
+
+#: includes/admin/header-footer.php:138
+msgid "Use this builder for the site header"
+msgstr ""
+
+#: includes/admin/header-footer.php:139
+msgid "Use this builder for the site footer"
+msgstr ""
+
+#: includes/admin/header-footer.php:140
+msgid "On: visitors see this layout"
+msgstr ""
+
+#: includes/admin/header-footer.php:141
+msgid "Off: Theme Options layout is used"
+msgstr ""
+
+#: includes/admin/header-footer.php:142
+msgid "Layout for"
+msgstr ""
+
+#: includes/admin/header-footer.php:143
+msgid "Leave the phone layout empty to use the desktop layout on phones too."
+msgstr ""
+
+#: includes/admin/header-footer.php:161
+msgid "Header & Footer Builder"
+msgstr ""
+
+#: includes/admin/header-footer.php:164
+msgid "Header and footer saved."
+msgstr ""
+
+#: includes/admin/header-footer.php:167
+msgid "Header and footer reset to the defaults."
+msgstr ""
+
+#: includes/admin/header-footer.php:170
+msgid "Build the site header and footer from rows and elements. While the builder is off for an area, the header or footer from Theme Options is used."
+msgstr ""
+
+#: includes/admin/header-footer.php:176
+msgid "The builder needs JavaScript."
+msgstr ""
+
+#: includes/admin/header-footer.php:179
+msgid "Save header & footer"
+msgstr ""
+
+#: includes/admin/header-footer.php:180
+#: includes/admin/templates.php:68
+#: includes/admin/templates.php:170
+msgid "View site"
+msgstr ""
+
+#: includes/admin/header-footer.php:185
+msgid "More with Sanctoria Pro"
+msgstr ""
+
+#: includes/admin/header-footer.php:191
+msgid "See what Pro adds"
+msgstr ""
+
+#: includes/admin/header-footer.php:196
+msgid "Live preview"
+msgstr ""
+
+#: includes/admin/header-footer.php:197
+msgid "Updates as you edit. Visitors see changes only after you save."
+msgstr ""
+
+#: includes/admin/header-footer.php:198
+msgid "Preview width"
+msgstr ""
+
+#: includes/admin/header-footer.php:199
+#: includes/header-footer/builder.php:49
+msgid "Desktop"
+msgstr ""
+
+#: includes/admin/header-footer.php:200
+#: includes/header-footer/social-icons.php:36
+msgid "Phone"
+msgstr ""
+
+#: includes/admin/header-footer.php:203
+msgid "Site preview"
+msgstr ""
+
+#: includes/admin/header-footer.php:212
+msgid "Reset the header and footer layouts to the defaults?"
+msgstr ""
+
+#: includes/admin/header-footer.php:212
+msgid "Reset layouts to defaults"
+msgstr ""
+
+#: includes/admin/header-footer.php:223
+#: includes/admin/header-footer.php:238
+msgid "You are not allowed to change the header and footer."
+msgstr ""
+
+#: includes/admin/icons-manager.php:27
+#: includes/admin/icons-manager.php:47
+#: includes/admin/icons-manager.php:147
+#: includes/admin/post-type-builder.php:67
+#: includes/admin/post-type-builder.php:145
+#: includes/admin/recommended-plugins.php:260
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/admin/icons-manager.php:166
+#: includes/admin/post-type-builder.php:181
+#: includes/admin/recommended-plugins.php:366
+msgid "You are not allowed to view this page."
+msgstr ""
+
+#: includes/admin/icons-manager.php:175
+msgid "Icon sets saved."
+msgstr ""
+
+#: includes/admin/icons-manager.php:176
+msgid "Icon set deleted."
+msgstr ""
+
+#: includes/admin/icons-manager.php:177
+msgid "Please give the icon set a name."
+msgstr ""
+
+#: includes/admin/icons-manager.php:178
+msgid "Please choose one or more SVG files."
+msgstr ""
+
+#: includes/admin/icons-manager.php:179
+msgid "The uploads folder is not writable."
+msgstr ""
+
+#: includes/admin/icons-manager.php:180
+msgid "None of the files were valid SVG icons."
+msgstr ""
+
+#. translators: 1: number of icons added, 2: number of files skipped.
+#: includes/admin/icons-manager.php:182
+#, php-format
+msgid "%1$d icons added, %2$d files skipped (not SVG or unsafe)."
+msgstr ""
+
+#: includes/admin/icons-manager.php:186
+#: includes/admin/menu.php:59
+msgid "Icons Manager"
+msgstr ""
+
+#: includes/admin/icons-manager.php:190
+msgid "Enabled icon sets appear as tabs in the Elementor icon library (Icon, Icon Box, Icon List, Button and more). Icons are printed as inline SVG on your site, so they add no font files or extra requests."
+msgstr ""
+
+#: includes/admin/icons-manager.php:192
+msgid "Elementor is not active. Icon sets are kept and will show up in Elementor once it is activated."
+msgstr ""
+
+#. translators: %d: number of icons.
+#: includes/admin/icons-manager.php:208
+#, php-format
+msgid "%d icon"
+msgid_plural "%d icons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/icons-manager.php:210
+msgid "Uploaded"
+msgstr ""
+
+#: includes/admin/icons-manager.php:210
+msgid "Included"
+msgstr ""
+
+#. translators: %s: icon set name.
+#: includes/admin/icons-manager.php:220
+#, php-format
+msgid "Enable %s"
+msgstr ""
+
+#: includes/admin/icons-manager.php:231
+msgid "Delete set"
+msgstr ""
+
+#: includes/admin/icons-manager.php:236
+msgid "Save icon sets"
+msgstr ""
+
+#: includes/admin/icons-manager.php:241
+msgid "Delete this icon set? Elementor widgets that use its icons will show no icon until you pick a new one."
+msgstr ""
+
+#: includes/admin/icons-manager.php:251
+msgid "Upload an icon set"
+msgstr ""
+
+#: includes/admin/icons-manager.php:252
+msgid "Choose one or more SVG files. Each file becomes one icon named after the file. Files are cleaned before saving: scripts, styles, links and anything else that is not plain drawing is removed. Uploading to an existing set name adds to it. Single-color icons work best; they take the color you pick in Elementor."
+msgstr ""
+
+#: includes/admin/icons-manager.php:257
+msgid "Set name"
+msgstr ""
+
+#: includes/admin/icons-manager.php:261
+msgid "SVG files"
+msgstr ""
+
+#: includes/admin/icons-manager.php:264
+msgid "Upload icons"
+msgstr ""
+
+#: includes/admin/menu.php:31
+#: includes/admin/menu.php:147
+#: includes/admin/menu.php:158
+#: includes/admin/menu.php:161
+msgid "Dashboard"
+msgstr ""
+
+#: includes/admin/menu.php:38
+msgid "Theme Options"
+msgstr ""
+
+#: includes/admin/menu.php:45
+msgid "Pre-made Templates"
+msgstr ""
+
+#: includes/admin/menu.php:52
+#: includes/admin/recommended-plugins.php:375
+msgid "Recommended Plugins"
+msgstr ""
+
+#: includes/admin/menu.php:66
+#: includes/admin/post-type-builder.php:192
+msgid "Post Type Builder"
+msgstr ""
+
+#: includes/admin/menu.php:73
+#: includes/admin/system-status.php:132
+msgid "System Status"
+msgstr ""
+
+#. translators: %s: version.
+#: includes/admin/menu.php:234
+#, php-format
+msgid "Companion %s"
+msgstr ""
+
+#: includes/admin/menu.php:249
+msgid "The Sanctoria theme is not active, so theme options and starter sites are hidden."
+msgstr ""
+
+#: includes/admin/menu.php:251
+msgid "Go to Themes"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:50
+msgid "The key must start with a letter and use only lowercase letters, numbers, dashes and underscores."
+msgstr ""
+
+#. translators: %d: maximum length.
+#: includes/admin/post-type-builder.php:54
+#, php-format
+msgid "The key can be at most %d characters long."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:57
+msgid "That key is reserved or already used by WordPress, the theme or another plugin. Please choose another."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:99
+msgid "Please fill in the singular and plural names."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:214
+msgid "Saved. The new menu item appears in the admin menu."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:215
+msgid "Changes saved."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:216
+msgid "Removed. Its content is still in the database."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:217
+msgid "That item no longer exists."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:238
+msgid "Create your own content types (such as Events, Services or Recipes) and ways to group them (such as Event Types). They work with the block editor, Elementor and your theme’s archive templates. Removing one here never deletes its content."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:241
+msgid "Post types"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:241
+#: includes/admin/post-type-builder.php:367
+msgid "Add post type"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:241
+msgid "No custom post types yet."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:242
+msgid "Taxonomies"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:242
+#: includes/admin/post-type-builder.php:368
+msgid "Add taxonomy"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:242
+msgid "No custom taxonomies yet."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:262
+#: includes/admin/post-type-builder.php:390
+msgid "Key"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:263
+#: includes/admin/post-type-builder.php:397
+msgid "URL slug"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:264
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:61
+msgid "Items"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:264
+msgid "Used by"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:299
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:301
+msgid "View items"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:367
+msgid "Edit post type"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:368
+msgid "Edit taxonomy"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:373
+#: includes/admin/post-type-builder.php:460
+msgid "Back to Post Type Builder"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:382
+msgid "Singular name"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:383
+msgid "Event"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:383
+msgid "Event Type"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:386
+msgid "Plural name"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:387
+msgid "Events"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:387
+msgid "Event Types"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:393
+msgid "The key cannot be changed, because content is stored under it."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:393
+msgid "Internal name, e.g. event. Lowercase letters, numbers, dashes and underscores. It cannot be changed later."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:398
+msgid "Used in web addresses, e.g. events gives yoursite.com/events/. Defaults to the key."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:402
+msgid "Features"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:410
+msgid "Menu icon"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:419
+msgid "Use with"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:433
+msgid "Options"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:435
+msgid "Public (visible on the site)"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:436
+msgid "Use the block editor and REST API"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:437
+msgid "Hierarchical (items can have parents, like pages)"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:437
+msgid "Hierarchical (like categories; unchecked works like tags)"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:439
+msgid "Archive page listing all items"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:440
+msgid "Allow editing with Elementor"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:445
+msgid "Save changes"
+msgstr ""
+
+#. translators: %s: post type or taxonomy name.
+#: includes/admin/post-type-builder.php:465
+#, php-format
+msgid "Remove “%s”?"
+msgstr ""
+
+#. translators: %s: number of items.
+#: includes/admin/post-type-builder.php:472
+#, php-format
+msgid "This post type has %s item."
+msgid_plural "This post type has %s items."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of terms.
+#: includes/admin/post-type-builder.php:475
+#, php-format
+msgid "This taxonomy has %s term."
+msgid_plural "This taxonomy has %s terms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/post-type-builder.php:479
+msgid "Nothing is deleted."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:479
+msgid "The content stays in your database, but it disappears from the admin menu and its pages on your site stop working (they show “not found”). Menus or Elementor widgets that link to it will have broken links. To bring everything back, add a new one with exactly the same key."
+msgstr ""
+
+#: includes/admin/post-type-builder.php:486
+msgid "Remove, keep content"
+msgstr ""
+
+#: includes/admin/post-type-builder.php:487
+#: includes/admin/templates.php:168
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:26
+msgid "Custom login page design: logo, colors, background and layout for wp-login.php."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:33
+msgid "Coming soon and maintenance mode pages while you build or update your site."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:40
+msgid "Host Google Fonts locally and scan your site for privacy-relevant external requests."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:47
+msgid "Premium add-on for Porta."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:54
+msgid "Premium add-on for Veila."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:61
+msgid "Premium add-on for Sigla."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:68
+msgid "Drag-and-drop page builder. Required for the pre-made templates."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:74
+msgid "Sell products online. Needed for the Shop template."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:79
+msgid "Simple, flexible contact forms (the free Elementor has no form widget)."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:84
+msgid "Search engine optimization: titles, meta descriptions and XML sitemaps."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:89
+msgid "Scheduled backups and one-click restores."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:94
+msgid "Makes sure emails from your site (forms, orders) actually arrive."
+msgstr ""
+
+#. translators: 1: plugin name, 2: error.
+#: includes/admin/recommended-plugins.php:307
+#: includes/admin/recommended-plugins.php:316
+#, php-format
+msgid "%1$s could not be installed: %2$s"
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:315
+msgid "WordPress could not write to the plugins folder. Please install it from Plugins > Add New."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/admin/recommended-plugins.php:320
+#, php-format
+msgid "%s installed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: error.
+#: includes/admin/recommended-plugins.php:328
+#, php-format
+msgid "%1$s could not be activated: %2$s"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/admin/recommended-plugins.php:332
+#, php-format
+msgid "%s activated."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:343
+msgid "The update could not be completed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: error.
+#: includes/admin/recommended-plugins.php:345
+#, php-format
+msgid "%1$s could not be updated: %2$s"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/admin/recommended-plugins.php:352
+#, php-format
+msgid "%s updated."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:356
+msgid "Nothing to do for the selected plugins."
+msgstr ""
+
+#: includes/admin/recommended-plugins.php:381
+msgid "Plugins that work well with this theme. Nothing here is required except Elementor for the pre-made templates. Install, activate or update several at once with the checkboxes and Bulk actions."
+msgstr ""
+
+#. translators: %s: child theme name.
+#: includes/admin/system-status.php:27
+#, php-format
+msgid "(child theme: %s)"
+msgstr ""
+
+#: includes/admin/system-status.php:29
+#: includes/admin/system-status.php:31
+#: includes/helpers.php:45
+msgid "Theme"
+msgstr ""
+
+#: includes/admin/system-status.php:29
+#: includes/admin/system-status.php:31
+msgid "Sanctoria theme"
+msgstr ""
+
+#: includes/admin/system-status.php:31
+#: includes/admin/system-status.php:45
+msgid "Not active"
+msgstr ""
+
+#. translators: %s: version.
+#: includes/admin/system-status.php:34
+msgid "Companion plugin"
+msgstr ""
+
+#. translators: %s: version.
+#: includes/admin/system-status.php:34
+#, php-format
+msgid "Active (%s)"
+msgstr ""
+
+#: includes/admin/system-status.php:36
+msgid "WordPress"
+msgstr ""
+
+#: includes/admin/system-status.php:37
+msgid "PHP"
+msgstr ""
+
+#: includes/admin/system-status.php:49
+msgid "Elementor Google Fonts"
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: includes/admin/system-status.php:56
+#: includes/admin/system-status.php:58
+#: includes/admin/system-status.php:60
+#: includes/modules.php:75
+msgid "Schema markup"
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: includes/admin/system-status.php:56
+#, php-format
+msgid "Off while %s is active, so schema is not doubled"
+msgstr ""
+
+#: includes/admin/system-status.php:58
+msgid "On (Organization, WebSite, BreadcrumbList, Article)"
+msgstr ""
+
+#: includes/admin/system-status.php:60
+msgid "Off"
+msgstr ""
+
+#: includes/admin/system-status.php:66
+msgid "PHP memory limit"
+msgstr ""
+
+#: includes/admin/system-status.php:66
+#: includes/admin/system-status.php:68
+msgid "No limit"
+msgstr ""
+
+#: includes/admin/system-status.php:68
+msgid "PHP time limit"
+msgstr ""
+
+#: includes/admin/system-status.php:69
+msgid "Max upload size"
+msgstr ""
+
+#: includes/admin/system-status.php:70
+msgid "Permalinks"
+msgstr ""
+
+#: includes/admin/system-status.php:70
+msgid "Pretty permalinks"
+msgstr ""
+
+#: includes/admin/system-status.php:70
+msgid "Plain (pretty permalinks recommended)"
+msgstr ""
+
+#: includes/admin/system-status.php:72
+msgid "Modules on"
+msgstr ""
+
+#: includes/admin/system-status.php:91
+msgid "Imported starter site"
+msgstr ""
+
+#: includes/admin/system-status.php:91
+msgid "(incomplete)"
+msgstr ""
+
+#: includes/admin/system-status.php:91
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:131
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:144
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:69
+#: assets/js/templates.js:121
+msgid "None"
+msgstr ""
+
+#: includes/admin/templates.php:50
+msgid "Pre-made Website Templates"
+msgstr ""
+
+#. translators: %s: starter site name.
+#: includes/admin/templates.php:62
+#, php-format
+msgid "The %s import did not finish. Remove what was imported, then try again."
+msgstr ""
+
+#. translators: %s: starter site name.
+#: includes/admin/templates.php:65
+#, php-format
+msgid "Imported starter site: %s. To import a different one, remove it first."
+msgstr ""
+
+#: includes/admin/templates.php:69
+msgid "Remove the imported pages, products, images, menu and widgets, and restore the settings the import changed? Content you created yourself is not touched."
+msgstr ""
+
+#: includes/admin/templates.php:69
+msgid "Remove imported demo"
+msgstr ""
+
+#: includes/admin/templates.php:75
+msgid "Filter templates"
+msgstr ""
+
+#: includes/admin/templates.php:81
+#: includes/admin/templates.php:82
+msgid "Search templates"
+msgstr ""
+
+#: includes/admin/templates.php:109
+msgid "Preview"
+msgstr ""
+
+#: includes/admin/templates.php:112
+msgid "No live preview for this starter"
+msgstr ""
+
+#: includes/admin/templates.php:112
+msgid "No preview"
+msgstr ""
+
+#: includes/admin/templates.php:118
+#: assets/js/templates.js:95
+msgid "Import"
+msgstr ""
+
+#: includes/admin/templates.php:131
+msgid "9 more starter sites with Sanctoria Pro"
+msgstr ""
+
+#: includes/admin/templates.php:132
+msgid "Agency, law firm, medical practice, real estate, fitness studio, wedding, photography, fashion shop and Catholic goods shop, built with the Pro widgets and sections."
+msgstr ""
+
+#: includes/admin/templates.php:135
+msgid "Learn about Pro"
+msgstr ""
+
+#: includes/admin/templates.php:140
+msgid "No templates match yet. More are on the way."
+msgstr ""
+
+#: includes/admin/templates.php:149
+msgid "Required plugins"
+msgstr ""
+
+#: includes/admin/templates.php:151
+msgid "What to import"
+msgstr ""
+
+#: includes/admin/templates.php:153
+msgid "Import options"
+msgstr ""
+
+#: includes/admin/templates.php:154
+msgid "Pages, images and sample content"
+msgstr ""
+
+#: includes/admin/templates.php:154
+msgid "(including sample products)"
+msgstr ""
+
+#: includes/admin/templates.php:155
+msgid "Customizer settings (colors, fonts, header and footer)"
+msgstr ""
+
+#: includes/admin/templates.php:156
+msgid "Elementor global colors and fonts (site kit)"
+msgstr ""
+
+#: includes/admin/templates.php:157
+msgid "Menu and footer widgets"
+msgstr ""
+
+#: includes/admin/templates.php:158
+msgid "Use the imported home page as the front page"
+msgstr ""
+
+#: includes/admin/templates.php:160
+msgid "Nothing you already have is deleted. Imported items are tagged so you can remove them later with one click."
+msgstr ""
+
+#: includes/admin/templates.php:163
+msgid "Import progress"
+msgstr ""
+
+#: includes/admin/templates.php:169
+msgid "Start import"
+msgstr ""
+
+#: includes/admin/white-label-teaser.php:24
+#: includes/admin/white-label-teaser.php:41
+#: includes/admin/white-label-teaser.php:46
+msgid "White Label"
+msgstr ""
+
+#: includes/admin/white-label-teaser.php:50
+msgid "Locked: included with Sanctoria Companion Pro."
+msgstr ""
+
+#: includes/admin/white-label-teaser.php:52
+msgid "For client sites, Pro can rename the theme and the Sanctoria plugins, swap the theme screenshot, set a custom author and description, and hide Sanctoria branding, notices and this screen. Your client still gets every feature; they just will not see the Sanctoria name."
+msgstr ""
+
+#: includes/admin/white-label-teaser.php:53
+msgid "White label is a Pro setting. Nothing on this screen can be changed until Sanctoria Companion Pro is installed and a license is activated."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:38
+msgid "Checking requirements"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:39
+msgid "Importing images"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:40
+msgid "Importing pages and content"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:41
+msgid "Applying Customizer settings"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:42
+msgid "Applying Elementor global colors and fonts"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:43
+msgid "Adding widgets and menus"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:44
+msgid "Finishing up"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:127
+msgid "This starter site cannot be loaded."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:131
+msgid "The starter site data is missing or invalid."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:159
+msgid "Unknown starter site."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:162
+msgid "Unknown import step."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:172
+msgid "The import was not started. Please start again."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:219
+msgid "Activate the Sanctoria theme before importing a starter site."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:222
+msgid "This starter site needs an active Pro license."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/class-sanctoria-companion-importer.php:227
+#, php-format
+msgid "%s must be installed and active."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:232
+msgid "A starter site is already imported. Remove it first, then import another one."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:255
+msgid "Requirements met."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:280
+#: includes/class-sanctoria-companion-importer.php:402
+msgid "Skipped (content not selected)."
+msgstr ""
+
+#. translators: %d: number of images.
+#: includes/class-sanctoria-companion-importer.php:337
+#, php-format
+msgid "%d image imported."
+msgid_plural "%d images imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-sanctoria-companion-importer.php:408
+msgid "Content already imported."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:443
+msgid "WooCommerce is not active, so products were skipped."
+msgstr ""
+
+#. translators: %d: number of pages.
+#: includes/class-sanctoria-companion-importer.php:560
+#, php-format
+msgid "%d page imported."
+msgid_plural "%d pages imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-sanctoria-companion-importer.php:743
+#: includes/class-sanctoria-companion-importer.php:807
+#: includes/class-sanctoria-companion-importer.php:876
+msgid "Skipped."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:749
+msgid "Settings already applied."
+msgstr ""
+
+#. translators: %d: number of settings.
+#: includes/class-sanctoria-companion-importer.php:758
+#, php-format
+msgid "%d setting applied."
+msgid_plural "%d settings applied."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-sanctoria-companion-importer.php:813
+msgid "Global settings already applied."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:825
+msgid "The Elementor kit could not be found."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:845
+msgid "Global colors and fonts applied."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:908
+msgid "Widgets added to empty footer areas; areas that already had widgets were left as they were."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:908
+msgid "Footer widgets added."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:932
+msgid "Menu created and set as the primary menu."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:946
+msgid "Header and footer builder layout applied."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:950
+msgid "Nothing to add."
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:1012
+#: includes/modules/post-types/portfolio-single.php:97
+#: includes/modules/post-types/post-types.php:25
+msgid "Portfolio"
+msgstr ""
+
+#: includes/class-sanctoria-companion-importer.php:1117
+msgid "Import complete."
+msgstr ""
+
+#: includes/elementor.php:55
+msgid "Theme fonts"
+msgstr ""
+
+#: includes/elementor.php:55
+msgid "Sanctoria (bundled)"
+msgstr ""
+
+#: includes/elementor.php:134
+msgid "Loaded from Google (turned on in Elementor > Settings > Advanced)"
+msgstr ""
+
+#: includes/elementor.php:135
+msgid "Off (set in Elementor > Settings > Advanced)"
+msgstr ""
+
+#: includes/elementor.php:138
+msgid "Off by default (Sanctoria Companion). Turn on in Elementor > Settings > Advanced if you need Google Fonts."
+msgstr ""
+
+#: includes/elementor.php:140
+msgid "Loaded from Google (Elementor default; Sanctoria default turned off by a filter)"
+msgstr ""
+
+#: includes/header-footer/builder.php:57
+msgid "All screens"
+msgstr ""
+
+#: includes/header-footer/builder.php:88
+msgid "Same tab"
+msgstr ""
+
+#: includes/header-footer/builder.php:89
+msgid "New tab"
+msgstr ""
+
+#: includes/header-footer/builder.php:92
+msgid "Filled"
+msgstr ""
+
+#: includes/header-footer/builder.php:93
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:176
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:159
+msgid "Outline"
+msgstr ""
+
+#: includes/header-footer/builder.php:94
+msgid "Text link"
+msgstr ""
+
+#: includes/header-footer/builder.php:100
+msgid "Logo / site title"
+msgstr ""
+
+#: includes/header-footer/builder.php:103
+msgid "Uses the logo and site title from Appearance > Customize > Site Identity."
+msgstr ""
+
+#: includes/header-footer/builder.php:107
+msgid "Logo height (px)"
+msgstr ""
+
+#: includes/header-footer/builder.php:114
+msgid "Show tagline"
+msgstr ""
+
+#: includes/header-footer/builder.php:121
+msgid "Primary menu"
+msgstr ""
+
+#: includes/header-footer/builder.php:124
+msgid "The menu assigned to the Primary location. On phones it moves into the off-canvas menu."
+msgstr ""
+
+#: includes/header-footer/builder.php:129
+msgid "Secondary menu"
+msgstr ""
+
+#: includes/header-footer/builder.php:132
+msgid "The menu assigned to the Secondary location (handy for a top bar). One level deep."
+msgstr ""
+
+#: includes/header-footer/builder.php:137
+#: includes/header-footer/render.php:348
+msgid "Search"
+msgstr ""
+
+#: includes/header-footer/builder.php:143
+#: includes/header-footer/builder.php:188
+#: includes/header-footer/builder.php:219
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:170
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:89
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:156
+msgid "Style"
+msgstr ""
+
+#: includes/header-footer/builder.php:146
+msgid "Icon that opens a search field"
+msgstr ""
+
+#: includes/header-footer/builder.php:147
+msgid "Search field"
+msgstr ""
+
+#: includes/header-footer/builder.php:155
+msgid "Cart"
+msgstr ""
+
+#: includes/header-footer/builder.php:158
+msgid "WooCommerce cart with a live item count and the mini-cart panel."
+msgstr ""
+
+#. translators: %d: button number.
+#: includes/header-footer/builder.php:166
+#, php-format
+msgid "Button %d"
+msgstr ""
+
+#: includes/header-footer/builder.php:172
+#: includes/header-footer/builder.php:285
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:124
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:270
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:82
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:210
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:77
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:230
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:117
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:246
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:202
+msgid "Text"
+msgstr ""
+
+#: includes/header-footer/builder.php:173
+msgid "Get in touch"
+msgstr ""
+
+#: includes/header-footer/builder.php:177
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:142
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:95
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:135
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:249
+msgid "Link"
+msgstr ""
+
+#: includes/header-footer/builder.php:182
+msgid "Open in"
+msgstr ""
+
+#: includes/header-footer/builder.php:197
+msgid "Social icons"
+msgstr ""
+
+#: includes/header-footer/builder.php:200
+msgid "One set of links, usable in the header and the footer."
+msgstr ""
+
+#: includes/header-footer/builder.php:204
+msgid "Links"
+msgstr ""
+
+#: includes/header-footer/builder.php:222
+msgid "Icons only"
+msgstr ""
+
+#: includes/header-footer/builder.php:223
+msgid "Circles"
+msgstr ""
+
+#. translators: %d: block number.
+#: includes/header-footer/builder.php:237
+#, php-format
+msgid "Text / HTML %d"
+msgstr ""
+
+#: includes/header-footer/builder.php:240
+msgid "Text with basic HTML and shortcodes, for a phone number, a notice or an address."
+msgstr ""
+
+#: includes/header-footer/builder.php:244
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:91
+msgid "Content"
+msgstr ""
+
+#: includes/header-footer/builder.php:245
+msgid "A short line about your business, with an address or opening hours."
+msgstr ""
+
+#: includes/header-footer/builder.php:245
+msgid "Call us: (555) 010-0000"
+msgstr ""
+
+#: includes/header-footer/builder.php:253
+msgid "Dark mode switch"
+msgstr ""
+
+#: includes/header-footer/builder.php:256
+msgid "Shows when Theme Options > Dark mode is set to \"Toggle in header\"."
+msgstr ""
+
+#: includes/header-footer/builder.php:261
+msgid "Footer menu"
+msgstr ""
+
+#: includes/header-footer/builder.php:264
+msgid "The menu assigned to the Footer location. One level deep."
+msgstr ""
+
+#: includes/header-footer/builder.php:268
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:125
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:124
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:130
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:148
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:141
+msgid "Layout"
+msgstr ""
+
+#: includes/header-footer/builder.php:271
+msgid "In a row"
+msgstr ""
+
+#: includes/header-footer/builder.php:272
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:129
+msgid "Stacked"
+msgstr ""
+
+#: includes/header-footer/builder.php:279
+msgid "Copyright"
+msgstr ""
+
+#: includes/header-footer/builder.php:287
+msgid "Use {year} for the current year and {site} for the site name."
+msgstr ""
+
+#: includes/header-footer/builder.php:329
+msgid "Minimum height (px, 0 = auto)"
+msgstr ""
+
+#: includes/header-footer/builder.php:336
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:202
+msgid "Width"
+msgstr ""
+
+#: includes/header-footer/builder.php:339
+msgid "Contained"
+msgstr ""
+
+#: includes/header-footer/builder.php:340
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:148
+msgid "Full width"
+msgstr ""
+
+#: includes/header-footer/builder.php:345
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:229
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:251
+msgid "Background"
+msgstr ""
+
+#: includes/header-footer/builder.php:350
+msgid "Text and links"
+msgstr ""
+
+#: includes/header-footer/builder.php:355
+msgid "Hide on phones"
+msgstr ""
+
+#: includes/header-footer/builder.php:364
+#: includes/mega-menu.php:102
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:136
+msgid "Columns"
+msgstr ""
+
+#: includes/header-footer/render.php:17
+msgid "Secondary Menu (header builder)"
+msgstr ""
+
+#: includes/header-footer/render.php:270
+msgid "Menu"
+msgstr ""
+
+#: includes/header-footer/render.php:317
+msgid "Secondary"
+msgstr ""
+
+#: includes/header-footer/render.php:317
+msgid "Primary"
+msgstr ""
+
+#: includes/header-footer/render.php:418
+msgid "Social media"
+msgstr ""
+
+#: includes/header-footer/social-icons.php:35
+msgid "Email"
+msgstr ""
+
+#: includes/header-footer/social-icons.php:37
+msgid "Website"
+msgstr ""
+
+#: includes/icons.php:53
+msgid "Line Icons"
+msgstr ""
+
+#: includes/icons.php:53
+msgid "Sanctoria Line"
+msgstr ""
+
+#: includes/library.php:223
+#: includes/modules/sections/sections.php:209
+msgid "All"
+msgstr ""
+
+#: includes/library.php:224
+msgid "Business"
+msgstr ""
+
+#: includes/library.php:225
+msgid "Creative"
+msgstr ""
+
+#: includes/library.php:226
+msgid "Church & nonprofit"
+msgstr ""
+
+#: includes/library.php:227
+msgid "Food & events"
+msgstr ""
+
+#: includes/library.php:228
+#: includes/modules/sections/sections.php:104
+msgid "Shop"
+msgstr ""
+
+#: includes/mega-menu.php:93
+msgid "Mega menu and icon"
+msgstr ""
+
+#: includes/mega-menu.php:93
+msgid "Sanctoria: mega menu and icon"
+msgstr ""
+
+#: includes/mega-menu.php:97
+msgid "Show this item's submenu as a mega menu (top-level items only)"
+msgstr ""
+
+#: includes/mega-menu.php:109
+msgid "Second-level items become column headings; their sub-items are the links."
+msgstr ""
+
+#: includes/mega-menu.php:113
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:138
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:151
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:106
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:192
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:87
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:73
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:86
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:84
+msgid "Icon"
+msgstr ""
+
+#: includes/mega-menu.php:116
+msgid "Start typing to pick from the Icons Manager sets, for example line:phone."
+msgstr ""
+
+#: includes/mega-menu.php:131
+msgid "Sanctoria Pro adds images, column widths, full or custom panel widths and Elementor templates as mega menu content."
+msgstr ""
+
+#: includes/modules.php:59
+msgid "Post Types"
+msgstr ""
+
+#: includes/modules.php:60
+msgid "Portfolio (with Portfolio Categories), Team and Testimonials content types, with archive pages, Elementor support and [sanctoria_portfolio], [sanctoria_team] and [sanctoria_testimonials] shortcodes."
+msgstr ""
+
+#: includes/modules.php:63
+msgid "Shop: side cart, quick view, filters and wishlist"
+msgstr ""
+
+#: includes/modules.php:64
+msgid "WooCommerce cart drawer that opens from the header cart and after adding a product, a quick view window on product cards, category, price and in-stock filters on shop pages, a wishlist with a wishlist page and a distraction-free checkout. No page reloads, no jQuery. Runs only when WooCommerce is active."
+msgstr ""
+
+#: includes/modules.php:67
+msgid "Elementor widgets"
+msgstr ""
+
+#: includes/modules.php:68
+msgid "Free widgets in the Sanctoria Elements panel group: Breadcrumbs, Tabs, Accordion (with FAQ schema), Progress Bar, Timeline, Animated Headline, Before/After, Icon List, Info Box, Call to Action, Counter, Social Icons, Team Member, Alert, Map (OpenStreetMap, loads only on click) and Star Rating. Accessible, no jQuery, and each loads its files only on pages that use it. Runs only when Elementor is active."
+msgstr ""
+
+#: includes/modules.php:71
+#: includes/modules/sections/sections.php:204
+#: includes/modules/sections/sections.php:205
+msgid "Section library"
+msgstr ""
+
+#: includes/modules.php:72
+msgid "A library button in the Elementor editor with ready-made sections (heroes, features, testimonials, pricing, FAQ, contact, Mass times, giving and more) that you add with one click and edit like any other section. Bundled with the plugin; nothing is downloaded from outside your site. Runs only when Elementor is active."
+msgstr ""
+
+#: includes/modules.php:76
+msgid "Adds Organization, WebSite, BreadcrumbList and Article structured data (JSON-LD) so search engines can understand the site. Automatically turned off on the front end when Yoast SEO, Rank Math, SEOPress, All in One SEO or The SEO Framework is active, so their markup is not doubled. Filters are available for developers."
+msgstr ""
+
+#: includes/modules.php:79
+msgid "Command line (WP-CLI)"
+msgstr ""
+
+#: includes/modules.php:80
+msgid "wp sanctoria commands to list, import and remove starter sites, export and import theme settings, and show status. Loaded only when WP-CLI runs."
+msgstr ""
+
+#: includes/modules.php:142
+msgid "You are not allowed to change modules."
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:167
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:161
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:199
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:93
+msgid "Color"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:176
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:260
+msgid "Hover color"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:189
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:204
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:104
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:160
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:178
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:151
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:185
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:189
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:133
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:185
+msgid "Alignment"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:200
+msgid "Bottom spacing"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:265
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:383
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:245
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:194
+msgid "Border radius"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:283
+msgid "Hover shadow"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:291
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:392
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:260
+msgid "Padding"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:301
+msgid "Margin"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:326
+msgid "Button"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:340
+msgid "Normal"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:341
+msgid "Hover"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:348
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:237
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:223
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:185
+msgid "Text color"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:356
+msgid "Background color"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:364
+msgid "Border color"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:409
+msgid "Left"
+msgstr ""
+
+#: includes/modules/elements/class-sanctoria-companion-widget-base.php:417
+msgid "Right"
+msgstr ""
+
+#: includes/modules/elements/loader.php:79
+msgid "Theme Elements"
+msgstr ""
+
+#: includes/modules/elements/loader.php:79
+msgid "Sanctoria Elements"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:36
+msgid "Accordion"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:36
+msgid "Sanctoria Accordion"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:66
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:172
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:114
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:267
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:107
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:245
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:75
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:84
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:195
+#: includes/post-type-builder.php:34
+msgid "Title"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:68
+msgid "A question people ask"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:75
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:173
+msgid "Answer"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:77
+msgid "A clear, short answer."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:84
+msgid "Open on load"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:96
+msgid "How do I book?"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:97
+msgid "Use the form on our contact page or call us. We reply within one working day."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:101
+msgid "Can I change my booking?"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:102
+msgid "Yes, free of charge up to 48 hours before."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:105
+msgid "Do you offer group rates?"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:106
+msgid "Groups of six or more get 10% off."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:114
+msgid "One open at a time"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:122
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:153
+msgid "Title HTML tag"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:142
+msgid "Plus / minus"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:143
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:77
+msgid "Chevron"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:151
+msgid "Icon position"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:164
+msgid "Add FAQ schema"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:166
+msgid "Adds FAQPage structured data for search engines. Use it only for real questions and answers."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:171
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:186
+msgid "Item"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:34
+msgid "Notice Box"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:34
+msgid "Sanctoria Alert"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:71
+msgid "Info"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:72
+msgid "Success"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:73
+msgid "Warning"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:74
+msgid "Important"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:75
+msgid "Note"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:101
+msgid "Alert"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:105
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:123
+msgid "Type"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:116
+msgid "Christmas schedule"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:126
+msgid "The parish office is closed from December 24 to 26. Midnight Mass begins at 11:30 pm."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:134
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:126
+msgid "Link text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:160
+msgid "Custom icon"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:162
+msgid "Leave empty to use the icon of the chosen type."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:174
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:142
+msgid "Soft"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:175
+msgid "Solid"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:177
+msgid "Side bar"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:184
+msgid "Can be closed"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:192
+msgid "Remember when closed"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:195
+msgid "Stays closed for that visitor on this browser (saved in the browser only). Change the text to show it again."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:202
+msgid "Announce to screen readers"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:205
+msgid "Only for urgent messages: screen readers read it as soon as the page loads."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:220
+msgid "Main color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:222
+msgid "Overrides the color of the type."
+msgstr ""
+
+#. translators: %s: alert title.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:328
+#, php-format
+msgid "Close: %s"
+msgstr ""
+
+#. translators: %s: alert title.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:328
+msgid "Close message"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:51
+msgid "Animated Headline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:51
+msgid "Sanctoria Animated Headline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:85
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:212
+msgid "Headline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:93
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:110
+msgid "Rotating words"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:94
+msgid "Highlighted words"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:101
+msgid "Before text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:103
+msgid "We build websites that are"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:113
+msgid "One per line."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:120
+msgid "Highlighted text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:122
+msgid "remarkable"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:130
+msgid "After text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:139
+msgid "Animation"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:143
+msgid "Slide up"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:144
+msgid "Fade"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:145
+msgid "Typing"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:146
+msgid "Flip"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:154
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:167
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:87
+msgid "Shape"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:158
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:160
+msgid "Underline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:159
+msgid "Double underline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:160
+msgid "Wave"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:161
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:171
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:93
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:167
+msgid "Circle"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:162
+msgid "Strikethrough"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:163
+msgid "Cross out"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:171
+msgid "Time per word (ms)"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:183
+msgid "Loops"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:188
+msgid "The animation stops after this many cycles so it never distracts readers."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:195
+msgid "HTML tag"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:216
+msgid "Animated words"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:238
+msgid "Shape color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:247
+msgid "Shape thickness"
+msgstr ""
+
+#. translators: separator between alternative words read by screen readers.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:279
+msgctxt "word list separator"
+msgid ", "
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:36
+msgid "Before / After"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:36
+msgid "Sanctoria Before / After"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:70
+msgid "Images"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:72
+msgid "Before image"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:73
+msgid "After image"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:88
+msgid "Before label"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:90
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:218
+msgid "Before"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:96
+msgid "After label"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:98
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:219
+msgid "After"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:104
+msgid "Show labels"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:112
+msgid "Direction"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:116
+msgid "Side by side"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:117
+msgid "Top and bottom"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:124
+msgid "Starting position (%)"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:134
+msgid "Aspect ratio"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:154
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:143
+msgid "Divider"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:169
+msgid "Corner radius"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:176
+msgid "Labels"
+msgstr ""
+
+#. translators: 1: before label, 2: after label.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:235
+#, php-format
+msgid "Compare %1$s and %2$s"
+msgstr ""
+
+#. translators: 1: percent, 2: before label.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-before-after.php:238
+#, php-format
+msgid "%1$s%% %2$s"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:35
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:60
+msgid "Breadcrumbs"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:35
+msgid "Sanctoria Breadcrumbs"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:64
+msgid "Home label"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:66
+msgid "Home"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:67
+msgid "Leave empty to hide the home link."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:73
+msgid "Separator"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:78
+msgid "Slash"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:79
+msgid "Dot"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:80
+msgid "Line"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:87
+msgid "Show current page"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:95
+msgid "Add BreadcrumbList schema"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:98
+msgid "Skipped automatically when Yoast SEO or Rank Math is active (they add their own)."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:128
+msgid "Trail"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:141
+msgid "Current page color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:145
+msgid "Link color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:149
+msgid "Link hover color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:153
+msgid "Separator color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:170
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:237
+msgid "Spacing"
+msgstr ""
+
+#. translators: %s: search terms.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:263
+#, php-format
+msgid "Search results for \"%s\""
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:265
+msgid "Page not found"
+msgstr ""
+
+#. translators: %d: page number.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:272
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:300
+msgid "Breadcrumb"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:34
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:59
+msgid "Call to Action"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:34
+msgid "Sanctoria Call to Action"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:63
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:208
+msgid "Small label"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:72
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:209
+msgid "Heading"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:74
+msgid "Join us this Sunday"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:84
+msgid "Everyone is welcome. Find service times, parking and what to expect."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:89
+msgid "Plan your visit"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:95
+msgid "Button text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:95
+msgid "Second button text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:105
+msgid "Button link"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:105
+msgid "Second button link"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:115
+msgid "Heading tag"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:130
+msgid "Text beside buttons"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:137
+msgid "Color scheme"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:141
+msgid "Brand"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:143
+msgid "Dark"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:144
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:151
+msgid "Background image"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:178
+msgid "Banner"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:185
+msgid "Minimum height"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:200
+msgid "Overlay color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:212
+msgid "Second button"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:35
+msgid "Counter"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:35
+msgid "Sanctoria Counter"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:69
+msgid "Counters"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:74
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:187
+msgid "Number"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:82
+msgid "Before the number"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:89
+msgid "After the number"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:96
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:188
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:74
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:206
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:100
+msgid "Label"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:98
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:120
+msgid "Families served"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:124
+msgid "Volunteers"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:128
+msgid "Average rating"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:149
+msgid "Thousands separator"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:157
+msgid "Count up when scrolled into view"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:160
+msgid "Visitors who prefer reduced motion see the final numbers right away."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:166
+msgid "Duration (ms)"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:207
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:222
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:212
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:156
+msgid "Size"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:35
+msgid "Icon List"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:35
+msgid "Sanctoria Icon List"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:72
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:129
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:167
+msgid "List"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:79
+msgid "List item"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:103
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:198
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:204
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:242
+msgid "Icon color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:115
+msgid "Free shipping on orders over $50"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:116
+msgid "Blessed and packed by hand"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:117
+msgid "30-day returns, no questions asked"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:133
+msgid "Inline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:174
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:227
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:171
+msgid "Space between"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:189
+msgid "Divider color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:207
+msgid "Icon size"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:222
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:213
+msgid "Icon background"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:34
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:59
+msgid "Info Box"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:34
+msgid "Sanctoria Info Box"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:63
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:196
+msgid "Media"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:77
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:98
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:109
+msgid "Image"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:109
+msgid "Pastoral care"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:119
+msgid "Visits, prayer and a listening ear for anyone who needs it."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:143
+msgid "Make the whole box clickable"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:146
+msgid "The title becomes the link and its click area covers the box; screen readers hear one link."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:152
+msgid "Title tag"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:161
+msgid "Media position"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:171
+msgid "Top"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:244
+msgid "Box"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:35
+msgid "Location Map"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:35
+msgid "Sanctoria Map"
+msgstr ""
+
+#. translators: %s: place name.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:69
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:171
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:275
+msgid "Map"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:73
+msgid "Place name"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:75
+msgid "St. Mary Parish"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:83
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:119
+msgid "Address"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:86
+msgid "120 Church Street, Springfield"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:93
+msgid "Latitude"
+msgstr ""
+
+#. translators: %s: openstreetmap.org link.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:99
+#, php-format
+msgid "Find the place on %s, right-click it and choose \"Show address\" to copy the two numbers."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:107
+msgid "Longitude"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:115
+msgid "Zoom"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:129
+msgid "Load the map"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:133
+msgid "When the visitor clicks (privacy friendly)"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:134
+msgid "Right away"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:136
+msgid "The map comes from openstreetmap.org. \"When the visitor clicks\" makes no outside request until then."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:142
+msgid "\"Open map\" and \"Directions\" links"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:150
+msgid "Height"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:178
+msgid "Grayscale"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:186
+msgid "Darker map in dark mode"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:209
+msgid "Button color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:266
+msgid "Enter the latitude and longitude of the place."
+msgstr ""
+
+#. translators: %s: place name.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:275
+#, php-format
+msgid "Map: %s"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:297
+msgid "Show map"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:298
+msgid "Loads a map from OpenStreetMap."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:307
+msgid "Open larger map"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:308
+msgid "Directions"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:35
+msgid "Progress Bars"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:35
+msgid "Sanctoria Progress Bars"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:69
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:154
+msgid "Bars"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:76
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:106
+msgid "Design"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:83
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:207
+msgid "Percent"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:110
+msgid "Development"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:114
+msgid "Support"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:127
+msgid "Bar"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:128
+msgid "Ring"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:135
+msgid "Show percent"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:143
+msgid "Fill when scrolled into view"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:146
+msgid "Visitors who prefer reduced motion see the bars already filled."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:161
+msgid "Fill color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:169
+msgid "Track color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:177
+msgid "Thickness"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-progress-bar.php:192
+msgid "Ring size"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:35
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:94
+msgid "Social Icons"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:35
+msgid "Sanctoria Social Icons"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:108
+msgid "Profile address"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:111
+msgid "For Email enter the address, for Phone the number."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:119
+msgid "Accessible name"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:121
+msgid "Leave empty to use the network name."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:157
+msgid "Brand colors"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:158
+msgid "Theme color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:160
+msgid "Icon only"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:172
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:166
+msgid "Rounded"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:173
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:168
+msgid "Square"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:181
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:205
+msgid "Icons"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:301
+msgid "Add a profile address to show the icons."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:34
+msgid "Rating Stars"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:34
+msgid "Sanctoria Star Rating"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:59
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:75
+msgid "Rating"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:63
+msgid "Out of"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:91
+msgid "Star"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:92
+msgid "Heart"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:103
+msgid "e.g. Google reviews"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:110
+msgid "Show the number"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:114
+msgid "No"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:115
+msgid "4.8"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:116
+msgid "4.8 / 5"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:123
+msgid "Caption"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:126
+msgid "e.g. from 320 families"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:149
+msgid "Stars"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:186
+msgid "Filled color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:194
+msgid "Empty color"
+msgstr ""
+
+#. translators: 1: rating, 2: maximum.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-star-rating.php:218
+#, php-format
+msgid "Rated %1$s out of %2$s"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:36
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:70
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:171
+msgid "Tabs"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:36
+msgid "Sanctoria Tabs"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:77
+msgid "Tab title"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:93
+msgid "Tab content. Add text, links and images here."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:100
+msgid "Link name"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:102
+msgid "Optional. Open this tab with a link to #name."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:113
+msgid "Overview"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:114
+msgid "A short introduction to what we do and who it is for."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:117
+#: includes/modules/post-types/post-types.php:333
+msgid "Details"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:118
+msgid "The specifics: what is included, how long it takes and what you need to bring."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:121
+#: includes/modules/sections/sections.php:97
+msgid "Pricing"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:122
+msgid "Clear prices with no surprises. Ask us about discounts for groups."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:134
+msgid "Tabs on top"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:135
+msgid "Tabs at the side"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:142
+msgid "Tab alignment"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:161
+msgid "Pills"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:162
+msgid "Boxed"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:193
+msgid "Active text color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:201
+msgid "Active accent color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:207
+msgid "Panel"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:208
+msgid "Content text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:35
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:60
+#: includes/modules/post-types/post-types.php:39
+msgid "Team Member"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:35
+msgid "Sanctoria Team Member"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:64
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:195
+msgid "Photo"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:74
+msgid "Maria Lopez"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:82
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:217
+msgid "Role"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:84
+msgid "Director of Music"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:91
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:218
+msgid "Bio"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:93
+msgid "Leads the parish choirs and plans music for every Mass."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:100
+msgid "Profile page"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:102
+msgid "Optional: links the name."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:128
+msgid "Profile links"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:153
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:215
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:193
+msgid "Card"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:154
+msgid "Photo beside text"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:155
+msgid "Text over photo"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:162
+msgid "Photo shape"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:176
+msgid "Name tag"
+msgstr ""
+
+#. translators: 1: network name, 2: person's name.
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:269
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:36
+msgid "Timeline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:36
+msgid "Sanctoria Timeline"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:70
+msgid "Milestones"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:75
+msgid "Date or step"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:77
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:121
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:126
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:131
+msgid "Year"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:86
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:122
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:127
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:132
+msgid "Milestone title"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:93
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:196
+msgid "Description"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:95
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:123
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:128
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:133
+msgid "Describe this milestone."
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:102
+msgid "Marker icon"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:145
+msgid "Alternating"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:146
+msgid "Line at start"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:162
+msgid "Reveal on scroll"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:172
+msgid "Line and markers"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:179
+msgid "Line color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:187
+msgid "Marker color"
+msgstr ""
+
+#: includes/modules/elements/widgets/class-sanctoria-companion-widget-timeline.php:194
+msgid "Date"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:114
+#: includes/modules/post-types/post-types.php:715
+msgid "Project page gallery"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:115
+msgid "How a project page shows its featured image and gallery. A project can choose differently in its Details box."
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:119
+#: includes/modules/post-types/post-types.php:719
+msgid "Grid"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:120
+#: includes/modules/post-types/post-types.php:720
+msgid "Slider"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:166
+#: includes/modules/post-types/portfolio-single.php:177
+msgid "Previous image"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:167
+#: includes/modules/post-types/portfolio-single.php:178
+msgid "Next image"
+msgstr ""
+
+#. translators: 1: image number, 2: number of images.
+#: includes/modules/post-types/portfolio-single.php:169
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:170
+#: includes/modules/post-types/portfolio-single.php:173
+msgid "Project images"
+msgstr ""
+
+#. translators: %d: number of images.
+#: includes/modules/post-types/portfolio-single.php:176
+#, php-format
+msgid "Image %1$d of %2$d"
+msgstr ""
+
+#. translators: 1: image number, 2: number of images, 3: project title.
+#: includes/modules/post-types/portfolio-single.php:190
+#, php-format
+msgid "Open image %1$d of %2$d: %3$s"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:254
+#: includes/modules/sections/sections.php:213
+#: includes/modules/shop/filters.php:100
+msgid "Category"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:258
+#: includes/modules/post-types/post-types.php:114
+#: includes/modules/post-types/post-types.php:346
+msgid "Client"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:263
+msgid "Project link"
+msgstr ""
+
+#: includes/modules/post-types/portfolio-single.php:286
+msgid "Project page gallery layout: grid, slider, none, or empty for the site setting"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:26
+msgid "Project"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:27
+msgid "Add New Project"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:28
+msgid "Edit Project"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:29
+msgid "All Projects"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:30
+msgid "No projects found."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:38
+#: includes/modules/sections/sections.php:95
+msgid "Team"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:40
+msgid "Add New Team Member"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:41
+msgid "Edit Team Member"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:42
+msgid "All Team Members"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:43
+msgid "No team members found."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:51
+#: includes/modules/sections/sections.php:94
+msgid "Testimonials"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:52
+msgid "Testimonial"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:53
+msgid "Add New Testimonial"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:54
+msgid "Edit Testimonial"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:55
+msgid "All Testimonials"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:56
+msgid "No testimonials found."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:93
+msgid "Portfolio Categories"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:94
+msgid "Portfolio Category"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:108
+#: includes/modules/post-types/post-types.php:350
+msgid "Role or job title"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:110
+#: includes/modules/post-types/post-types.php:352
+msgid "Role and company"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:111
+#: includes/modules/post-types/post-types.php:353
+msgid "Rating (1 to 5)"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:115
+#: includes/modules/post-types/post-types.php:347
+msgid "Project URL"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:116
+msgid "Custom link URL: grids link here instead of the project page"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:117
+msgid "Project gallery: image attachment IDs in display order (REST and import use; the Details box has a visual picker)"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:127
+msgid "Featured project (\"1\" or empty), for Portfolio grids set to \"Featured only\""
+msgstr ""
+
+#. translators: %d: rating out of 5.
+#: includes/modules/post-types/post-types.php:230
+#, php-format
+msgid "Rated %d out of 5"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:348
+msgid "Custom link URL"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:377
+msgid "Optional. Portfolio grids link to this address (for example a case study page) instead of the project page."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:384
+#: includes/modules/post-types/post-types.php:447
+#: includes/modules/post-types/post-types.php:451
+#: includes/modules/post-types/post-types.php:468
+msgid "Featured"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:385
+msgid "Shown in Portfolio grids set to \"Featured only\"."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:470
+msgid "Not featured"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:531
+msgid "Portfolio base"
+msgstr ""
+
+#. translators: %s: example address.
+#: includes/modules/post-types/post-types.php:551
+#, php-format
+msgid "Address of the Portfolio archive and projects, for example %s. Leave empty for \"portfolio\"."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:553
+msgid "Set in code with the sanctoria_portfolio_slug filter."
+msgstr ""
+
+#. translators: 1: page title, 2: address, 3: link to Settings > Permalinks.
+#: includes/modules/post-types/post-types.php:600
+#, php-format
+msgid "The page \"%1$s\" uses the same address as the Portfolio archive (%2$s), so visitors see the archive instead of the page. Rename the page's slug or change the Portfolio base in %3$s."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:603
+msgid "Settings > Permalinks"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:666
+#: includes/modules/post-types/post-types.php:683
+#: includes/modules/post-types/post-types.php:703
+msgid "Project gallery"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:684
+msgid "Add to gallery"
+msgstr ""
+
+#. translators: %d: image position.
+#: includes/modules/post-types/post-types.php:686
+#, php-format
+msgid "Image %d"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:688
+msgid "Move earlier"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:689
+msgid "Move later"
+msgstr ""
+
+#. translators: 1: image position, 2: number of images.
+#: includes/modules/post-types/post-types.php:691
+#, php-format
+msgid "Moved to position %1$d of %2$d."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:692
+msgid "Image removed."
+msgstr ""
+
+#. translators: %d: number of images added.
+#: includes/modules/post-types/post-types.php:694
+#, php-format
+msgid "%d images added."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:695
+msgid "All images removed."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:696
+#: includes/modules/post-types/post-types.php:711
+msgid "Add images"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:697
+#: includes/modules/post-types/post-types.php:711
+msgid "Add more images"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:710
+msgid "Shown with the featured image on the project page and in Portfolio Grid lightboxes. Drag images to reorder them, or focus an image and use the arrow keys; Delete removes it."
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:712
+msgid "Remove all"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:718
+msgid "Site default (Customizer)"
+msgstr ""
+
+#: includes/modules/post-types/post-types.php:721
+msgid "Hide the gallery"
+msgstr ""
+
+#: includes/modules/sections/sections.php:90
+msgid "Hero"
+msgstr ""
+
+#: includes/modules/sections/sections.php:91
+msgid "About"
+msgstr ""
+
+#: includes/modules/sections/sections.php:92
+msgid "Features & services"
+msgstr ""
+
+#: includes/modules/sections/sections.php:93
+msgid "Call to action"
+msgstr ""
+
+#: includes/modules/sections/sections.php:96
+msgid "Numbers"
+msgstr ""
+
+#: includes/modules/sections/sections.php:98
+msgid "FAQ"
+msgstr ""
+
+#: includes/modules/sections/sections.php:99
+msgid "Contact"
+msgstr ""
+
+#: includes/modules/sections/sections.php:100
+msgid "Gallery & portfolio"
+msgstr ""
+
+#: includes/modules/sections/sections.php:102
+msgid "Events & Mass times"
+msgstr ""
+
+#: includes/modules/sections/sections.php:103
+msgid "Giving"
+msgstr ""
+
+#: includes/modules/sections/sections.php:105
+msgid "Video & media"
+msgstr ""
+
+#: includes/modules/sections/sections.php:106
+msgid "Logos"
+msgstr ""
+
+#: includes/modules/sections/sections.php:107
+msgid "Newsletter"
+msgstr ""
+
+#: includes/modules/sections/sections.php:108
+msgid "More"
+msgstr ""
+
+#: includes/modules/sections/sections.php:200
+msgid "60 more sections with Sanctoria Pro"
+msgstr ""
+
+#: includes/modules/sections/sections.php:201
+msgid "Slides, pricing tables, countdowns, carousels, video playlists, Mass times and more."
+msgstr ""
+
+#: includes/modules/sections/sections.php:204
+#: includes/modules/sections/sections.php:205
+msgid "Sanctoria Library"
+msgstr ""
+
+#. translators: %d: number of sections.
+#: includes/modules/sections/sections.php:207
+#, php-format
+msgid "%d ready-made section. Pick one to add it to your page; everything stays editable."
+msgid_plural "%d ready-made sections. Pick one to add it to your page; everything stays editable."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/modules/sections/sections.php:208
+msgid "Search sections"
+msgstr ""
+
+#: includes/modules/sections/sections.php:210
+msgid "Free"
+msgstr ""
+
+#: includes/modules/sections/sections.php:212
+msgid "Plan"
+msgstr ""
+
+#: includes/modules/sections/sections.php:215
+msgid "Locked: needs an active Pro license"
+msgstr ""
+
+#: includes/modules/sections/sections.php:216
+msgid "Adding section…"
+msgstr ""
+
+#. translators: %s: section name.
+#: includes/modules/sections/sections.php:218
+#, php-format
+msgid "Added: %s"
+msgstr ""
+
+#: includes/modules/sections/sections.php:219
+msgid "The section could not be added. Please try again."
+msgstr ""
+
+#: includes/modules/sections/sections.php:220
+msgid "No sections match. Try another word or category."
+msgstr ""
+
+#. translators: %d: number of sections shown.
+#: includes/modules/sections/sections.php:222
+#, php-format
+msgid "%d sections"
+msgstr ""
+
+#: includes/modules/sections/sections.php:398
+msgid "You are not allowed to edit this page."
+msgstr ""
+
+#: includes/modules/sections/sections.php:403
+msgid "Unknown section."
+msgstr ""
+
+#: includes/modules/sections/sections.php:409
+msgid "This section needs an active Pro license."
+msgstr ""
+
+#: includes/modules/sections/sections.php:417
+msgid "This section file is missing or damaged."
+msgstr ""
+
+#: includes/modules/shop/checkout.php:95
+msgid "Secure checkout"
+msgstr ""
+
+#: includes/modules/shop/checkout.php:96
+msgid "Back to cart"
+msgstr ""
+
+#: includes/modules/shop/checkout.php:120
+msgid "Policies"
+msgstr ""
+
+#: includes/modules/shop/filters.php:110
+msgid "Price"
+msgstr ""
+
+#: includes/modules/shop/filters.php:119
+#: includes/modules/shop/filters.php:219
+msgid "In stock only"
+msgstr ""
+
+#: includes/modules/shop/filters.php:197
+msgid "Min price"
+msgstr ""
+
+#: includes/modules/shop/filters.php:204
+msgid "Max price"
+msgstr ""
+
+#: includes/modules/shop/filters.php:303
+msgid "Product filters"
+msgstr ""
+
+#: includes/modules/shop/filters.php:337
+msgid "Apply filters"
+msgstr ""
+
+#: includes/modules/shop/filters.php:338
+msgid "Clear all"
+msgstr ""
+
+#: includes/modules/shop/filters.php:404
+msgid "Sorry, the products could not be updated. Please try again."
+msgstr ""
+
+#: includes/modules/shop/filters.php:405
+msgid "Updating products…"
+msgstr ""
+
+#: includes/modules/shop/filters.php:406
+msgid "No products match these filters."
+msgstr ""
+
+#. translators: %d: number of items in the cart.
+#: includes/modules/shop/shop.php:117
+#, php-format
+msgid "Cart, %d item"
+msgstr ""
+
+#. translators: %d: number of items in the cart.
+#: includes/modules/shop/shop.php:119
+#, php-format
+msgid "Cart, %d items"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/shop.php:121
+#: includes/modules/shop/wishlist.php:156
+#, php-format
+msgid "%s was added to your cart."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/shop.php:123
+#, php-format
+msgid "%s was removed from your cart."
+msgstr ""
+
+#. translators: 1: product name, 2: quantity.
+#: includes/modules/shop/shop.php:125
+#, php-format
+msgid "Quantity of %1$s changed to %2$d."
+msgstr ""
+
+#: includes/modules/shop/shop.php:126
+#: includes/modules/shop/wishlist.php:157
+msgid "Sorry, something went wrong. Please try again."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/shop.php:128
+#, php-format
+msgid "Remove %s from cart"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/shop.php:130
+#, php-format
+msgid "Decrease quantity of %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/shop.php:132
+#, php-format
+msgid "Increase quantity of %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/shop.php:134
+#, php-format
+msgid "Quantity of %s"
+msgstr ""
+
+#: includes/modules/shop/shop.php:135
+msgid "Loading…"
+msgstr ""
+
+#: includes/modules/shop/shop.php:136
+#: includes/modules/shop/wishlist.php:151
+msgid "Add to cart"
+msgstr ""
+
+#: includes/modules/shop/shop.php:137
+#: includes/modules/shop/wishlist.php:152
+msgid "Choose options"
+msgstr ""
+
+#: includes/modules/shop/shop.php:138
+#: includes/modules/shop/shop.php:225
+msgid "View full details"
+msgstr ""
+
+#: includes/modules/shop/shop.php:139
+#: includes/modules/shop/wishlist.php:154
+msgid "Out of stock"
+msgstr ""
+
+#: includes/modules/shop/shop.php:140
+msgid "Quantity"
+msgstr ""
+
+#. translators: 1: average rating, 2: number of reviews.
+#: includes/modules/shop/shop.php:142
+#, php-format
+msgid "Rated %1$s out of 5 (%2$d reviews)"
+msgstr ""
+
+#: includes/modules/shop/shop.php:187
+msgid "Your cart"
+msgstr ""
+
+#: includes/modules/shop/shop.php:188
+msgid "Close cart"
+msgstr ""
+
+#: includes/modules/shop/shop.php:195
+msgid "Your cart is empty."
+msgstr ""
+
+#: includes/modules/shop/shop.php:196
+msgid "Continue shopping"
+msgstr ""
+
+#: includes/modules/shop/shop.php:201
+msgid "Subtotal"
+msgstr ""
+
+#: includes/modules/shop/shop.php:202
+msgid "Shipping and taxes are calculated at checkout."
+msgstr ""
+
+#: includes/modules/shop/shop.php:204
+msgid "View cart"
+msgstr ""
+
+#: includes/modules/shop/shop.php:205
+msgid "Checkout"
+msgstr ""
+
+#: includes/modules/shop/shop.php:215
+msgid "Close quick view"
+msgstr ""
+
+#: includes/modules/shop/shop.php:245
+msgid "Quick view"
+msgstr ""
+
+#: includes/modules/shop/shop.php:261
+msgid "A cart drawer that opens from the header cart and after adding a product, a quick view window on product cards and product filters on shop pages. All work without reloading the page."
+msgstr ""
+
+#: includes/modules/shop/shop.php:263
+msgid "Pro: free-shipping progress bar, a coupon field and suggestions in the side cart, quick view gallery and variations, color, attribute, brand and rating filters with filter chips and a phone filter panel, product page layouts and a sticky add-to-cart bar."
+msgstr ""
+
+#: includes/modules/shop/shop.php:268
+msgid "Shop: side cart, quick view and filters"
+msgstr ""
+
+#: includes/modules/shop/shop.php:275
+msgid "Side cart"
+msgstr ""
+
+#: includes/modules/shop/shop.php:276
+msgid "Open the side cart after adding a product"
+msgstr ""
+
+#: includes/modules/shop/shop.php:277
+msgid "Quick view on product cards"
+msgstr ""
+
+#: includes/modules/shop/shop.php:278
+msgid "Product filters on shop pages (category, price, in stock)"
+msgstr ""
+
+#: includes/modules/shop/shop.php:315
+msgid "A wishlist (kept in the browser for guests and saved to the account for customers) and a checkout without the site menu and footer, so shoppers can focus on paying. Cart and checkout blocks are styled by the theme."
+msgstr ""
+
+#: includes/modules/shop/shop.php:317
+msgid "Pro: compare up to 4 products, share a wishlist, trust badges, an order bump and extra checkout fields."
+msgstr ""
+
+#: includes/modules/shop/shop.php:322
+msgid "Shop: wishlist and checkout"
+msgstr ""
+
+#: includes/modules/shop/shop.php:350
+msgid "Wishlist buttons on products"
+msgstr ""
+
+#: includes/modules/shop/shop.php:363
+msgid "Wishlist page"
+msgstr ""
+
+#: includes/modules/shop/shop.php:364
+msgid "Add the Wishlist block or the [sanctoria_wishlist] shortcode to this page. Product pages link to it."
+msgstr ""
+
+#: includes/modules/shop/shop.php:369
+msgid "Distraction-free checkout"
+msgstr ""
+
+#: includes/modules/shop/shop.php:369
+msgid "Shows only your logo, \"Secure checkout\" and a link back to the cart above the checkout, and a slim footer with your policy pages."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/wishlist.php:135
+#: includes/modules/shop/wishlist.php:197
+#, php-format
+msgid "Add to wishlist: %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/wishlist.php:137
+#, php-format
+msgid "%s was added to your wishlist."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/wishlist.php:139
+#, php-format
+msgid "%s was removed from your wishlist."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/modules/shop/wishlist.php:141
+#, php-format
+msgid "Remove %s from your wishlist"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:142
+#: includes/modules/shop/wishlist.php:216
+msgid "Add to wishlist"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:143
+msgid "In your wishlist"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:144
+#: includes/modules/shop/wishlist.php:217
+msgid "View wishlist"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:145
+msgid "Your wishlist is empty."
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:146
+msgid "Browse products"
+msgstr ""
+
+#. translators: %d: number of products.
+#: includes/modules/shop/wishlist.php:148
+#, php-format
+msgid "%d product"
+msgstr ""
+
+#. translators: %d: number of products.
+#: includes/modules/shop/wishlist.php:150
+#, php-format
+msgid "%d products"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:153
+msgid "In stock"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:158
+#: includes/modules/shop/wishlist.php:240
+msgid "Loading your wishlist…"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:159
+msgid "Your wishlist is full. Remove a product first."
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:160
+msgid "Shared wishlist"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:161
+msgid "Add all to my wishlist"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:162
+msgid "Added to your wishlist."
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:241
+msgid "The wishlist needs JavaScript turned on in your browser."
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:262
+#: includes/modules/shop/wishlist.php:301
+#: includes/modules/shop/wishlist.php:313
+#: includes/modules/shop/wishlist.php:342
+#: assets/js/wishlist-block.js:13
+msgid "Wishlist"
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:265
+msgid "Shows the products the visitor saved to their wishlist."
+msgstr ""
+
+#: includes/modules/shop/wishlist.php:317
+msgid "Products"
+msgstr ""
+
+#: includes/post-type-builder.php:35
+msgid "Content editor"
+msgstr ""
+
+#: includes/post-type-builder.php:36
+msgid "Featured image"
+msgstr ""
+
+#: includes/post-type-builder.php:37
+msgid "Excerpt"
+msgstr ""
+
+#: includes/post-type-builder.php:38
+msgid "Revisions"
+msgstr ""
+
+#: includes/post-type-builder.php:39
+msgid "Author"
+msgstr ""
+
+#: includes/post-type-builder.php:40
+msgid "Comments"
+msgstr ""
+
+#: includes/post-type-builder.php:41
+msgid "Order / parent"
+msgstr ""
+
+#: includes/post-type-builder.php:42
+msgid "Custom fields"
+msgstr ""
+
+#. translators: %s: singular name.
+#: includes/post-type-builder.php:59
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#. translators: %s: singular name.
+#: includes/post-type-builder.php:61
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: singular name.
+#: includes/post-type-builder.php:63
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: singular name.
+#: includes/post-type-builder.php:65
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: plural name.
+#: includes/post-type-builder.php:67
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#. translators: %s: plural name.
+#: includes/post-type-builder.php:69
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s: plural name.
+#: includes/post-type-builder.php:71
+#, php-format
+msgid "No %s found."
+msgstr ""
+
+#: templates/archive-cpt.php:34
+msgid "Nothing has been published here yet."
+msgstr ""
+
+#: templates/single-portfolio.php:41
+msgid "Page"
+msgstr ""
+
+#: templates/single-portfolio.php:41
+msgid "Pages:"
+msgstr ""
+
+#: templates/single-portfolio.php:51
+msgid "More projects"
+msgstr ""
+
+#: templates/single-portfolio.php:52
+msgid "Previous project:"
+msgstr ""
+
+#: templates/single-portfolio.php:53
+msgid "Next project:"
+msgstr ""
+
+#: assets/js/templates.js:58
+msgid "The server returned an unexpected response."
+msgstr ""
+
+#: assets/js/templates.js:62
+msgid "Something went wrong."
+msgstr ""
+
+#: assets/js/templates.js:132
+msgid "Install and activate the required plugins first."
+msgstr ""
+
+#: assets/js/templates.js:222
+msgid "Removing…"
+msgstr ""
+
+#: assets/js/wishlist-block.js:14
+msgid "Visitors see the products they saved here, with add to cart and remove buttons."
+msgstr ""

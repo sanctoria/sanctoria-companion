@@ -1,0 +1,25 @@
+/* Sanctoria Progress Bars */
+.sce-progress { --sce-bar: var(--sce-primary); --sce-track: var(--sce-line); --sce-thick: 10px; --sce-ring: 140px; display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.sce-progress__head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .45rem; font-weight: 600; }
+.sce-progress__value { color: var(--sce-muted); font-variant-numeric: tabular-nums; }
+.sce-progress__bar { position: relative; height: var(--sce-thick); overflow: hidden; border-radius: 999px; background: var(--sce-track); }
+.sce-progress__bar .sce-progress__fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--sce-value) * 1%); border-radius: inherit; background: var(--sce-bar); transition: width 1.2s var(--sce-ease); }
+.sce-progress--circle { grid-template-columns: repeat(auto-fit, minmax(var(--sce-ring), 1fr)); justify-items: center; text-align: center; }
+.sce-progress--circle .sce-progress__item { display: grid; justify-items: center; gap: .6rem; }
+.sce-progress__ring { position: relative; display: grid; place-items: center; width: var(--sce-ring); height: var(--sce-ring); }
+.sce-progress__ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+[dir="rtl"] .sce-progress__ring svg { transform: rotate(-90deg) scaleY(-1); }
+.sce-progress__ring circle { fill: none; stroke-width: calc(var(--sce-thick) * 1.2); }
+.sce-progress__track { stroke: var(--sce-track); }
+.sce-progress__ring .sce-progress__fill { stroke: var(--sce-bar); stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--sce-value)); transition: stroke-dashoffset 1.2s var(--sce-ease); }
+.sce-progress__ring .sce-progress__value { position: relative; color: var(--sce-text); font-size: 1.4rem; font-weight: 700; }
+.sce-progress--circle .sce-progress__label { font-weight: 600; }
+.sce-reveal-ready [data-sce-reveal-item]:not(.is-visible) .sce-progress__bar .sce-progress__fill { width: 0; }
+.sce-reveal-ready [data-sce-reveal-item]:not(.is-visible) .sce-progress__ring .sce-progress__fill { stroke-dashoffset: 100; }
+@media (prefers-reduced-motion: reduce) {
+	.sce-progress__bar .sce-progress__fill, .sce-progress__ring .sce-progress__fill { transition: none; }
+}
+@media (forced-colors: active) {
+	.sce-progress__bar { border: 1px solid CanvasText; }
+	.sce-progress__bar .sce-progress__fill { background: Highlight; }
+}

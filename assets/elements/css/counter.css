@@ -1,0 +1,14 @@
+.sce-counter {
+	display: grid;
+	grid-template-columns: repeat(var(--sce-columns, 3), minmax(0, 1fr));
+	gap: var(--sce-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.sce-counter__item { display: flex; flex-direction: column; gap: .3rem; margin: 0; text-align: center; }
+.sce-counter__icon { color: var(--sce-secondary); font-size: 2rem; line-height: 1; }
+.sce-counter__icon svg { width: 1em; height: 1em; }
+.sce-counter__value { display: block; margin: 0; color: var(--sce-primary); font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.sce-counter__label { color: var(--sce-muted); font-weight: 600; }
+html[data-theme="dark"] .sce-counter__value { color: var(--sce-text); }

@@ -1,0 +1,31 @@
+/* Sanctoria Before / After */
+.elementor-widget-sce-before-after { width: 100%; }
+.sce-ba { --sce-pos: 50%; --sce-ba-line: #fff; position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--sce-radius); background: var(--sce-surface); user-select: none; touch-action: pan-y; isolation: isolate; }
+.sce-ba--vertical { touch-action: pan-x; }
+.sce-ba__img { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; }
+.sce-ba__before { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 calc(100% - var(--sce-pos)) 0 0); }
+[dir="rtl"] .sce-ba--horizontal .sce-ba__before { clip-path: inset(0 0 0 calc(100% - var(--sce-pos))); }
+.sce-ba--vertical .sce-ba__before { clip-path: inset(0 0 calc(100% - var(--sce-pos)) 0); }
+.sce-ba__label { position: absolute; z-index: 3; inset-block-end: 1rem; padding: .3rem .7rem; border-radius: 999px; background: rgb(0 0 0 / .6); color: #fff; font-size: .8rem; font-weight: 600; letter-spacing: .03em; pointer-events: none; }
+.sce-ba__label--before { inset-inline-start: 1rem; }
+.sce-ba__label--after { inset-inline-end: 1rem; }
+.sce-ba--vertical .sce-ba__label { inset-inline-start: 50%; inset-block-end: auto; transform: translateX(-50%); }
+[dir="rtl"] .sce-ba--vertical .sce-ba__label { transform: translateX(50%); }
+.sce-ba--vertical .sce-ba__label--before { inset-block-start: 1rem; }
+.sce-ba--vertical .sce-ba__label--after { inset-block-end: 1rem; }
+.sce-ba__handle { position: absolute; z-index: 2; inset-block: 0; inset-inline-start: var(--sce-pos); width: 3px; margin-inline-start: -1.5px; background: var(--sce-ba-line); box-shadow: 0 0 6px rgb(0 0 0 / .35); pointer-events: none; }
+.sce-ba--vertical .sce-ba__handle { inset-block: var(--sce-pos) auto; inset-inline: 0; width: auto; height: 3px; margin: -1.5px 0 0; }
+.sce-ba__knob { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; border: 3px solid var(--sce-ba-line); border-radius: 50%; background: rgb(0 0 0 / .35); transform: translate(-50%, -50%); backdrop-filter: blur(4px); }
+.sce-ba__knob::before, .sce-ba__knob::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px; border: 6px solid transparent; }
+.sce-ba__knob::before { left: 4px; border-right-color: var(--sce-ba-line); }
+.sce-ba__knob::after { right: 4px; border-left-color: var(--sce-ba-line); }
+.sce-ba--vertical .sce-ba__knob { transform: translate(-50%, -50%) rotate(90deg); }
+.sce-ba__range { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent; }
+.sce-ba--vertical .sce-ba__range { cursor: ns-resize; writing-mode: vertical-lr; direction: ltr; }
+.sce-ba__range::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 100vh; }
+.sce-ba__range::-moz-range-thumb { width: 48px; height: 100vh; border: 0; }
+.sce-ba__range:focus-visible ~ .sce-ba__handle .sce-ba__knob { outline: 3px solid var(--sce-accent); outline-offset: 3px; }
+@media (forced-colors: active) {
+	.sce-ba__handle { background: CanvasText; }
+	.sce-ba__knob { border-color: CanvasText; background: Canvas; }
+}

@@ -1,0 +1,50 @@
+.sce-map { --sce-map-h: 380px; --sce-map-radius: 12px; }
+.sce-map__canvas {
+	position: relative;
+	height: var(--sce-map-h);
+	overflow: hidden;
+	border: 1px solid var(--sce-line);
+	border-radius: var(--sce-map-radius);
+	background-color: var(--sce-surface);
+	/* A soft, offline "street grid" pattern; nothing is loaded from outside. */
+	background-image:
+		linear-gradient(90deg, color-mix(in srgb, var(--sce-line) 80%, transparent) 2px, transparent 2px),
+		linear-gradient(color-mix(in srgb, var(--sce-line) 80%, transparent) 2px, transparent 2px),
+		linear-gradient(35deg, transparent 47%, color-mix(in srgb, var(--sce-primary) 14%, transparent) 47% 53%, transparent 53%);
+	background-size: 64px 64px, 64px 64px, 100% 100%;
+}
+.sce-map__frame { display: block; width: 100%; height: 100%; border: 0; }
+.sce-map.is-gray .sce-map__frame { filter: grayscale(1); }
+html[data-theme="dark"] .sce-map.is-dim-dark .sce-map__frame { filter: invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9); }
+html[data-theme="dark"] .sce-map.is-dim-dark.is-gray .sce-map__frame { filter: grayscale(1) invert(.9) brightness(.95); }
+.sce-map__placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 100%;
+	padding: 20px;
+	text-align: center;
+}
+.elementor-widget[class*="elementor-widget-sce-"] .sce-map p { margin: 0; }
+.sce-map__pin { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 50%; background: var(--sce-primary); color: var(--sce-on-primary); box-shadow: 0 6px 20px color-mix(in srgb, var(--sce-primary) 35%, transparent); }
+.sce-map__place { font-weight: 700; font-size: 1.1em; }
+.sce-map__address { color: var(--sce-muted); }
+.sce-map__load {
+	margin-top: 10px;
+	padding: .7em 1.4em;
+	border: 1px solid var(--sce-primary);
+	border-radius: 999px;
+	background: var(--sce-primary);
+	color: var(--sce-on-primary);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.sce-map__load:hover { filter: brightness(1.1); }
+.sce-map__load:focus-visible { outline: 2px solid var(--sce-primary); outline-offset: 3px; }
+.sce-map__note { font-size: .8em; color: var(--sce-muted); }
+.sce-map__links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px !important; font-size: .95em; }
+.sce-map__links a { color: var(--sce-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (forced-colors: active) { .sce-map__load { border-color: ButtonText; } }

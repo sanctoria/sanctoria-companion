@@ -1,0 +1,76 @@
+/* Sanctoria Library window in the Elementor editor. Follows the editor's light/dark UI colors. */
+.sce-lib {
+	--sce-lib-bg: var(--e-a-bg-default, #fff);
+	--sce-lib-soft: var(--e-a-bg-hover, #f1f2f3);
+	--sce-lib-line: var(--e-a-border-color, #d5d8dc);
+	--sce-lib-text: var(--e-a-color-txt, #515962);
+	--sce-lib-strong: var(--e-a-color-txt-accent, #0c0d0e);
+	--sce-lib-active: #1b2a4a;
+	width: min(1180px, calc(100vw - 48px));
+	height: min(820px, calc(100vh - 48px));
+	max-width: none;
+	max-height: none;
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: var(--sce-lib-bg);
+	box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+	color: var(--sce-lib-text);
+	font-family: Roboto, Arial, Helvetica, sans-serif;
+	font-size: 13px;
+	overflow: hidden;
+}
+.sce-lib[open] { display: flex; flex-direction: column; }
+.sce-lib::backdrop { background: rgba(12, 13, 14, .55); }
+.sce-lib .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sce-lib__head { position: relative; padding: 20px 64px 12px 24px; border-bottom: 1px solid var(--sce-lib-line); }
+.sce-lib__title { display: flex; gap: 10px; align-items: center; margin: 0; color: var(--sce-lib-strong); font-size: 18px; font-weight: 600; }
+.sce-lib__mark { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #1b2a4a; color: #e2c47c; }
+.sce-lib__mark svg { width: 16px; height: 16px; }
+.sce-lib__intro { margin: 6px 0 0; }
+.sce-lib__close { position: absolute; top: 16px; inset-inline-end: 16px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--sce-lib-text); cursor: pointer; }
+.sce-lib__close svg { width: 20px; height: 20px; }
+.sce-lib__close:hover { background: var(--sce-lib-soft); color: var(--sce-lib-strong); }
+.sce-lib button:focus-visible, .sce-lib a:focus-visible, .sce-lib input:focus-visible { outline: 2px solid #2f6fdb; outline-offset: 2px; }
+.sce-lib__tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--sce-lib-line); }
+.sce-lib__search { flex: 1 1 280px; max-width: 420px; }
+.sce-lib__search input { width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--sce-lib-line); border-radius: 6px; background: var(--sce-lib-bg); color: var(--sce-lib-strong); font: inherit; }
+.sce-lib__plan { display: inline-flex; padding: 3px; border: 1px solid var(--sce-lib-line); border-radius: 8px; }
+.sce-lib__plan button { padding: 6px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--sce-lib-text); font: inherit; font-weight: 500; cursor: pointer; }
+.sce-lib__plan button[aria-pressed="true"] { background: var(--sce-lib-active); color: #fff; }
+.sce-lib__body { display: grid; flex: 1; grid-template-columns: 210px 1fr; min-height: 0; }
+.sce-lib__cats { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; border-inline-end: 1px solid var(--sce-lib-line); overflow-y: auto; }
+.sce-lib__cat { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--sce-lib-text); font: inherit; text-align: start; cursor: pointer; }
+.sce-lib__cat span { opacity: .65; font-variant-numeric: tabular-nums; }
+.sce-lib__cat:hover { background: var(--sce-lib-soft); }
+.sce-lib__cat[aria-pressed="true"] { background: var(--sce-lib-active); color: #fff; }
+.sce-lib__main { min-height: 0; padding: 14px 20px 24px; overflow-y: auto; }
+.sce-lib__status { margin: 0 0 12px; font-size: 12px; }
+.sce-lib.is-busy .sce-lib__grid { opacity: .5; pointer-events: none; }
+.sce-lib__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.sce-lib__card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 1px solid var(--sce-lib-line); border-radius: 8px; background: var(--sce-lib-bg); color: var(--sce-lib-strong); font: inherit; text-align: start; text-decoration: none; cursor: pointer; overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.sce-lib__card:hover, .sce-lib__card:focus-visible { border-color: #1b2a4a; box-shadow: 0 8px 22px rgba(0, 0, 0, .12); transform: translateY(-2px); }
+.sce-lib__thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sce-lib-soft); }
+.sce-lib__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.sce-lib__card.is-locked .sce-lib__thumb img { filter: saturate(.7); opacity: .82; }
+.sce-lib__lock { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1b2a4a; color: #e7c983; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.sce-lib__lock svg { width: 14px; height: 14px; }
+.sce-lib__meta { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 12px; }
+.sce-lib__name { font-weight: 500; line-height: 1.3; }
+/* Same PRO badge as the Sanctoria admin screens. */
+.sce-lib__badge { flex: none; padding: 2px 7px; border-radius: 999px; background: #1b2a4a; color: #e7c983; font-size: 10px; font-weight: 700; letter-spacing: .06em; line-height: 1.5; text-transform: uppercase; }
+.sce-lib__thumb--upsell { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; justify-content: center; padding: 18px; background: linear-gradient(135deg, #1b2a4a, #2c3f68); color: #f4efe2; }
+.sce-lib__thumb--upsell strong { font-size: 16px; line-height: 1.3; }
+.sce-lib__thumb--upsell span:last-child { opacity: .85; line-height: 1.45; }
+.sce-lib__card--upsell .sce-lib__meta { color: var(--sce-lib-text); }
+.sce-lib--plain .sce-lib__plan button[aria-pressed="true"], .sce-lib--plain .sce-lib__cat[aria-pressed="true"] { background: #515962; }
+@media (max-width: 760px) {
+	.sce-lib__body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+	.sce-lib__cats { flex-direction: row; flex-wrap: nowrap; border-inline-end: 0; border-bottom: 1px solid var(--sce-lib-line); overflow-x: auto; }
+	.sce-lib__cat { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sce-lib__card { transition: none; } .sce-lib__card:hover, .sce-lib__card:focus-visible { transform: none; } }
+@media (forced-colors: active) { .sce-lib__cat[aria-pressed="true"], .sce-lib__plan button[aria-pressed="true"] { outline: 2px solid Highlight; } }

@@ -1,0 +1,59 @@
+/* Sanctoria single project page and gallery. Colors come from the theme palette, so dark mode follows. */
+.sc-project-page .site-main { min-width: 0; }
+.sc-project__header { margin-block-end: clamp(1.25rem, 3vw, 2rem); }
+.sc-project__title { margin-block-end: .5rem; }
+.sc-project__lead { max-width: 65ch; margin: 0 0 1rem; color: var(--wp--preset--color--contrast-2, #4a4f5a); font-size: 1.15rem; }
+.sc-project-facts { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--wp--preset--color--line, #e2e0da); }
+.sc-project-facts__item { min-width: 0; }
+.sc-project-facts dt { margin: 0; color: var(--wp--preset--color--contrast-2, #4a4f5a); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.sc-project-facts dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
+.sc-project-facts a { color: inherit; }
+.sc-project__content { margin-block-start: clamp(1.5rem, 4vw, 2.5rem); }
+
+.sc-project-gallery { margin-block: 0 clamp(1.5rem, 4vw, 2.5rem); }
+.sc-project-gallery__list { margin: 0; padding: 0; list-style: none; }
+.sc-project-gallery__item { min-width: 0; margin: 0; }
+.sc-project-gallery__figure { margin: 0; }
+.sc-project-gallery__link { position: relative; display: block; overflow: hidden; border-radius: 8px; background: var(--wp--preset--color--base-2, #f4f3ef); cursor: zoom-in; }
+.sc-project-gallery__img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
+.sc-project-gallery__link:hover .sc-project-gallery__img { transform: scale(1.02); }
+.sc-project-gallery__link:focus-visible { outline: 3px solid var(--wp--preset--color--accent, #b5462b); outline-offset: 3px; }
+.sc-project-gallery__caption { margin-top: .5rem; color: var(--wp--preset--color--contrast-2, #4a4f5a); font-size: .9rem; }
+
+/* Grid: the first image leads when there are three or more. */
+.sc-project-gallery--grid .sc-project-gallery__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); }
+.sc-project-gallery--grid .sc-project-gallery__item:first-child:not(:last-child):not(:nth-last-child(2)) { grid-column: 1 / -1; }
+.sc-project-gallery--grid .sc-project-gallery__item:first-child:not(:last-child):not(:nth-last-child(2)) .sc-project-gallery__img { aspect-ratio: 16 / 9; }
+.sc-project-gallery--grid .sc-project-gallery__item:first-child:nth-last-child(2),
+.sc-project-gallery--grid .sc-project-gallery__item:first-child:nth-last-child(2) ~ .sc-project-gallery__item { grid-column: span 1; }
+.sc-project-gallery--grid:has(.sc-project-gallery__item:first-child:nth-last-child(2)) .sc-project-gallery__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sc-project-gallery--single .sc-project-gallery__list { grid-template-columns: minmax(0, 1fr); }
+.sc-project-gallery--single .sc-project-gallery__img { aspect-ratio: auto; max-height: 80vh; object-fit: contain; }
+@media (max-width: 900px) { .sc-project-gallery--grid .sc-project-gallery__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+	.sc-project-gallery--grid .sc-project-gallery__list { grid-template-columns: minmax(0, 1fr); }
+	.sc-project-gallery--grid .sc-project-gallery__item:first-child .sc-project-gallery__img { aspect-ratio: 4 / 3; }
+}
+
+/* Slider: a scroll-snap track; without JavaScript it is a swipeable row. */
+.sc-project-gallery--slider { position: relative; }
+.sc-project-gallery--slider .sc-project-gallery__list { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; border-radius: 8px; }
+.sc-project-gallery--slider .sc-project-gallery__list:focus-visible { outline: 3px solid var(--wp--preset--color--accent, #b5462b); outline-offset: 3px; }
+.sc-project-gallery--slider .sc-project-gallery__item { flex: 0 0 100%; scroll-snap-align: start; }
+.sc-project-gallery--slider .sc-project-gallery__img { aspect-ratio: 16 / 9; }
+.sc-project-gallery--slider.is-ready .sc-project-gallery__list { scrollbar-width: none; }
+.sc-project-gallery--slider.is-ready .sc-project-gallery__list::-webkit-scrollbar { display: none; }
+.sc-project-gallery__controls { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; margin-bottom: .75rem; }
+.sc-project-gallery__status { margin: 0 auto 0 0; margin-inline: 0 auto; color: var(--wp--preset--color--contrast-2, #4a4f5a); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.sc-project-gallery__nav[hidden] { display: none; }
+/* Scoped resets so theme button styles do not change the slider buttons. */
+.sc-project-gallery button.sc-project-gallery__nav { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--wp--preset--color--line, #e2e0da); border-radius: 50%; background: var(--wp--preset--color--base, #fff); background-image: none; box-shadow: none; color: var(--wp--preset--color--contrast, #1d2127); font-family: inherit; font-size: 26px; font-weight: 400; letter-spacing: normal; line-height: 1; text-shadow: none; text-transform: none; cursor: pointer; }
+.sc-project-gallery button.sc-project-gallery__nav:hover, .sc-project-gallery button.sc-project-gallery__nav:focus-visible { border-color: currentColor; background: var(--wp--preset--color--base-2, #f4f3ef); color: var(--wp--preset--color--contrast, #1d2127); }
+.sc-project-gallery button.sc-project-gallery__nav:focus-visible { outline: 3px solid var(--wp--preset--color--accent, #b5462b); outline-offset: 2px; }
+.sc-project-gallery button.sc-project-gallery__nav:disabled { opacity: .4; cursor: default; }
+[dir="rtl"] .sc-project-gallery__nav span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) {
+	.sc-project-gallery__img { transition: none; }
+	.sc-project-gallery__link:hover .sc-project-gallery__img { transform: none; }
+}
+@media (forced-colors: active) { .sc-project-gallery button.sc-project-gallery__nav { border-color: ButtonText; } }

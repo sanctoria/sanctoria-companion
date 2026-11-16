@@ -1,0 +1,115 @@
+/* Sanctoria section library: looks for inserted sections. Colors follow the
+   Sanctoria theme palette (and its dark mode); anything set in Elementor wins, including global colors. */
+.sce-sec {
+	--sce-s-text: var(--wp--preset--color--contrast-2, #4a4f5a);
+	--sce-s-strong: var(--wp--preset--color--contrast, #1d1f24);
+	--sce-s-bg: var(--wp--preset--color--base, #fff);
+	--sce-s-soft: var(--wp--preset--color--base-2, #f6f4ef);
+	--sce-s-primary: var(--wp--preset--color--primary, #1b2a4a);
+	--sce-s-secondary: var(--wp--preset--color--secondary, #8c6a22);
+	--sce-s-line: var(--wp--preset--color--line, #e2e0da);
+	--sce-s-btn: var(--sce-s-primary);
+	color: var(--sce-s-text);
+}
+.sce-sec--light { background-color: var(--sce-s-bg); }
+.sce-sec--soft { background-color: var(--sce-s-soft); }
+.sce-sec--dark,
+.sce-sec--image {
+	--sce-s-text: rgba(244, 239, 226, .86);
+	--sce-s-strong: #fbf8f1;
+	--sce-s-soft: rgba(255, 255, 255, .06);
+	--sce-s-line: rgba(255, 255, 255, .16);
+	--sce-s-secondary: #e7c983;
+	--sce-s-btn: #e7c983;
+	background-color: var(--wp--preset--color--primary-dark, #0f1a30);
+}
+.sce-sec--accent {
+	--sce-s-text: rgba(255, 255, 255, .88);
+	--sce-s-strong: #fff;
+	--sce-s-secondary: #f0d79a;
+	--sce-s-line: rgba(255, 255, 255, .2);
+	--sce-s-btn: #fff;
+	background-color: var(--sce-s-primary);
+}
+.sce-sec--image { background-size: cover; background-position: center; }
+/* Headings and text */
+.sce-sec .elementor-widget-heading .elementor-heading-title { color: var(--sce-s-strong); line-height: 1.15; }
+.sce-sec .elementor-widget-heading h1.elementor-heading-title { font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.06; letter-spacing: -.02em; }
+.sce-sec .elementor-widget-heading h2.elementor-heading-title { font-size: clamp(1.8rem, 3.4vw, 2.7rem); letter-spacing: -.015em; }
+.sce-sec .elementor-widget-heading h3.elementor-heading-title { font-size: 1.25rem; }
+.sce-sec .elementor-widget-text-editor { color: var(--sce-s-text); font-size: 1.05rem; line-height: 1.65; }
+.sce-sec .elementor-widget-text-editor p:last-child { margin-bottom: 0; }
+.sce-sec .sce-lead .elementor-widget-container,
+.sce-sec .sce-lead { font-size: 1.18rem; }
+.sce-sec .sce-eyebrow .elementor-heading-title { color: var(--sce-s-secondary); font-size: .8rem; font-weight: 700; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
+.sce-sec--accent .sce-eyebrow .elementor-heading-title,
+.sce-sec--dark .sce-eyebrow .elementor-heading-title,
+.sce-sec--image .sce-eyebrow .elementor-heading-title { color: var(--sce-s-secondary); }
+/* Buttons */
+.sce-sec .elementor-widget-button .elementor-button { padding: .95em 1.7em; border: 1.5px solid var(--sce-s-btn); border-radius: var(--sanctoria-button-radius, 999px); background-color: var(--sce-s-btn); color: var(--sce-s-bg); font-weight: 600; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.sce-sec--dark .elementor-widget-button .elementor-button,
+.sce-sec--image .elementor-widget-button .elementor-button { color: #12161f; }
+.sce-sec--accent .elementor-widget-button .elementor-button { color: var(--sce-s-primary); }
+.sce-sec .elementor-widget-button .elementor-button:hover,
+.sce-sec .elementor-widget-button .elementor-button:focus-visible { transform: translateY(-1px); filter: brightness(1.08); }
+.sce-sec .elementor-widget-button .elementor-button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sce-sec .sce-btn-ghost .elementor-button { border-color: currentColor; background-color: transparent; color: var(--sce-s-strong); }
+.sce-sec--dark .sce-btn-ghost .elementor-button,
+.sce-sec--image .sce-btn-ghost .elementor-button,
+.sce-sec--accent .sce-btn-ghost .elementor-button { color: #fff; }
+/* Cards and media */
+.sce-sec .sce-card { border: 1px solid var(--sce-s-line); border-radius: 16px; background-color: var(--sce-s-bg); }
+.sce-sec .sce-card--soft { border-color: transparent; background-color: var(--sce-s-soft); }
+.sce-sec--soft .sce-card { background-color: var(--sce-s-bg); }
+.sce-sec--dark .sce-card,
+.sce-sec--image .sce-card,
+.sce-sec--accent .sce-card { border-color: var(--sce-s-line); background-color: rgba(255, 255, 255, .05); }
+.sce-sec .sce-card--featured { border: 2px solid var(--sce-s-primary); box-shadow: 0 18px 40px rgba(15, 26, 48, .14); }
+.sce-sec .sce-media img { border-radius: 18px; box-shadow: 0 20px 50px rgba(15, 26, 48, .16); }
+.sce-sec .sce-media--plain img { box-shadow: none; }
+.sce-sec .elementor-widget-image img { max-width: 100%; height: auto; }
+.sce-sec .sce-cover img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.sce-sec .sce-cover--wide img { aspect-ratio: 16 / 10; }
+.sce-sec .sce-cover--square img { aspect-ratio: 1; }
+.sce-sec .sce-price .elementor-heading-title { font-size: 2.6rem; font-weight: 700; letter-spacing: -.02em; }
+.sce-sec .sce-muted { opacity: .75; }
+.sce-sec .elementor-widget-divider { --divider-color: var(--sce-s-line); }
+/* Core testimonial widget */
+.sce-sec .elementor-widget-testimonial .elementor-testimonial-content { color: var(--sce-s-strong); font-size: 1.08rem; line-height: 1.6; }
+.sce-sec .elementor-widget-testimonial .elementor-testimonial-name { color: var(--sce-s-strong); }
+.sce-sec .elementor-widget-testimonial .elementor-testimonial-job { color: var(--sce-s-text); }
+.sce-sec .sce-quote .elementor-testimonial-content { font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.45; }
+/* Core icon box / image box */
+.sce-sec .elementor-widget-icon-box .elementor-icon-box-title,
+.sce-sec .elementor-widget-image-box .elementor-image-box-title { color: var(--sce-s-strong); font-size: 1.15rem; }
+.sce-sec .elementor-widget-icon-box .elementor-icon-box-description,
+.sce-sec .elementor-widget-image-box .elementor-image-box-description { color: var(--sce-s-text); }
+.sce-sec .elementor-widget-icon-box.elementor-view-stacked .elementor-icon { background-color: var(--sce-s-primary); color: #fff; fill: #fff; }
+.sce-sec .elementor-widget-icon-box.elementor-view-framed .elementor-icon,
+.sce-sec .elementor-widget-icon-box.elementor-view-default .elementor-icon { border-color: var(--sce-s-primary); color: var(--sce-s-primary); fill: var(--sce-s-primary); }
+.sce-sec--dark .elementor-widget-icon-box.elementor-view-default .elementor-icon,
+.sce-sec--image .elementor-widget-icon-box.elementor-view-default .elementor-icon,
+.sce-sec--accent .elementor-widget-icon-box.elementor-view-default .elementor-icon { color: var(--sce-s-secondary); fill: var(--sce-s-secondary); }
+.sce-sec .elementor-widget-icon-box .elementor-icon { font-size: 26px; }
+.sce-sec .elementor-widget-icon-box.elementor-view-stacked .elementor-icon { padding: .6em; }
+.sce-sec .elementor-image-box-img img { border-radius: 14px; }
+/* Sanctoria Elements (free and Pro) inside dark sections follow the section colors */
+.sce-sec--dark .elementor-widget[class*="elementor-widget-sce-"],
+.sce-sec--image .elementor-widget[class*="elementor-widget-sce-"],
+.sce-sec--accent .elementor-widget[class*="elementor-widget-sce-"] {
+	--sce-text: var(--sce-s-strong);
+	--sce-muted: var(--sce-s-text);
+	--sce-line: var(--sce-s-line);
+	--sce-bg: color-mix(in srgb, var(--wp--preset--color--primary-dark, #0f1a30) 88%, #fff);
+	--sce-surface: rgba(255, 255, 255, .06);
+	--sce-secondary: var(--sce-s-secondary);
+	--sce-primary: var(--sce-s-btn);
+	--sce-on-primary: #12161f;
+}
+@media (prefers-reduced-motion: reduce) {
+	.sce-sec .elementor-widget-button .elementor-button { transition: none; }
+	.sce-sec .elementor-widget-button .elementor-button:hover { transform: none; }
+}
+@media (forced-colors: active) {
+	.sce-sec .sce-card { border: 1px solid CanvasText; }
+}

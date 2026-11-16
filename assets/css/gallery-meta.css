@@ -1,0 +1,22 @@
+.sanctoria-gallery-meta { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dcdcde; }
+.sanctoria-gallery-meta__label { margin: 0 0 6px; }
+.sanctoria-gallery-meta__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 8px; }
+.sanctoria-gallery-meta__list:empty { display: none; }
+.sanctoria-gallery-meta__item { position: relative; margin: 0; border-radius: 3px; cursor: grab; touch-action: manipulation; }
+.sanctoria-gallery-meta__item:focus { outline: 2px solid #2271b1; outline-offset: 2px; box-shadow: none; }
+.sanctoria-gallery-meta__item.is-dragging { opacity: .45; cursor: grabbing; }
+.sanctoria-gallery-meta__item img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; pointer-events: none; }
+.sanctoria-gallery-meta__btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .72); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+.sanctoria-gallery-meta__btn:hover, .sanctoria-gallery-meta__btn:focus { background: #000; color: #fff; outline: 2px solid #fff; }
+.sanctoria-gallery-meta__btn:disabled { opacity: .35; cursor: default; }
+.sanctoria-gallery-meta__remove { position: absolute; top: 3px; inset-inline-end: 3px; }
+.sanctoria-gallery-meta__remove:hover, .sanctoria-gallery-meta__remove:focus { background: #b32d2e; }
+.sanctoria-gallery-meta__tools { position: absolute; bottom: 3px; inset-inline: 3px; display: flex; justify-content: space-between; }
+[dir="rtl"] .sanctoria-gallery-meta__tools span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+/* Buttons show on hover and keyboard focus; always on touch screens. */
+.sanctoria-gallery-meta__btn { opacity: 0; transition: opacity .15s; }
+.sanctoria-gallery-meta__item:hover .sanctoria-gallery-meta__btn, .sanctoria-gallery-meta__item:focus-within .sanctoria-gallery-meta__btn { opacity: 1; }
+.sanctoria-gallery-meta__item:hover .sanctoria-gallery-meta__btn:disabled, .sanctoria-gallery-meta__item:focus-within .sanctoria-gallery-meta__btn:disabled { opacity: .35; }
+@media (hover: none) { .sanctoria-gallery-meta__btn { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sanctoria-gallery-meta__btn { transition: none; } }
+.sanctoria-gallery-meta__clear { color: #b32d2e; }

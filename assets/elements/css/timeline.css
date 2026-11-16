@@ -1,0 +1,23 @@
+/* Sanctoria Timeline */
+.sce-timeline { --sce-tl-line: var(--sce-line); --sce-tl-marker: var(--sce-primary); --sce-tl-dot: 2.25rem; position: relative; display: grid; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.sce-timeline::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(var(--sce-tl-dot) / 2 - 1px); width: 2px; background: var(--sce-tl-line); }
+.sce-timeline__item { position: relative; display: grid; grid-template-columns: var(--sce-tl-dot) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.sce-timeline__marker { position: relative; z-index: 1; display: grid; place-items: center; width: var(--sce-tl-dot); height: var(--sce-tl-dot); border: 3px solid var(--sce-bg); border-radius: 50%; background: var(--sce-tl-marker); color: var(--sce-on-primary); font-size: .9rem; box-shadow: 0 0 0 2px var(--sce-tl-marker); }
+.sce-timeline__marker svg { width: 1em; height: 1em; fill: currentColor; }
+.sce-timeline__card { padding: 1.25rem 1.4rem; border: 1px solid var(--sce-line); border-radius: var(--sce-radius); background: var(--sce-surface); }
+.sce-timeline__image { display: block; width: 100%; height: auto; margin-bottom: 1rem; border-radius: calc(var(--sce-radius) * .75); }
+.sce-timeline__date { margin: 0 0 .3rem; color: var(--sce-primary); font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sce-timeline__title { margin: 0 0 .4rem; font-size: 1.15rem; }
+.sce-timeline__text { margin: 0; color: var(--sce-muted); }
+@media (min-width: 768px) {
+	.sce-timeline--alternate::before { inset-inline-start: calc(50% - 1px); }
+	.sce-timeline--alternate .sce-timeline__item { grid-template-columns: minmax(0, 1fr) var(--sce-tl-dot) minmax(0, 1fr); }
+	.sce-timeline--alternate .sce-timeline__marker { grid-column: 2; grid-row: 1; }
+	.sce-timeline--alternate .sce-timeline__item:nth-child(odd) .sce-timeline__card { grid-column: 1; grid-row: 1; text-align: end; }
+	.sce-timeline--alternate .sce-timeline__item:nth-child(even) .sce-timeline__card { grid-column: 3; grid-row: 1; }
+}
+.sce-reveal-ready [data-sce-reveal-item] .sce-timeline__card { transition: opacity .6s var(--sce-ease), transform .6s var(--sce-ease); }
+.sce-reveal-ready [data-sce-reveal-item]:not(.is-visible) .sce-timeline__card { opacity: 0; transform: translateY(1.5rem); }
+@media (prefers-reduced-motion: reduce) {
+	.sce-reveal-ready [data-sce-reveal-item] .sce-timeline__card { transition: none; opacity: 1; transform: none; }
+}

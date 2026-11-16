@@ -1,0 +1,50 @@
+.sce-alert {
+	--sce-alert-tone: var(--sce-accent);
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 16px 20px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--sce-alert-tone) 10%, var(--sce-bg));
+	color: var(--sce-text);
+	line-height: 1.55;
+}
+.sce-alert--success { --sce-alert-tone: #1e7d4f; }
+.sce-alert--warning { --sce-alert-tone: #a35a00; }
+.sce-alert--danger { --sce-alert-tone: #b3261e; }
+.sce-alert--note { --sce-alert-tone: var(--sce-secondary); }
+html[data-theme="dark"] .sce-alert--success { --sce-alert-tone: #5fd39b; }
+html[data-theme="dark"] .sce-alert--warning { --sce-alert-tone: #f2b25c; }
+html[data-theme="dark"] .sce-alert--danger { --sce-alert-tone: #ff8a80; }
+.sce-alert--outline { border-color: var(--sce-alert-tone); background: transparent; }
+.sce-alert--accent { border-inline-start: 4px solid var(--sce-alert-tone); border-radius: 4px; }
+.sce-alert--solid { background: var(--sce-alert-tone); color: #fff; }
+html[data-theme="dark"] .sce-alert--solid { color: #0f1420; }
+.sce-alert__icon { flex: none; display: inline-flex; color: var(--sce-alert-tone); line-height: 0; }
+.sce-alert--solid .sce-alert__icon { color: inherit; }
+.sce-alert__icon svg, .sce-alert__icon i { width: 24px; height: 24px; font-size: 24px; }
+.sce-alert__body { flex: 1; min-width: 0; }
+.elementor-widget[class*="elementor-widget-sce-"] .sce-alert p { margin: 0; }
+.elementor-widget[class*="elementor-widget-sce-"] .sce-alert .sce-alert__title { margin-bottom: 2px; }
+.sce-alert__link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.sce-alert__close {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	margin: -6px -8px -6px 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+.sce-alert__close:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.sce-alert__close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+[dir="rtl"] .sce-alert__close { margin: -6px 0 -6px -8px; }
+.sce-alert.is-closing { opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
+@media (prefers-reduced-motion: reduce) { .sce-alert.is-closing { transition: none; } }
+@media (forced-colors: active) { .sce-alert { border-color: CanvasText; } }

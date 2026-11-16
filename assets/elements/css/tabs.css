@@ -1,0 +1,55 @@
+/* Sanctoria Tabs */
+.sce-tabs { --sce-tab-accent: var(--sce-primary); }
+.sce-tabs__list { display: flex; gap: .25rem; margin: 0 0 1rem; overflow-x: auto; scrollbar-width: thin; }
+.sce-tabs--horizontal.sce-tabs--underline .sce-tabs__list { border-block-end: 1px solid var(--sce-line); }
+.sce-tabs--justify-center .sce-tabs__list { justify-content: center; }
+.sce-tabs--justify-stretch .sce-tabs__tab { flex: 1 1 0; justify-content: center; }
+.sce-tabs__tab {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: .5em;
+	min-height: 44px;
+	margin: 0;
+	padding: .6em 1.1em;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--sce-muted);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: color .2s, background-color .2s, box-shadow .2s;
+}
+.sce-tabs__tab:hover { color: var(--sce-text); }
+.sce-tabs__tab[aria-selected="true"] { color: var(--sce-text); }
+.sce-tabs--underline .sce-tabs__tab { box-shadow: inset 0 -2px 0 transparent; }
+.sce-tabs--underline .sce-tabs__tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--sce-tab-accent); }
+.sce-tabs--pills .sce-tabs__tab { border-radius: 999px; }
+.sce-tabs--pills .sce-tabs__tab[aria-selected="true"] { background: var(--sce-tab-accent); color: var(--sce-on-primary); }
+.sce-tabs--boxed .sce-tabs__list { gap: 0; margin-block-end: 0; }
+.sce-tabs--boxed .sce-tabs__tab { border: 1px solid transparent; border-block-end: 0; border-radius: 8px 8px 0 0; }
+.sce-tabs--boxed .sce-tabs__tab[aria-selected="true"] { border-color: var(--sce-line); background: var(--sce-bg); }
+.sce-tabs--boxed .sce-tabs__panel { padding: 1.25rem; border: 1px solid var(--sce-line); border-radius: 0 8px 8px 8px; background: var(--sce-bg); }
+[dir="rtl"] .sce-tabs--boxed .sce-tabs__panel { border-radius: 8px 0 8px 8px; }
+.sce-tabs__tab svg, .sce-tabs__tab i { width: 1em; height: 1em; font-size: 1em; fill: currentColor; }
+.sce-tabs__panel:focus-visible { outline: 2px solid var(--sce-accent); outline-offset: 4px; }
+.sce-tabs__panel > :last-child { margin-bottom: 0; }
+.sce-tabs__panel[hidden] { display: none; }
+.sce-tabs__panel:not([hidden]) { animation: sce-tab-in .25s var(--sce-ease); }
+@keyframes sce-tab-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (min-width: 768px) {
+	.sce-tabs--vertical { display: grid; grid-template-columns: minmax(160px, 28%) 1fr; gap: 1.5rem; align-items: start; }
+	.sce-tabs--vertical .sce-tabs__list { flex-direction: column; margin: 0; overflow: visible; border-inline-end: 1px solid var(--sce-line); }
+	.sce-tabs--vertical.sce-tabs--underline .sce-tabs__tab[aria-selected="true"] { box-shadow: inset -3px 0 0 var(--sce-tab-accent); }
+	[dir="rtl"] .sce-tabs--vertical.sce-tabs--underline .sce-tabs__tab[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--sce-tab-accent); }
+	.sce-tabs--vertical .sce-tabs__tab { justify-content: flex-start; text-align: start; }
+	.sce-tabs--vertical .sce-tabs__panel { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 767px) {
+	.sce-tabs--vertical .sce-tabs__list { border-block-end: 1px solid var(--sce-line); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.sce-tabs__panel:not([hidden]) { animation: none; }
+}
