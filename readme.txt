@@ -4,7 +4,7 @@ Tags: starter sites, elementor, portfolio, demo import, theme dashboard
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.7
+Stable tag: 0.11.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Companion for the Sanctoria theme: admin menu, Elementor starter sites, icons, h
 
 Sanctoria Companion adds the parts that a WordPress.org theme is not allowed to include:
 
-* A top-level Sanctoria admin menu with a Dashboard (getting started, Customizer shortcuts, system summary and a Modules tab), Theme Options, Pre-made Templates, Recommended Plugins, Icons Manager, Post Type Builder and System Status.
+* A top-level Sanctoria admin menu with a Dashboard (getting started, Customizer shortcuts, system summary and a Modules tab), Theme Options, Pre-made Templates, Recommended Plugins, Icons Manager, Post Type Builder, Speed check and System Status.
 * Header & Footer Builder: build the header and footer from rows and elements (logo, menus, search, cart, buttons, social icons, text/HTML, dark mode switch, footer menu, copyright) with drag and drop or the keyboard. While it is off, the theme's Customizer header and footer are used.
 * Mega menus: turn any top-level menu item into a 2 to 6 column panel with column headings and link descriptions, and add Icons Manager icons to menu items.
 * Pre-made Templates: filter by Elementor, Shop or Single Page, search, preview and import. The import window checks required plugins, lets you choose what to import (content, Customizer settings, Elementor global colors and fonts, menu and widgets, front page) and shows progress.
@@ -48,11 +48,22 @@ No. Imports only add content. The imported home page becomes the front page only
 
 Elementor (free) for all three, and WooCommerce for the Shop site.
 
+= What is Speed check? =
+
+Speed check (Sanctoria > Speed check) runs Google PageSpeed Insights on a URL on your site. You need a free Google API key; the plugin's help on that screen explains how to create one. Results come from Google (Lighthouse lab data and, when available, Chrome UX Report field data). The tested URL is sent to Google when you run a test.
+
 = Does Elementor load Google Fonts? =
 
 Not by default. While Elementor's "Google Fonts" setting (Elementor > Settings > Advanced) has never been saved, Sanctoria Companion makes its default "Disable", so pages make no requests to fonts.googleapis.com. If you choose "Enable" there, your choice is kept. Developers can keep Elementor's own default with `add_filter( 'sanctoria_companion_disable_elementor_google_fonts', '__return_false' );`. Sanctoria > System Status shows the current state.
 
 == Changelog ==
+
+= 0.11.9 =
+* Fix: System Status and Recommended Plugins show healthy items in green again (the Speed check colors no longer override them).
+
+= 0.11.8 =
+* Added: Speed check under the Sanctoria menu. It runs Google PageSpeed Insights (Lighthouse, by Google) for a same-site URL on mobile and desktop, with scores, lab metrics, field data (including INP when CrUX has it) and the top opportunities. A free Google API key is required; the key is never shown in full after it is saved. Results are cached, and the tested URL is sent to Google when you run a test.
+* Changed: header and footer builder logos use a display-sized image. Only the first visible (desktop) logo gets fetchpriority=high; mobile, off-canvas and footer copies are lazy-loaded.
 
 = 0.11.7 =
 * Fix: the admin menu icon is back to its normal size and follows the admin color scheme.

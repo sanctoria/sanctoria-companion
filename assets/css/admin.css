@@ -129,3 +129,38 @@
 .sc-card .sc-badge--pro{margin-right:8px;vertical-align:middle}
 .sc-card .sc-locked{color:#646970}
 img[hidden]{display:none!important}
+
+/* Speed check */
+.sc-speed-attribution{border-color:#1b2a4a;background:#f6f4ef}
+.sc-speed-attribution p{margin:0 0 8px}
+.sc-speed-attribution p:last-child{margin:0}
+.sc-speed-privacy{font-weight:600}
+.sc-speed-key-form label{font-weight:600}
+.sc-speed-results{margin-top:24px}
+.sc-speed-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.sc-speed-col{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:20px 24px}
+.sc-speed-col__head{align-items:baseline;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;margin-bottom:16px}
+.sc-speed-col h3{margin:0}
+.sc-speed-col h4{font-size:13px;margin:20px 0 8px}
+.sc-speed-report{font-size:13px}
+.sc-speed-scores{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 8px}
+.sc-speed-score{align-items:center;border:1px solid #dcdcde;border-radius:8px;display:flex;flex-direction:column;padding:12px 6px;text-align:center}
+.sc-speed-score__value{font-size:28px;font-weight:700;line-height:1.1}
+.sc-speed-score__label{color:#50575e;font-size:11px;margin-top:4px}
+.sc-speed-score--good{border-color:#00733b;background:#f0f9f4}
+.sc-speed-score--good .sc-speed-score__value{color:#00733b}
+.sc-speed-score--ok{border-color:#996800;background:#fff8e5}
+.sc-speed-score--ok .sc-speed-score__value{color:#996800}
+.sc-speed-score--poor{border-color:#b32d2e;background:#fcf0f1}
+.sc-speed-score--poor .sc-speed-score__value{color:#b32d2e}
+.sc-speed-state--good{color:#00733b;font-weight:600}
+.sc-speed-state--ok{color:#996800;font-weight:600}
+.sc-speed-state--poor{color:#b32d2e;font-weight:600}
+.sc-speed-crux{font-weight:400;margin-left:.35em}
+.sc-speed-error{color:#b32d2e;font-weight:600}
+.sc-speed-running{align-items:center;display:flex;gap:10px}
+.sc-speed-spinner{animation:sc-spin .7s linear infinite;border:3px solid #dcdcde;border-radius:50%;border-top-color:#1b2a4a;display:inline-block;height:18px;width:18px}
+@keyframes sc-spin{to{transform:rotate(360deg)}}
+@media (max-width:782px){
+	.sc-speed-scores{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

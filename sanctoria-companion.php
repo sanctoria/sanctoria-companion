@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Sanctoria Companion
  * Plugin URI:        https://sanctoria.com/
- * Description:       Companion for the Sanctoria theme: a Sanctoria admin menu with dashboard and system status, one-click Elementor starter sites, recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands.
- * Version:           0.11.7
+ * Description:       Companion for the Sanctoria theme: a Sanctoria admin menu with dashboard, system status and a Speed check (Google PageSpeed Insights), one-click Elementor starter sites, recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands.
+ * Version:           0.11.9
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Sanctoria
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SANCTORIA_COMPANION_VERSION', '0.11.7' );
+define( 'SANCTORIA_COMPANION_VERSION', '0.11.9' );
 define( 'SANCTORIA_COMPANION_FILE', __FILE__ );
 define( 'SANCTORIA_COMPANION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SANCTORIA_COMPANION_URL', plugin_dir_url( __FILE__ ) );
@@ -50,6 +50,7 @@ if ( is_admin() ) {
 	require_once SANCTORIA_COMPANION_DIR . 'includes/admin/child-theme.php';
 	require_once SANCTORIA_COMPANION_DIR . 'includes/admin/white-label-teaser.php';
 	require_once SANCTORIA_COMPANION_DIR . 'includes/admin/system-status.php';
+	require_once SANCTORIA_COMPANION_DIR . 'includes/admin/speed-check.php';
 	require_once SANCTORIA_COMPANION_DIR . 'includes/admin/ajax.php';
 }
 

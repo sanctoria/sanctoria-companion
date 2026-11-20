@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sanctoria Companion 0.11.7\n"
+"Project-Id-Version: Sanctoria Companion 0.11.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sanctoria-companion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T01:14:13+00:00\n"
+"POT-Creation-Date: 2026-11-16T01:59:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sanctoria-companion\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: sanctoria-companion.php
-msgid "Companion for the Sanctoria theme: a Sanctoria admin menu with dashboard and system status, one-click Elementor starter sites, recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands."
+msgid "Companion for the Sanctoria theme: a Sanctoria admin menu with dashboard, system status and a Speed check (Google PageSpeed Insights), one-click Elementor starter sites, recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands."
 msgstr ""
 
 #. Author of the plugin
@@ -43,6 +43,7 @@ msgid "You are not allowed to import starter sites."
 msgstr ""
 
 #: includes/admin/ajax.php:20
+#: includes/admin/speed-check.php:472
 msgid "Your session expired. Reload the page and try again."
 msgstr ""
 
@@ -343,8 +344,8 @@ msgstr ""
 #: includes/admin/class-sanctoria-companion-plugins-table.php:279
 #: includes/admin/templates.php:109
 #: includes/admin/templates.php:135
-#: includes/header-footer/render.php:380
-#: includes/header-footer/render.php:409
+#: includes/header-footer/render.php:428
+#: includes/header-footer/render.php:457
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:305
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:288
 msgid "(opens in a new tab)"
@@ -388,7 +389,7 @@ msgstr ""
 
 #: includes/admin/dashboard.php:100
 #: includes/admin/header-footer.php:137
-#: includes/header-footer/render.php:455
+#: includes/header-footer/render.php:503
 msgid "Footer"
 msgstr ""
 
@@ -763,6 +764,8 @@ msgid "Preview width"
 msgstr ""
 
 #: includes/admin/header-footer.php:199
+#: includes/admin/speed-check.php:510
+#: includes/admin/speed-check.php:528
 #: includes/header-footer/builder.php:49
 msgid "Desktop"
 msgstr ""
@@ -1269,6 +1272,285 @@ msgstr ""
 msgid "Plugins that work well with this theme. Nothing here is required except Elementor for the pre-made templates. Install, activate or update several at once with the checkboxes and Bulk actions."
 msgstr ""
 
+#: includes/admin/speed-check.php:20
+#: includes/admin/speed-check.php:629
+#: includes/admin/speed-check.php:738
+msgid "Speed check"
+msgstr ""
+
+#: includes/admin/speed-check.php:54
+msgid "Running the test. This can take up to a minute…"
+msgstr ""
+
+#: includes/admin/speed-check.php:55
+msgid "The test could not be completed."
+msgstr ""
+
+#: includes/admin/speed-check.php:95
+msgid "Enter a valid URL on this site."
+msgstr ""
+
+#: includes/admin/speed-check.php:100
+msgid "The URL must be on this site."
+msgstr ""
+
+#: includes/admin/speed-check.php:126
+msgid "Google returned a response that could not be read."
+msgstr ""
+
+#: includes/admin/speed-check.php:132
+msgid "Performance"
+msgstr ""
+
+#: includes/admin/speed-check.php:133
+msgid "Accessibility"
+msgstr ""
+
+#: includes/admin/speed-check.php:134
+msgid "Best Practices"
+msgstr ""
+
+#: includes/admin/speed-check.php:135
+msgid "SEO"
+msgstr ""
+
+#: includes/admin/speed-check.php:147
+#: includes/admin/speed-check.php:231
+msgid "First Contentful Paint"
+msgstr ""
+
+#: includes/admin/speed-check.php:148
+#: includes/admin/speed-check.php:232
+msgid "Largest Contentful Paint"
+msgstr ""
+
+#: includes/admin/speed-check.php:149
+msgid "Total Blocking Time"
+msgstr ""
+
+#: includes/admin/speed-check.php:150
+#: includes/admin/speed-check.php:234
+msgid "Cumulative Layout Shift"
+msgstr ""
+
+#: includes/admin/speed-check.php:151
+msgid "Speed Index"
+msgstr ""
+
+#. translators: %s: milliseconds.
+#: includes/admin/speed-check.php:176
+#: includes/admin/speed-check.php:250
+#, php-format
+msgid "%s ms"
+msgstr ""
+
+#: includes/admin/speed-check.php:233
+msgid "Interaction to Next Paint"
+msgstr ""
+
+#: includes/admin/speed-check.php:235
+msgid "Time to First Byte"
+msgstr ""
+
+#: includes/admin/speed-check.php:322
+msgid "Good"
+msgstr ""
+
+#: includes/admin/speed-check.php:325
+msgid "Needs improvement"
+msgstr ""
+
+#: includes/admin/speed-check.php:328
+msgid "Poor"
+msgstr ""
+
+#: includes/admin/speed-check.php:354
+msgid "Add a Google PageSpeed Insights API key to run a test."
+msgstr ""
+
+#: includes/admin/speed-check.php:399
+msgid "The test timed out. PageSpeed Insights can take 30 to 60 seconds; please try again."
+msgstr ""
+
+#: includes/admin/speed-check.php:401
+msgid "The test could not reach Google PageSpeed Insights. Check that this site can make outbound HTTPS requests and try again."
+msgstr ""
+
+#: includes/admin/speed-check.php:406
+msgid "The Google PageSpeed Insights API is rate-limited right now. Wait a few minutes and try again."
+msgstr ""
+
+#: includes/admin/speed-check.php:409
+msgid "Google rejected the request. Check that the PageSpeed Insights API is enabled for this key and that the key is correct."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/admin/speed-check.php:416
+#, php-format
+msgid "Google returned HTTP %d. Try again in a moment."
+msgstr ""
+
+#: includes/admin/speed-check.php:436
+msgid "You are not allowed to change this setting."
+msgstr ""
+
+#: includes/admin/speed-check.php:469
+msgid "You are not allowed to run a speed check."
+msgstr ""
+
+#: includes/admin/speed-check.php:510
+#: includes/admin/speed-check.php:528
+msgid "Mobile"
+msgstr ""
+
+#: includes/admin/speed-check.php:536
+msgid "View full report on pagespeed.web.dev"
+msgstr ""
+
+#: includes/admin/speed-check.php:548
+msgid "Lab metrics (Lighthouse)"
+msgstr ""
+
+#: includes/admin/speed-check.php:560
+msgid "Field data (Chrome UX Report)"
+msgstr ""
+
+#: includes/admin/speed-check.php:562
+msgid "Not enough data for this exact URL, so these figures are for the whole origin."
+msgstr ""
+
+#: includes/admin/speed-check.php:582
+msgid "No Chrome UX Report field data is available for this URL yet."
+msgstr ""
+
+#: includes/admin/speed-check.php:585
+msgid "Top opportunities"
+msgstr ""
+
+#: includes/admin/speed-check.php:589
+msgid "Opportunity"
+msgstr ""
+
+#: includes/admin/speed-check.php:590
+msgid "Estimated savings"
+msgstr ""
+
+#: includes/admin/speed-check.php:632
+msgid "API key saved."
+msgstr ""
+
+#: includes/admin/speed-check.php:634
+msgid "API key removed."
+msgstr ""
+
+#: includes/admin/speed-check.php:636
+msgid "That key does not look valid. Paste the key from the Google Cloud console."
+msgstr ""
+
+#: includes/admin/speed-check.php:641
+msgid "These results come from Google PageSpeed Insights (Lighthouse, by Google)."
+msgstr ""
+
+#: includes/admin/speed-check.php:642
+msgid "Lab metrics are collected in a simulated environment. Field data, when shown, comes from the Chrome User Experience Report (CrUX), including Interaction to Next Paint (INP)."
+msgstr ""
+
+#: includes/admin/speed-check.php:645
+msgid "Privacy: when you run a test, the URL is sent to Google’s PageSpeed Insights API."
+msgstr ""
+
+#: includes/admin/speed-check.php:651
+msgid "Google API key"
+msgstr ""
+
+#: includes/admin/speed-check.php:654
+msgid "A key is saved:"
+msgstr ""
+
+#: includes/admin/speed-check.php:658
+msgid "A free Google API key is required to run a test."
+msgstr ""
+
+#: includes/admin/speed-check.php:661
+msgid "Open the Google Cloud console and create or select a project."
+msgstr ""
+
+#: includes/admin/speed-check.php:662
+msgid "Enable the PageSpeed Insights API for that project."
+msgstr ""
+
+#: includes/admin/speed-check.php:663
+msgid "Go to Credentials, create an API key, and optionally restrict it to the PageSpeed Insights API."
+msgstr ""
+
+#: includes/admin/speed-check.php:664
+msgid "Paste the key below and save it. It will not be shown in full again."
+msgstr ""
+
+#: includes/admin/speed-check.php:668
+msgid "Google’s guide to getting a PageSpeed Insights API key"
+msgstr ""
+
+#: includes/admin/speed-check.php:676
+msgid "Replace API key"
+msgstr ""
+
+#: includes/admin/speed-check.php:676
+msgid "API key"
+msgstr ""
+
+#: includes/admin/speed-check.php:678
+msgid "Enter a new key to replace the saved one"
+msgstr ""
+
+#: includes/admin/speed-check.php:684
+msgid "Remove the saved key"
+msgstr ""
+
+#: includes/admin/speed-check.php:688
+msgid "Update key"
+msgstr ""
+
+#: includes/admin/speed-check.php:688
+msgid "Save key"
+msgstr ""
+
+#: includes/admin/speed-check.php:692
+msgid "Run a test"
+msgstr ""
+
+#: includes/admin/speed-check.php:693
+msgid "The home page is tested by default. You can enter any URL on this site. Mobile and desktop are checked together. Results are cached for six hours."
+msgstr ""
+
+#: includes/admin/speed-check.php:696
+msgid "URL to test"
+msgstr ""
+
+#: includes/admin/speed-check.php:701
+msgid "Run speed check"
+msgstr ""
+
+#: includes/admin/speed-check.php:704
+msgid "Save an API key first."
+msgstr ""
+
+#: includes/admin/speed-check.php:720
+msgid "Run a test to see Performance, Accessibility, Best Practices and SEO scores, lab metrics, field data and the top opportunities."
+msgstr ""
+
+#: includes/admin/speed-check.php:722
+msgid "Save an API key, then run a test to see results here."
+msgstr ""
+
+#: includes/admin/speed-check.php:739
+msgid "Test this site with Google PageSpeed Insights: Performance, Accessibility, Best Practices and SEO scores, lab metrics (FCP, LCP, TBT, CLS, Speed Index) and field data including INP."
+msgstr ""
+
+#: includes/admin/speed-check.php:740
+msgid "Open Speed check"
+msgstr ""
+
 #. translators: %s: child theme name.
 #: includes/admin/system-status.php:27
 #, php-format
@@ -1759,7 +2041,7 @@ msgid "The menu assigned to the Secondary location (handy for a top bar). One le
 msgstr ""
 
 #: includes/header-footer/builder.php:137
-#: includes/header-footer/render.php:348
+#: includes/header-footer/render.php:396
 msgid "Search"
 msgstr ""
 
@@ -1955,15 +2237,15 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: includes/header-footer/render.php:317
+#: includes/header-footer/render.php:365
 msgid "Secondary"
 msgstr ""
 
-#: includes/header-footer/render.php:317
+#: includes/header-footer/render.php:365
 msgid "Primary"
 msgstr ""
 
-#: includes/header-footer/render.php:418
+#: includes/header-footer/render.php:466
 msgid "Social media"
 msgstr ""
 

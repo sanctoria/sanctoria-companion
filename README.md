@@ -1,6 +1,6 @@
 # Sanctoria Companion
 
-Sanctoria Companion is the free companion plugin for the [Sanctoria theme](https://github.com/sanctoria/sanctoria-theme). It adds a Sanctoria admin menu with a dashboard and system status, one-click Elementor starter sites (Business, Portfolio, Shop, Church, Nonprofit and Restaurant), recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands.
+Sanctoria Companion is the free companion plugin for the [Sanctoria theme](https://github.com/sanctoria/sanctoria-theme). It adds a Sanctoria admin menu with a dashboard, Speed check (Google PageSpeed Insights) and system status, one-click Elementor starter sites (Business, Portfolio, Shop, Church, Nonprofit and Restaurant), recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands.
 
 ## Requirements
 

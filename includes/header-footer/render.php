@@ -274,18 +274,66 @@ function sanctoria_companion_hf_menu_button( $classes = '', $label = '' ) {
 // Element renderers.
 
 /**
+ * Temporary logo display height while a header-footer logo is printed.
+ *
+ * @param int|false|null $set Height to set, false to clear, null to read.
+ * @return int|null
+ */
+function sanctoria_companion_hf_logo_height_override( $set = null ) {
+	static $height = null;
+	if ( false === $set ) {
+		$height = null;
+	} elseif ( null !== $set ) {
+		$height = absint( $set );
+	}
+	return $height;
+}
+
+/**
+ * Use the header-footer logo max-height when computing image sizes.
+ *
+ * @param int    $height  Default height.
+ * @param string $context Logo context.
+ * @return int
+ */
+function sanctoria_companion_hf_filter_logo_height( $height, $context = 'primary' ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature matches the theme filter.
+	$override = sanctoria_companion_hf_logo_height_override();
+	return $override ? $override : $height;
+}
+add_filter( 'sanctoria_logo_display_height', 'sanctoria_companion_hf_filter_logo_height', 10, 2 );
+
+/**
  * Logo / site title.
  *
- * @param array $s Settings.
+ * The first visible (desktop, or shared all-devices) header logo gets
+ * fetchpriority=high. Mobile, tablet, off-canvas and footer copies are lazy.
+ *
+ * @param array $s       Settings.
+ * @param array $context Render context (area, device).
  */
-function sanctoria_companion_hf_el_logo( $s ) {
+function sanctoria_companion_hf_el_logo( $s, $context = array() ) {
 	if ( ! function_exists( 'sanctoria_site_branding' ) ) {
 		return;
 	}
-	$h = absint( $s['max_height'] );
-	echo '<div class="hf-logo' . ( empty( $s['tagline'] ) ? ' hf-logo--no-tagline' : '' ) . '" style="--hf-logo-height:' . esc_attr( $h ? $h : 60 ) . 'px">';
+	$h       = absint( isset( $s['max_height'] ) ? $s['max_height'] : 0 );
+	$h       = $h ? $h : 60;
+	$area    = isset( $context['area'] ) ? $context['area'] : 'header';
+	$device  = isset( $context['device'] ) ? $context['device'] : 'desktop';
+	$primary = ( 'header' === $area && ! in_array( $device, array( 'mobile', 'tablet', 'offcanvas' ), true ) );
+
+	if ( function_exists( 'sanctoria_logo_context' ) ) {
+		sanctoria_logo_context( $primary ? 'primary' : 'secondary' );
+	}
+	sanctoria_companion_hf_logo_height_override( $h );
+
+	echo '<div class="hf-logo' . ( empty( $s['tagline'] ) ? ' hf-logo--no-tagline' : '' ) . '" style="--hf-logo-height:' . esc_attr( (string) $h ) . 'px">';
 	sanctoria_site_branding();
 	echo '</div>';
+
+	sanctoria_companion_hf_logo_height_override( false );
+	if ( function_exists( 'sanctoria_logo_context' ) ) {
+		sanctoria_logo_context( 'primary' );
+	}
 }
 
 /**
