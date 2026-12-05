@@ -1,24 +1,25 @@
-=== Sanctoria Companion ===
+=== Sanctoria Companion – All-in-One Site Builder Toolkit ===
 Contributors: sanctoria
 Tags: starter sites, elementor, portfolio, demo import, theme dashboard
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.9
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Companion for the Sanctoria theme: admin menu, Elementor starter sites, icons, header builder, post types and WP-CLI.
+Companion for the Sanctoria theme: Speed check (Google PageSpeed Insights), Elementor starter sites, icons, header builder, post types and WP-CLI.
 
 == Description ==
 
 Sanctoria Companion adds the parts that a WordPress.org theme is not allowed to include:
 
 * A top-level Sanctoria admin menu with a Dashboard (getting started, Customizer shortcuts, system summary and a Modules tab), Theme Options, Pre-made Templates, Recommended Plugins, Icons Manager, Post Type Builder, Speed check and System Status.
+* Speed check (Sanctoria > Speed check) runs Google PageSpeed Insights on a URL on your site, for mobile and desktop. Results come from Google (Lighthouse lab data and, when available, Chrome UX Report field data). A free Google API key is required; the key is never shown in full after it is saved. Results are cached, and the tested URL is sent to Google when you run a test.
 * Header & Footer Builder: build the header and footer from rows and elements (logo, menus, search, cart, buttons, social icons, text/HTML, dark mode switch, footer menu, copyright) with drag and drop or the keyboard. While it is off, the theme's Customizer header and footer are used.
 * Mega menus: turn any top-level menu item into a 2 to 6 column panel with column headings and link descriptions, and add Icons Manager icons to menu items.
 * Pre-made Templates: filter by Elementor, Shop or Single Page, search, preview and import. The import window checks required plugins, lets you choose what to import (content, Customizer settings, Elementor global colors and fonts, menu and widgets, front page) and shows progress.
-* Three starter sites built with free Elementor widgets and flexbox containers: Business, Shop (with six sample WooCommerce products) and Portfolio.
+* Six starter sites built with free Elementor widgets and flexbox containers: Business, Shop (with eight sample WooCommerce products), Portfolio, Church and Parish, Nonprofit, and Restaurant.
 * Safe imports: nothing you already have is deleted or overwritten. Every imported page, product, image, category and menu is tagged, and "Remove imported demo" removes only those items and restores the settings the import changed (unless you changed them again since).
 * Recommended Plugins: a list of plugins that suit the theme, with source, installed and latest version and status, filtered views (All, To Install, Update Available, Active) and bulk Install, Activate and Update.
 * Icons Manager: a bundled set of 36 line icons plus your own uploaded SVG sets, added as tabs to Elementor's icon library. Uploaded SVGs are cleaned with an allow-list (no scripts, styles, event handlers or external links) and printed inline, so visitors download no icon fonts.
@@ -46,7 +47,7 @@ No. Imports only add content. The imported home page becomes the front page only
 
 = Which plugins do the starter sites need? =
 
-Elementor (free) for all three, and WooCommerce for the Shop site.
+Elementor (free) for all six, and WooCommerce for the Shop site.
 
 = What is Speed check? =
 
@@ -57,6 +58,9 @@ Speed check (Sanctoria > Speed check) runs Google PageSpeed Insights on a URL on
 Not by default. While Elementor's "Google Fonts" setting (Elementor > Settings > Advanced) has never been saved, Sanctoria Companion makes its default "Disable", so pages make no requests to fonts.googleapis.com. If you choose "Enable" there, your choice is kept. Developers can keep Elementor's own default with `add_filter( 'sanctoria_companion_disable_elementor_google_fonts', '__return_false' );`. Sanctoria > System Status shows the current state.
 
 == Changelog ==
+
+= 1.0.0 =
+* First 1.0 release. Same features as 0.11.9.
 
 = 0.11.9 =
 * Fix: System Status and Recommended Plugins show healthy items in green again (the Speed check colors no longer override them).
@@ -181,6 +185,11 @@ Not by default. While Elementor's "Google Fonts" setting (Elementor > Settings >
 
 = 0.1.0 =
 * Initial release.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First 1.0 release of Sanctoria Companion. Same features as 0.11.9; safe to update.
 
 == Copyright ==
 
