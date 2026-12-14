@@ -171,7 +171,7 @@ class Sanctoria_Companion_Plugins_Table extends WP_List_Table {
 			return '';
 		}
 		return sprintf(
-			'<label class="screen-reader-text" for="sc-plugin-%1$s">%2$s</label><input type="checkbox" id="sc-plugin-%1$s" name="sc_plugins[]" value="%1$s">',
+			'<label class="screen-reader-text" for="sc-plugin-%1$s">%2$s</label><input type="checkbox" id="sc-plugin-%1$s" name="sanctoria_plugins[]" value="%1$s">',
 			esc_attr( $item['slug'] ),
 			/* translators: %s: plugin name. */
 			esc_html( sprintf( __( 'Select %s', 'sanctoria-companion' ), $item['name'] ) )

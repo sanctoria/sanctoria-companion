@@ -128,7 +128,7 @@
 /* Child theme and white-label screens */
 .sc-card .sc-badge--pro{margin-right:8px;vertical-align:middle}
 .sc-card .sc-locked{color:#646970}
-img[hidden]{display:none!important}
+.sc-wrap img[hidden],.sc-card img[hidden]{display:none!important}
 
 /* Speed check */
 .sc-speed-attribution{border-color:#1b2a4a;background:#f6f4ef}

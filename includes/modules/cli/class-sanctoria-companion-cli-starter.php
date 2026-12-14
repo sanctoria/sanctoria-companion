@@ -78,10 +78,12 @@ class Sanctoria_Companion_CLI_Starter {
 		}
 		foreach ( Sanctoria_Companion_Importer::steps() as $step => $label ) {
 			WP_CLI::log( $label . '...' );
-			$result = Sanctoria_Companion_Importer::run_step( $slug, $step, $options );
-			if ( is_wp_error( $result ) ) {
-				WP_CLI::error( $result->get_error_message() );
-			}
+			do {
+				$result = Sanctoria_Companion_Importer::run_step( $slug, $step, $options );
+				if ( is_wp_error( $result ) ) {
+					WP_CLI::error( $result->get_error_message() );
+				}
+			} while ( ! empty( $result['more'] ) );
 			if ( ! empty( $result['message'] ) ) {
 				WP_CLI::log( '  ' . $result['message'] );
 			}
@@ -107,6 +109,9 @@ class Sanctoria_Companion_CLI_Starter {
 		}
 		WP_CLI::confirm( 'Remove all imported demo items?', $assoc_args );
 		$removed = Sanctoria_Companion_Importer::remove();
+		if ( ! empty( $removed['kept'] ) ) {
+			WP_CLI::log( 'Kept because they were changed after the import: ' . implode( ', ', $removed['kept'] ) );
+		}
 		WP_CLI::success( sprintf( 'Removed %d items, %d categories and %d menus.', $removed['posts'], $removed['terms'], $removed['menus'] ) );
 	}
 }

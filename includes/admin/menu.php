@@ -98,7 +98,7 @@ function sanctoria_companion_admin_pages() {
  */
 function sanctoria_companion_admin_menu() {
 	$brand  = sanctoria_companion_brand();
-	$hook   = add_menu_page( $brand, $brand, 'edit_theme_options', 'sanctoria-dashboard', 'sanctoria_companion_render_dashboard', sanctoria_companion_menu_icon(), 3 );
+	$hook   = add_menu_page( $brand, $brand, 'edit_theme_options', 'sanctoria-dashboard', 'sanctoria_companion_render_dashboard', sanctoria_companion_menu_icon(), 61 );
 	$active = sanctoria_companion_theme_active();
 
 	foreach ( sanctoria_companion_admin_pages() as $slug => $page ) {
@@ -180,6 +180,28 @@ function sanctoria_companion_redirect_theme_dashboard() {
 add_action( 'admin_init', 'sanctoria_companion_redirect_theme_dashboard' );
 
 /**
+ * Tags and attributes allowed in the bundled admin header icon (SVG).
+ *
+ * @return array
+ */
+function sanctoria_companion_menu_icon_kses() {
+	return array(
+		'svg'  => array(
+			'xmlns'       => true,
+			'viewbox'     => true,
+			'width'       => true,
+			'height'      => true,
+			'aria-hidden' => true,
+			'focusable'   => true,
+		),
+		'path' => array(
+			'd'    => true,
+			'fill' => true,
+		),
+	);
+}
+
+/**
  * Admin assets for companion screens.
  *
  * @param string $hook Page hook.
@@ -223,7 +245,7 @@ function sanctoria_companion_screen_header( $title ) {
 	<div class="sc-header">
 		<div class="sc-header__brand">
 			<?php if ( ! sanctoria_companion_is_white_label() ) : ?>
-				<span class="sc-header__logo" aria-hidden="true"><?php echo file_get_contents( SANCTORIA_COMPANION_DIR . 'assets/images/menu-icon.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Bundled static SVG. ?></span>
+				<span class="sc-header__logo" aria-hidden="true"><?php echo wp_kses( (string) file_get_contents( SANCTORIA_COMPANION_DIR . 'assets/images/menu-icon.svg' ), sanctoria_companion_menu_icon_kses() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Bundled local file. ?></span>
 			<?php endif; ?>
 			<h1><?php echo esc_html( $title ); ?></h1>
 		</div>

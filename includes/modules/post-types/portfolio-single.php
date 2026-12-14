@@ -244,7 +244,7 @@ add_shortcode( 'sanctoria_project_gallery', 'sanctoria_companion_project_gallery
 function sanctoria_companion_portfolio_facts_html( $post = null ) {
 	$post  = get_post( $post );
 	$facts = array();
-	$terms = get_the_terms( $post, 'portfolio_category' );
+	$terms = get_the_terms( $post, 'sanctoria_portfolio_cat' );
 	if ( is_array( $terms ) && $terms ) {
 		$links = array();
 		foreach ( $terms as $t ) {

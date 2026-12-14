@@ -219,19 +219,9 @@
 						state.device = d;
 						render( '#hf-device-' + d );
 					},
-				}, [ el( 'span', { class: 'dashicons ' + ( 'desktop' === d ? 'dashicons-desktop' : 'dashicons-smartphone' ), 'aria-hidden': 'true' } ), info.label, info.locked ? el( 'span', { class: 'hf-badge', text: t.pro } ) : null ] ) );
+				}, [ el( 'span', { class: 'dashicons ' + ( 'desktop' === d ? 'dashicons-desktop' : 'dashicons-smartphone' ), 'aria-hidden': 'true' } ), info.label ] ) );
 			} );
 			panel.appendChild( dev );
-		}
-
-		var deviceInfo = devices[ state.device ];
-		if ( deviceInfo.locked ) {
-			panel.appendChild( el( 'div', { class: 'hf-locked-device notice notice-warning inline' }, [
-				el( 'p', { text: t.lockedDevice } ),
-				cfg.licenseUrl ? el( 'p', {}, [ el( 'a', { class: 'button button-primary', href: cfg.licenseUrl, text: t.activate } ) ] ) : null,
-			] ) );
-			bindFocus( focusSelector );
-			return;
 		}
 
 		var l = layout( area, state.device );
@@ -258,7 +248,7 @@
 		} );
 		panel.appendChild( grid );
 
-		if ( 'header' === area && deviceIds.length < 2 ) {
+		if ( 'header' === area && 'desktop' === state.device ) {
 			panel.appendChild( el( 'p', { class: 'hf-note' }, [ el( 'span', { class: 'dashicons dashicons-smartphone', 'aria-hidden': 'true' } ), ' ' + t.mobileAuto ] ) );
 		} else if ( 'header' === area && 'desktop' !== state.device ) {
 			panel.appendChild( el( 'p', { class: 'hf-note', text: t.mobileEmpty } ) );

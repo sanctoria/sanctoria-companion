@@ -248,7 +248,7 @@ abstract class Sanctoria_Companion_Widget_Base extends \Elementor\Widget_Base {
 			array(
 				'name'     => $id . '_background',
 				'types'    => array( 'classic', 'gradient' ),
-				'exclude'  => array( 'image' ),
+				'exclude'  => array( 'image' ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control argument (hides the image background option), not a WP_Query parameter.
 				'selector' => $sel,
 			)
 		);

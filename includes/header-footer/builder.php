@@ -3,7 +3,8 @@
  * Header & Footer Builder: data model, element registry and sanitization.
  *
  * Layouts are stored in one option. Each area (header, footer) has devices
- * (desktop; add-ons can add mobile), each device has three rows (top, main,
+ * (the header has desktop and phone layouts; the footer is shared by all
+ * screens), each device has three rows (top, main,
  * bottom), each row has zones holding element ids in order. Element settings
  * and row settings are stored once and shared by every device.
  *
@@ -37,36 +38,52 @@ function sanctoria_companion_hf_zones( $area ) {
 }
 
 /**
- * Builder configuration: devices per area. Add-ons add devices (mobile) here.
+ * Builder configuration: devices per area. The header has a desktop layout and
+ * a separate phone layout (both free); the footer is one layout for all screens.
  *
- * @return array area => array( devices => id => array( label, locked ) ).
+ * @return array area => array( devices => id => array( label ) ).
  */
 function sanctoria_companion_hf_config() {
 	$config = array(
 		'header' => array(
 			'devices' => array(
 				'desktop' => array(
-					'label'  => __( 'Desktop', 'sanctoria-companion' ),
-					'locked' => false,
+					'label' => __( 'Desktop', 'sanctoria-companion' ),
+				),
+				'mobile'  => array(
+					'label' => __( 'Phone', 'sanctoria-companion' ),
 				),
 			),
 		),
 		'footer' => array(
 			'devices' => array(
 				'desktop' => array(
-					'label'  => __( 'All screens', 'sanctoria-companion' ),
-					'locked' => false,
+					'label' => __( 'All screens', 'sanctoria-companion' ),
 				),
 			),
 		),
 	);
 
 	/**
-	 * Filter the builder configuration (add devices such as a separate mobile header).
+	 * Filter the builder configuration (for example to add a tablet layout).
 	 *
 	 * @param array $config Configuration.
 	 */
-	return apply_filters( 'sanctoria_companion_hf_config', $config );
+	$config = apply_filters( 'sanctoria_companion_hf_config', $config );
+
+	// Desktop and phone layouts are built in and always editable, whatever an add-on changes.
+	$builtin = array(
+		'header' => array( 'desktop', 'mobile' ),
+		'footer' => array( 'desktop' ),
+	);
+	foreach ( $builtin as $area => $devices ) {
+		foreach ( $devices as $device ) {
+			if ( isset( $config[ $area ]['devices'][ $device ] ) ) {
+				unset( $config[ $area ]['devices'][ $device ]['locked'], $config[ $area ]['devices'][ $device ]['pro'] );
+			}
+		}
+	}
+	return $config;
 }
 
 /**
@@ -450,8 +467,9 @@ function sanctoria_companion_hf_preview_data() {
 	if ( ! current_user_can( 'edit_theme_options' ) || ! wp_verify_nonce( sanitize_key( $_POST['sanctoria_hf_preview_nonce'] ), 'sanctoria_hf_preview' ) ) {
 		return null;
 	}
-	$raw = json_decode( wp_unslash( $_POST['sanctoria_hf_preview'] ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized next.
-	if ( ! is_array( $raw ) ) {
+	// Nonce and capability are checked above; the decoded layout is sanitized against the builder schema next.
+	$raw = sanctoria_companion_hf_decode_json( wp_unslash( $_POST['sanctoria_hf_preview'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Unslashed here; sanitized by sanctoria_companion_hf_sanitize().
+	if ( ! $raw ) {
 		return null;
 	}
 	$cache = sanctoria_companion_hf_sanitize( $raw );
@@ -584,8 +602,24 @@ function sanctoria_companion_hf_sanitize_field( $field, $value ) {
 }
 
 /**
- * Sanitize a full data set posted by the builder. Locked devices and locked
- * elements keep their stored values; unknown element ids (for example from a
+ * Decode a JSON layout posted by the builder. Callers check the nonce and the
+ * capability first; the result is still untrusted until it has gone through
+ * sanctoria_companion_hf_sanitize().
+ *
+ * @param mixed $json Unslashed JSON string.
+ * @return array Decoded array, empty when invalid or too large.
+ */
+function sanctoria_companion_hf_decode_json( $json ) {
+	if ( ! is_string( $json ) || '' === $json || strlen( $json ) > 1048576 ) {
+		return array();
+	}
+	$data = json_decode( $json, true, 16 );
+	return is_array( $data ) ? $data : array();
+}
+
+/**
+ * Sanitize a full data set posted by the builder. Elements an add-on has
+ * locked keep their stored values; unknown element ids (for example from a
  * deactivated add-on) are kept so nothing is lost.
  *
  * @param array $raw Raw decoded data.
@@ -603,10 +637,7 @@ function sanctoria_companion_hf_sanitize( $raw ) {
 
 	foreach ( array( 'header', 'footer' ) as $area ) {
 		$zones = sanctoria_companion_hf_zones( $area );
-		foreach ( $config[ $area ]['devices'] as $device => $info ) {
-			if ( ! empty( $info['locked'] ) ) {
-				continue;
-			}
+		foreach ( array_keys( $config[ $area ]['devices'] ) as $device ) {
 			if ( ! isset( $raw[ $area ][ $device ] ) ) {
 				continue;
 			}
@@ -660,7 +691,7 @@ function sanctoria_companion_hf_sanitize( $raw ) {
 	 * Filter sanitized builder data before it is saved (add-ons sanitize their own keys).
 	 *
 	 * @param array $out Sanitized data.
-	 * @param array $raw Raw posted data.
+	 * @param array $raw Posted data with keys and values cleaned as plain text (use $out for the schema-sanitized values).
 	 */
-	return apply_filters( 'sanctoria_companion_hf_sanitize', $out, $raw );
+	return apply_filters( 'sanctoria_companion_hf_sanitize', $out, sanctoria_companion_sanitize_deep( $raw ) );
 }

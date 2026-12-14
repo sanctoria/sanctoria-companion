@@ -176,11 +176,6 @@ class Sanctoria_Companion_Importer {
 			return $data;
 		}
 
-		// Imports can take a while on shared hosting.
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Not allowed on every host.
-		}
-
 		$method = 'step_' . $step;
 		if ( method_exists( __CLASS__, $method ) ) {
 			$result = call_user_func( array( __CLASS__, $method ), $site, $data, $log, $options );
@@ -281,15 +276,20 @@ class Sanctoria_Companion_Importer {
 				'log'     => $log,
 			);
 		}
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-
+		// Images are imported a few per request, so no request runs long enough
+		// to hit the host's time limit. The step reports "more" until all are in.
+		$batch = (int) apply_filters( 'sanctoria_companion_import_media_batch', 4 );
+		$batch = max( 1, $batch );
 		$count = 0;
+		$more  = false;
 		foreach ( (array) ( isset( $data['images'] ) ? $data['images'] : array() ) as $name ) {
 			$name = sanitize_file_name( $name );
 			if ( isset( $log['images'][ $name ] ) && get_post( $log['images'][ $name ] ) ) {
 				continue;
+			}
+			if ( $count >= $batch ) {
+				$more = true;
+				break;
 			}
 			$path = 0 === strpos( $name, 'lib-' ) ? self::library_image( substr( $name, 4 ) ) : self::file( $site, 'images/' . $name . '.jpg' );
 			if ( ! $path ) {
@@ -323,6 +323,9 @@ class Sanctoria_Companion_Importer {
 			if ( is_wp_error( $id ) || ! $id ) {
 				continue;
 			}
+			if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+			}
 			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
 			if ( ! empty( $data['image_alts'][ $name ] ) ) {
 				update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $data['image_alts'][ $name ] ) );
@@ -332,9 +335,11 @@ class Sanctoria_Companion_Importer {
 			++$count;
 			self::save_log( $log );
 		}
+		$total = isset( $log['images'] ) ? count( (array) $log['images'] ) : 0;
 		return array(
 			/* translators: %d: number of images. */
-			'message' => sprintf( _n( '%d image imported.', '%d images imported.', $count, 'sanctoria-companion' ), $count ),
+			'message' => sprintf( _n( '%d image imported.', '%d images imported.', $total, 'sanctoria-companion' ), $total ),
+			'more'    => $more,
 			'log'     => $log,
 		);
 	}
@@ -466,9 +471,9 @@ class Sanctoria_Companion_Importer {
 				if ( isset( $log['images'][ $item['image'] ] ) ) {
 					set_post_thumbnail( $id, (int) $log['images'][ $item['image'] ] );
 				}
-				$term = self::term( 'portfolio_category', sanitize_title( $item['category'] ), sanitize_text_field( $item['category'] ), $log );
+				$term = self::term( 'sanctoria_portfolio_cat', sanitize_title( $item['category'] ), sanitize_text_field( $item['category'] ), $log );
 				if ( $term ) {
-					wp_set_object_terms( $id, array( $term ), 'portfolio_category' );
+					wp_set_object_terms( $id, array( $term ), 'sanctoria_portfolio_cat' );
 				}
 				if ( ! empty( $item['client'] ) ) {
 					update_post_meta( $id, 'sanctoria_client', sanitize_text_field( $item['client'] ) );
@@ -706,7 +711,7 @@ class Sanctoria_Companion_Importer {
 					case 'page':
 						return isset( $log['pages'][ $key ] ) ? (string) get_permalink( $log['pages'][ $key ] ) : home_url( '/' );
 					case 'term':
-						foreach ( array( 'product_cat', 'portfolio_category', 'category' ) as $tax ) {
+						foreach ( array( 'product_cat', 'sanctoria_portfolio_cat', 'category' ) as $tax ) {
 							if ( isset( $log['terms'][ $tax . ':' . $key ] ) ) {
 								$link = get_term_link( (int) $log['terms'][ $tax . ':' . $key ], $tax );
 								return is_wp_error( $link ) ? home_url( '/' ) : $link;
@@ -935,15 +940,17 @@ class Sanctoria_Companion_Importer {
 
 		if ( ! empty( $data['header_footer'] ) && function_exists( 'sanctoria_companion_hf_sanitize' ) && empty( $log['header_footer'] ) ) {
 			if ( ! isset( $log['backup']['header_footer'] ) ) {
-				$log['backup']['header_footer'] = get_option( SANCTORIA_COMPANION_HF_OPTION );
+				$log['backup']['header_footer'] = get_option( SANCTORIA_COMPANION_HF_OPTION, null );
 			}
 			$hf = self::replace_placeholders( $data['header_footer'], $log );
 			if ( function_exists( 'sanctoria_companion_hf_defaults' ) && is_array( $hf ) ) {
 				$hf = array_replace_recursive( sanctoria_companion_hf_defaults(), $hf );
 			}
 			update_option( SANCTORIA_COMPANION_HF_OPTION, sanctoria_companion_hf_sanitize( is_array( $hf ) ? $hf : array() ), true );
-			$log['header_footer'] = true;
-			$messages[]           = __( 'Header and footer builder layout applied.', 'sanctoria-companion' );
+			// Remember exactly what was saved, so removing the demo only restores the old layout while this one is unchanged.
+			$log['applied']['header_footer'] = get_option( SANCTORIA_COMPANION_HF_OPTION, null );
+			$log['header_footer']            = true;
+			$messages[]                      = __( 'Header and footer builder layout applied.', 'sanctoria-companion' );
 		}
 
 		return array(
@@ -997,7 +1004,7 @@ class Sanctoria_Companion_Importer {
 				'menu-item-type'      => 'post_type',
 			);
 		} elseif ( 'term' === $parts[0] ) {
-			foreach ( array( 'product_cat', 'portfolio_category', 'category' ) as $tax ) {
+			foreach ( array( 'product_cat', 'sanctoria_portfolio_cat', 'category' ) as $tax ) {
 				if ( isset( $log['terms'][ $tax . ':' . $parts[1] ] ) ) {
 					$args += array(
 						'menu-item-object-id' => (int) $log['terms'][ $tax . ':' . $parts[1] ],
@@ -1098,6 +1105,7 @@ class Sanctoria_Companion_Importer {
 					$log['backup']['options'][ $key ] = get_option( $key, null );
 				}
 				update_option( $key, $value );
+				$log['applied']['options'][ $key ] = get_option( $key, null );
 			}
 		}
 
@@ -1141,6 +1149,7 @@ class Sanctoria_Companion_Importer {
 			'posts' => 0,
 			'terms' => 0,
 			'menus' => 0,
+			'kept'  => array(),
 		);
 
 		// Posts, pages, products, portfolio items and attachments tagged by the importer.
@@ -1180,7 +1189,7 @@ class Sanctoria_Companion_Importer {
 		// Menus and terms created by the importer.
 		$terms = get_terms(
 			array(
-				'taxonomy'   => array_values( array_filter( array( 'nav_menu', 'product_cat', 'portfolio_category', 'category' ), 'taxonomy_exists' ) ),
+				'taxonomy'   => array_values( array_filter( array( 'nav_menu', 'product_cat', 'sanctoria_portfolio_cat', 'category' ), 'taxonomy_exists' ) ),
 				'hide_empty' => false,
 				'meta_key'   => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Admin-only cleanup.
 			)
@@ -1252,15 +1261,29 @@ class Sanctoria_Companion_Importer {
 			}
 		}
 
-		if ( array_key_exists( 'header_footer', isset( $log['backup'] ) ? $log['backup'] : array() ) && defined( 'SANCTORIA_COMPANION_HF_OPTION' ) ) {
-			if ( null === $log['backup']['header_footer'] ) {
-				delete_option( SANCTORIA_COMPANION_HF_OPTION );
+		// Header and footer layout: put the previous layout back only while the
+		// layout is still exactly the one the import saved. If it was edited
+		// after the import (or the import log predates this check), it is kept.
+		if ( defined( 'SANCTORIA_COMPANION_HF_OPTION' ) && isset( $log['backup'] ) && array_key_exists( 'header_footer', $log['backup'] ) ) {
+			if ( isset( $log['applied'] ) && array_key_exists( 'header_footer', $log['applied'] ) && get_option( SANCTORIA_COMPANION_HF_OPTION, null ) === $log['applied']['header_footer'] ) {
+				$old = $log['backup']['header_footer'];
+				if ( null === $old || false === $old ) {
+					delete_option( SANCTORIA_COMPANION_HF_OPTION );
+				} else {
+					update_option( SANCTORIA_COMPANION_HF_OPTION, $old, true );
+				}
 			} else {
-				update_option( SANCTORIA_COMPANION_HF_OPTION, $log['backup']['header_footer'], true );
+				$removed['kept'][] = 'header_footer';
 			}
 		}
+		// Other options the import set: same rule, restored only while unchanged.
 		if ( ! empty( $log['backup']['options'] ) && is_array( $log['backup']['options'] ) ) {
 			foreach ( $log['backup']['options'] as $key => $old ) {
+				$key = sanitize_key( $key );
+				if ( ! isset( $log['applied']['options'] ) || ! array_key_exists( $key, $log['applied']['options'] ) || get_option( $key, null ) !== $log['applied']['options'][ $key ] ) {
+					$removed['kept'][] = $key;
+					continue;
+				}
 				if ( null === $old || false === $old ) {
 					delete_option( $key );
 				} else {

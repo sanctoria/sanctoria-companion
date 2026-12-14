@@ -101,7 +101,7 @@ function sanctoria_companion_shop_filters() {
 			'render'   => 'sanctoria_companion_filter_render_cat',
 			'query'    => 'sanctoria_companion_filter_query_cat',
 			'active'   => function () {
-				return count( sanctoria_companion_filter_values( 'sc_cat' ) );
+				return count( sanctoria_companion_filter_values( 'sanctoria_cat' ) );
 			},
 			'group'    => true,
 			'priority' => 10,
@@ -120,7 +120,7 @@ function sanctoria_companion_shop_filters() {
 			'render'   => 'sanctoria_companion_filter_render_stock',
 			'query'    => 'sanctoria_companion_filter_query_stock',
 			'active'   => function () {
-				return sanctoria_companion_filter_values( 'sc_stock' ) ? 1 : 0;
+				return sanctoria_companion_filter_values( 'sanctoria_stock' ) ? 1 : 0;
 			},
 			'group'    => false,
 			'priority' => 90,
@@ -145,7 +145,7 @@ function sanctoria_companion_shop_filters() {
  * Category checkboxes (nested).
  */
 function sanctoria_companion_filter_render_cat() {
-	$selected = sanctoria_companion_filter_values( 'sc_cat' );
+	$selected = sanctoria_companion_filter_values( 'sanctoria_cat' );
 	$terms    = get_terms(
 		array(
 			'taxonomy'   => 'product_cat',
@@ -170,7 +170,7 @@ function sanctoria_companion_filter_render_cat() {
 		echo '<ul class="sc-filter__list">';
 		foreach ( $by_parent[ $parent_id ] as $t ) {
 			printf(
-				'<li><label class="sc-check"><input type="checkbox" name="sc_cat[]" value="%1$s" %2$s> <span>%3$s</span> <span class="sc-check__count">(%4$d)</span></label>',
+				'<li><label class="sc-check"><input type="checkbox" name="sanctoria_cat[]" value="%1$s" %2$s> <span>%3$s</span> <span class="sc-check__count">(%4$d)</span></label>',
 				esc_attr( $t->slug ),
 				checked( in_array( $t->slug, $selected, true ), true, false ),
 				esc_html( $t->name ),
@@ -214,8 +214,8 @@ function sanctoria_companion_filter_render_price() {
  */
 function sanctoria_companion_filter_render_stock() {
 	printf(
-		'<label class="sc-check sc-filter--inline"><input type="checkbox" name="sc_stock" value="1" %1$s> <span>%2$s</span></label>',
-		checked( (bool) sanctoria_companion_filter_values( 'sc_stock' ), true, false ),
+		'<label class="sc-check sc-filter--inline"><input type="checkbox" name="sanctoria_stock" value="1" %1$s> <span>%2$s</span></label>',
+		checked( (bool) sanctoria_companion_filter_values( 'sanctoria_stock' ), true, false ),
 		esc_html__( 'In stock only', 'sanctoria-companion' )
 	);
 }
@@ -226,7 +226,7 @@ function sanctoria_companion_filter_render_stock() {
  * @param WP_Query $q Query.
  */
 function sanctoria_companion_filter_query_cat( $q ) {
-	$cats = sanctoria_companion_filter_values( 'sc_cat' );
+	$cats = sanctoria_companion_filter_values( 'sanctoria_cat' );
 	if ( $cats ) {
 		$tax   = (array) $q->get( 'tax_query' );
 		$tax[] = array(
@@ -245,7 +245,7 @@ function sanctoria_companion_filter_query_cat( $q ) {
  * @param WP_Query $q Query.
  */
 function sanctoria_companion_filter_query_stock( $q ) {
-	if ( sanctoria_companion_filter_values( 'sc_stock' ) ) {
+	if ( sanctoria_companion_filter_values( 'sanctoria_stock' ) ) {
 		$tax   = (array) $q->get( 'tax_query' );
 		$tax[] = array(
 			'taxonomy' => 'product_visibility',

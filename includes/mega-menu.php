@@ -136,7 +136,25 @@ function sanctoria_companion_mega_fields( $item_id, $item, $depth ) {
 add_action( 'wp_nav_menu_item_custom_fields', 'sanctoria_companion_mega_fields', 10, 3 );
 
 /**
- * One shared icon list and a little CSS for the menu screen.
+ * A little CSS for the menu screen, added to the admin stylesheet queue.
+ *
+ * @param string $hook Admin page hook.
+ */
+function sanctoria_companion_mega_admin_style( $hook ) {
+	if ( 'nav-menus.php' !== $hook || ! sanctoria_companion_theme_active() ) {
+		return;
+	}
+	wp_register_style( 'sanctoria-companion-mega-admin', false, array(), SANCTORIA_COMPANION_VERSION );
+	wp_enqueue_style( 'sanctoria-companion-mega-admin' );
+	wp_add_inline_style(
+		'sanctoria-companion-mega-admin',
+		'.sanctoria-mega-fields{border-top:1px solid #dcdcde;clear:both;margin:10px 0 8px;padding-top:6px}.sanctoria-mega-fields p{margin:6px 0}.sanctoria-mega-fields[data-depth]:not([data-depth="0"]) .sanctoria-mega-fields__top{display:none}.sanctoria-hf-badge{background:#8c6a22;border-radius:3px;color:#fff;font-size:10px;font-style:normal;font-weight:700;padding:2px 5px;text-transform:uppercase}'
+	);
+}
+add_action( 'admin_enqueue_scripts', 'sanctoria_companion_mega_admin_style' );
+
+/**
+ * One shared icon list for the menu screen.
  */
 function sanctoria_companion_mega_admin_footer() {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -148,7 +166,6 @@ function sanctoria_companion_mega_admin_footer() {
 		echo '<option value="' . esc_attr( $choice ) . '"></option>';
 	}
 	echo '</datalist>';
-	echo '<style>.sanctoria-mega-fields{border-top:1px solid #dcdcde;clear:both;margin:10px 0 8px;padding-top:6px}.sanctoria-mega-fields p{margin:6px 0}.sanctoria-mega-fields[data-depth]:not([data-depth="0"]) .sanctoria-mega-fields__top{display:none}.sanctoria-hf-badge{background:#8c6a22;border-radius:3px;color:#fff;font-size:10px;font-style:normal;font-weight:700;padding:2px 5px;text-transform:uppercase}</style>';
 }
 add_action( 'admin_footer', 'sanctoria_companion_mega_admin_footer' );
 
@@ -164,7 +181,7 @@ function sanctoria_companion_mega_save( $menu_id, $item_id ) {
 	if ( ! current_user_can( 'edit_theme_options' ) || ! isset( $_POST['sanctoria_mega'][ $item_id ]['present'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- See above.
 		return;
 	}
-	$raw = wp_unslash( $_POST['sanctoria_mega'][ $item_id ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below.
+	$raw = sanctoria_companion_sanitize_deep( wp_unslash( $_POST['sanctoria_mega'][ $item_id ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized recursively here.
 	$raw = is_array( $raw ) ? $raw : array();
 	$s   = sanctoria_companion_mega_settings( $item_id );
 
@@ -177,7 +194,7 @@ function sanctoria_companion_mega_save( $menu_id, $item_id ) {
 	 * Filter mega menu settings before saving (add-ons sanitize their own keys).
 	 *
 	 * @param array $s       Settings.
-	 * @param array $raw     Raw posted values.
+	 * @param array $raw     Posted values, sanitized as plain text (keys as keys).
 	 * @param int   $item_id Item id.
 	 */
 	$s = apply_filters( 'sanctoria_companion_mega_save', $s, $raw, $item_id );

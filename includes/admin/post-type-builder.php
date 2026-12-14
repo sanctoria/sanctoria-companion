@@ -84,20 +84,20 @@ function sanctoria_companion_ptb_save() {
 
 	if ( $is ) {
 		if ( ! isset( $data[ $kind ][ $key ] ) ) {
-			wp_safe_redirect( sanctoria_companion_ptb_url( array( 'sc_msg' => 'missing' ) ) );
+			wp_safe_redirect( sanctoria_companion_ptb_url( array( 'sanctoria_msg' => 'missing' ) ) );
 			exit;
 		}
 	} else {
 		$error = sanctoria_companion_ptb_key_error( $key, $kind );
 		if ( $error ) {
 			set_transient( 'sanctoria_companion_ptb_error_' . get_current_user_id(), $error, 60 );
-			wp_safe_redirect( sanctoria_companion_ptb_url( $back + array( 'sc_msg' => 'error' ) ) );
+			wp_safe_redirect( sanctoria_companion_ptb_url( $back + array( 'sanctoria_msg' => 'error' ) ) );
 			exit;
 		}
 	}
 	if ( '' === $singular || '' === $plural ) {
 		set_transient( 'sanctoria_companion_ptb_error_' . get_current_user_id(), __( 'Please fill in the singular and plural names.', 'sanctoria-companion' ), 60 );
-		wp_safe_redirect( sanctoria_companion_ptb_url( $back + array( 'sc_msg' => 'error' ) ) );
+		wp_safe_redirect( sanctoria_companion_ptb_url( $back + array( 'sanctoria_msg' => 'error' ) ) );
 		exit;
 	}
 
@@ -132,7 +132,7 @@ function sanctoria_companion_ptb_save() {
 	$data[ $kind ][ $key ] = $cfg;
 	update_option( 'sanctoria_companion_custom_types', $data );
 	update_option( 'sanctoria_companion_flush_rewrite', 1, false );
-	wp_safe_redirect( sanctoria_companion_ptb_url( array( 'sc_msg' => $is ? 'updated' : 'created' ) ) );
+	wp_safe_redirect( sanctoria_companion_ptb_url( array( 'sanctoria_msg' => $is ? 'updated' : 'created' ) ) );
 	exit;
 }
 add_action( 'admin_post_sanctoria_companion_ptb_save', 'sanctoria_companion_ptb_save' );
@@ -151,7 +151,7 @@ function sanctoria_companion_ptb_delete() {
 	unset( $data[ $kind ][ $key ] );
 	update_option( 'sanctoria_companion_custom_types', $data );
 	update_option( 'sanctoria_companion_flush_rewrite', 1, false );
-	wp_safe_redirect( sanctoria_companion_ptb_url( array( 'sc_msg' => 'deleted' ) ) );
+	wp_safe_redirect( sanctoria_companion_ptb_url( array( 'sanctoria_msg' => 'deleted' ) ) );
 	exit;
 }
 add_action( 'admin_post_sanctoria_companion_ptb_delete', 'sanctoria_companion_ptb_delete' );
@@ -184,7 +184,7 @@ function sanctoria_companion_render_post_types() {
 	$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
 	$kind   = isset( $_GET['kind'] ) && 'taxonomies' === $_GET['kind'] ? 'taxonomies' : 'post_types';
 	$key    = isset( $_GET['key'] ) ? sanitize_key( wp_unslash( $_GET['key'] ) ) : '';
-	$msg    = isset( $_GET['sc_msg'] ) ? sanitize_key( wp_unslash( $_GET['sc_msg'] ) ) : '';
+	$msg    = isset( $_GET['sanctoria_msg'] ) ? sanitize_key( wp_unslash( $_GET['sanctoria_msg'] ) ) : '';
 	// phpcs:enable
 	$data = sanctoria_companion_ptb_get();
 	?>

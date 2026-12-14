@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sanctoria Companion – All-in-One Site Builder Toolkit 1.0.0\n"
+"Project-Id-Version: Sanctoria Companion – All-in-One Site Builder Toolkit 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sanctoria-companion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T19:29:01+00:00\n"
+"POT-Creation-Date: 2026-12-14T06:41:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sanctoria-companion\n"
@@ -50,141 +50,149 @@ msgid "Your session expired. Reload the page and try again."
 msgstr ""
 
 #. translators: 1: posts, 2: terms, 3: menus.
-#: includes/admin/ajax.php:55
+#: includes/admin/ajax.php:53
 #, php-format
 msgid "Removed %1$d items, %2$d categories and %3$d menus."
 msgstr ""
 
+#: includes/admin/ajax.php:55
+msgid "Settings you changed after the import, such as your header and footer layout, were kept as they are."
+msgstr ""
+
 #: includes/admin/child-theme.php:20
-#: includes/admin/child-theme.php:67
-#: includes/admin/child-theme.php:81
+#: includes/admin/child-theme.php:76
+#: includes/admin/child-theme.php:90
 msgid "Child Theme"
 msgstr ""
 
-#: includes/admin/child-theme.php:88
+#: includes/admin/child-theme.php:96
+msgid "Go to Appearance > Themes"
+msgstr ""
+
+#: includes/admin/child-theme.php:102
 msgid "Do you need a child theme?"
 msgstr ""
 
-#: includes/admin/child-theme.php:89
+#: includes/admin/child-theme.php:103
 msgid "Most sites do not. Colors, fonts, layouts, the header and the footer are all changed in the Customizer, in Header & Footer, or in Elementor. Those settings are stored in the database and are kept when the theme is updated. You only need a child theme if you want to add your own CSS or PHP files that should survive those updates."
 msgstr ""
 
-#: includes/admin/child-theme.php:90
-msgid "A child theme is a small extra theme that uses Sanctoria underneath. WordPress loads your files from the child, and everything else from Sanctoria. After it is created, this site will switch to the child automatically and will look the same as it does now: your Customizer settings, menus and widgets are copied over."
+#: includes/admin/child-theme.php:104
+msgid "A child theme is a small extra theme that uses Sanctoria underneath. WordPress loads your files from the child, and everything else from Sanctoria. After it is created, it appears under Appearance > Themes and you activate it yourself. Your Customizer settings are copied to it, so the site looks the same once you do."
 msgstr ""
 
 #. translators: %s: active child theme name.
-#: includes/admin/child-theme.php:95
+#: includes/admin/child-theme.php:109
 #, php-format
 msgid "This site is already using the child theme “%s”. You can still create another child, but only one can be active at a time."
 msgstr ""
 
-#: includes/admin/child-theme.php:102
+#: includes/admin/child-theme.php:116
 msgid "Create a child theme"
 msgstr ""
 
-#: includes/admin/child-theme.php:108
+#: includes/admin/child-theme.php:122
 #: includes/admin/post-type-builder.php:261
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:72
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:216
 msgid "Name"
 msgstr ""
 
-#: includes/admin/child-theme.php:111
+#: includes/admin/child-theme.php:125
 msgid "Shown under Appearance > Themes. A folder name is generated from this."
 msgstr ""
 
-#: includes/admin/child-theme.php:115
+#: includes/admin/child-theme.php:129
 msgid "Screenshot (optional)"
 msgstr ""
 
-#: includes/admin/child-theme.php:120
+#: includes/admin/child-theme.php:134
 msgid "Choose a screenshot"
 msgstr ""
 
-#: includes/admin/child-theme.php:120
+#: includes/admin/child-theme.php:134
 msgid "Choose image"
 msgstr ""
 
-#: includes/admin/child-theme.php:121
+#: includes/admin/child-theme.php:135
 #: includes/admin/post-type-builder.php:315
-#: includes/modules/post-types/post-types.php:687
+#: includes/modules/post-types/post-types.php:694
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/child-theme.php:123
+#: includes/admin/child-theme.php:137
 msgid "Used on the Themes screen. If you skip this, a default image is used."
 msgstr ""
 
-#: includes/admin/child-theme.php:127
-msgid "Create and activate child theme"
+#: includes/admin/child-theme.php:141
+msgid "Create child theme"
 msgstr ""
 
-#: includes/admin/child-theme.php:132
+#: includes/admin/child-theme.php:146
 msgid "Or download the ready-made starter"
 msgstr ""
 
-#: includes/admin/child-theme.php:133
+#: includes/admin/child-theme.php:147
 msgid "Prefer to install it yourself? Download Sanctoria Child as a zip, then go to Appearance > Themes > Add New > Upload Theme."
 msgstr ""
 
-#: includes/admin/child-theme.php:137
+#: includes/admin/child-theme.php:151
 msgid "Download Sanctoria Child zip"
 msgstr ""
 
-#: includes/admin/child-theme.php:180
+#: includes/admin/child-theme.php:196
 msgid "Please enter a longer name."
 msgstr ""
 
-#: includes/admin/child-theme.php:191
+#: includes/admin/child-theme.php:207
 msgid "A child theme with this name already exists. Choose a different name."
 msgstr ""
 
-#: includes/admin/child-theme.php:231
+#: includes/admin/child-theme.php:247
 msgid "You are not allowed to create a child theme."
 msgstr ""
 
-#: includes/admin/child-theme.php:235
+#: includes/admin/child-theme.php:251
 msgid "Activate the Sanctoria theme first."
 msgstr ""
 
-#: includes/admin/child-theme.php:241
+#: includes/admin/child-theme.php:257
 msgid "Please enter a name for the child theme."
 msgstr ""
 
-#: includes/admin/child-theme.php:259
+#: includes/admin/child-theme.php:275
 msgid "Could not create the theme folder. Check that WordPress can write to wp-content/themes."
 msgstr ""
 
 #. translators: %s: parent brand name.
-#: includes/admin/child-theme.php:270
+#: includes/admin/child-theme.php:286
 #, php-format
 msgid "A child theme of %s. Add your own CSS and PHP here so they are kept when the parent theme is updated."
 msgstr ""
 
-#: includes/admin/child-theme.php:302
+#: includes/admin/child-theme.php:318
 msgid "Could not write the child theme files."
 msgstr ""
 
 #. translators: %s: child theme name.
-#: includes/admin/child-theme.php:330
+#: includes/admin/child-theme.php:344
 #, php-format
-msgid "“%s” is now the active theme. Your Customizer settings, menus and widgets were copied across, so the site should look the same. Add your own CSS in the child’s style.css, or PHP in functions.php."
+msgid "“%s” was created. It is not active yet: activate it under Appearance > Themes when you are ready. Your Customizer settings were copied to it, so the site should look the same. Add your own CSS in the child’s style.css, or PHP in functions.php."
 msgstr ""
 
-#: includes/admin/child-theme.php:340
+#: includes/admin/child-theme.php:354
 msgid "You are not allowed to download this file."
 msgstr ""
 
-#: includes/admin/child-theme.php:346
+#: includes/admin/child-theme.php:360
 msgid "The starter child theme is missing from this plugin."
 msgstr ""
 
-#: includes/admin/child-theme.php:350
+#: includes/admin/child-theme.php:364
 msgid "This server cannot build a zip file (the ZipArchive PHP extension is not available)."
 msgstr ""
 
-#: includes/admin/child-theme.php:356
+#: includes/admin/child-theme.php:370
 msgid "Could not create the zip file."
 msgstr ""
 
@@ -246,13 +254,13 @@ msgstr[1] ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:152
 #: includes/admin/class-sanctoria-companion-plugins-table.php:271
-#: assets/js/templates.js:113
+#: assets/js/templates.js:112
 msgid "Install"
 msgstr ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:155
 #: includes/admin/class-sanctoria-companion-plugins-table.php:273
-#: assets/js/templates.js:113
+#: assets/js/templates.js:112
 msgid "Activate"
 msgstr ""
 
@@ -269,11 +277,11 @@ msgstr ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:193
 #: includes/admin/dashboard.php:198
-#: includes/admin/header-footer.php:127
-#: includes/admin/header-footer.php:185
-#: includes/admin/templates.php:94
-#: includes/admin/templates.php:115
-#: includes/admin/templates.php:130
+#: includes/admin/header-footer.php:123
+#: includes/admin/header-footer.php:181
+#: includes/admin/templates.php:95
+#: includes/admin/templates.php:116
+#: includes/admin/templates.php:131
 #: includes/admin/white-label-teaser.php:45
 #: includes/library.php:229
 #: includes/mega-menu.php:131
@@ -311,7 +319,7 @@ msgid "Latest: %s"
 msgstr ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:250
-#: assets/js/templates.js:86
+#: assets/js/templates.js:85
 msgid "Active"
 msgstr ""
 
@@ -320,12 +328,12 @@ msgid "Update available"
 msgstr ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:252
-#: assets/js/templates.js:86
+#: assets/js/templates.js:85
 msgid "Installed, not active"
 msgstr ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:253
-#: assets/js/templates.js:86
+#: assets/js/templates.js:85
 msgid "Not installed"
 msgstr ""
 
@@ -338,14 +346,14 @@ msgid "Premium add-on"
 msgstr ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:279
-#: includes/header-footer/builder.php:173
+#: includes/header-footer/builder.php:190
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:128
 msgid "Learn more"
 msgstr ""
 
 #: includes/admin/class-sanctoria-companion-plugins-table.php:279
-#: includes/admin/templates.php:109
-#: includes/admin/templates.php:135
+#: includes/admin/templates.php:110
+#: includes/admin/templates.php:136
 #: includes/header-footer/render.php:428
 #: includes/header-footer/render.php:457
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-map.php:305
@@ -385,12 +393,12 @@ msgid "Layout and sidebars"
 msgstr ""
 
 #: includes/admin/dashboard.php:99
-#: includes/admin/header-footer.php:136
+#: includes/admin/header-footer.php:132
 msgid "Header"
 msgstr ""
 
 #: includes/admin/dashboard.php:100
-#: includes/admin/header-footer.php:137
+#: includes/admin/header-footer.php:133
 #: includes/header-footer/render.php:503
 msgid "Footer"
 msgstr ""
@@ -494,54 +502,50 @@ msgid "Header & Footer"
 msgstr ""
 
 #: includes/admin/header-footer.php:40
-msgid "Separate mobile header layout"
-msgstr ""
-
-#: includes/admin/header-footer.php:41
 msgid "Headers and footers built with Elementor, shown by conditions (pages, posts, archives, shop, specific IDs)"
 msgstr ""
 
-#: includes/admin/header-footer.php:42
+#: includes/admin/header-footer.php:41
 msgid "Per-page header and footer choice"
 msgstr ""
 
-#: includes/admin/header-footer.php:43
+#: includes/admin/header-footer.php:42
 msgid "Account, widget area, off-canvas button and Elementor template elements"
 msgstr ""
 
-#: includes/admin/header-footer.php:44
+#: includes/admin/header-footer.php:43
 msgid "Sticky effects: shrink, color change, hide on scroll down, logo swap"
 msgstr ""
 
-#: includes/admin/header-footer.php:45
+#: includes/admin/header-footer.php:44
 msgid "Full-screen off-canvas menu with extra content"
 msgstr ""
 
-#: includes/admin/header-footer.php:46
+#: includes/admin/header-footer.php:45
 msgid "Mega menus with images, custom widths and Elementor template content"
 msgstr ""
 
-#: includes/admin/header-footer.php:47
+#: includes/admin/header-footer.php:46
 msgid "Single, archive, search and 404 templates with Site Builder widgets"
 msgstr ""
 
-#: includes/admin/header-footer.php:48
+#: includes/admin/header-footer.php:47
 msgid "One-page effects: section snapping, dot navigation, scroll progress, back to top"
 msgstr ""
 
-#: includes/admin/header-footer.php:91
+#: includes/admin/header-footer.php:89
 msgid "Top row"
 msgstr ""
 
-#: includes/admin/header-footer.php:92
+#: includes/admin/header-footer.php:90
 msgid "Main row"
 msgstr ""
 
-#: includes/admin/header-footer.php:93
+#: includes/admin/header-footer.php:91
 msgid "Bottom row"
 msgstr ""
 
-#: includes/admin/header-footer.php:96
+#: includes/admin/header-footer.php:94
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:155
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:108
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:167
@@ -549,248 +553,241 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: includes/admin/header-footer.php:97
+#: includes/admin/header-footer.php:95
 #: includes/modules/elements/class-sanctoria-companion-widget-base.php:413
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:112
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:147
 msgid "Center"
 msgstr ""
 
-#: includes/admin/header-footer.php:98
+#: includes/admin/header-footer.php:96
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:156
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-breadcrumbs.php:116
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:175
 msgid "End"
 msgstr ""
 
-#: includes/admin/header-footer.php:99
+#: includes/admin/header-footer.php:97
 msgid "Column 1"
 msgstr ""
 
-#: includes/admin/header-footer.php:100
+#: includes/admin/header-footer.php:98
 msgid "Column 2"
 msgstr ""
 
-#: includes/admin/header-footer.php:101
+#: includes/admin/header-footer.php:99
 msgid "Column 3"
 msgstr ""
 
-#: includes/admin/header-footer.php:102
+#: includes/admin/header-footer.php:100
 msgid "Column 4"
 msgstr ""
 
-#: includes/admin/header-footer.php:104
+#: includes/admin/header-footer.php:102
 msgid "Add element"
 msgstr ""
 
 #. translators: %s: zone name, e.g. "Main row, End".
-#: includes/admin/header-footer.php:106
+#: includes/admin/header-footer.php:104
 #, php-format
 msgid "Add element to %s"
 msgstr ""
 
-#: includes/admin/header-footer.php:107
+#: includes/admin/header-footer.php:105
 msgid "Every element is already placed."
 msgstr ""
 
-#: includes/admin/header-footer.php:108
+#: includes/admin/header-footer.php:106
 msgid "Settings"
 msgstr ""
 
 #. translators: %s: element name.
 #. translators: %s: row name.
-#: includes/admin/header-footer.php:110
-#: includes/admin/header-footer.php:114
+#: includes/admin/header-footer.php:108
+#: includes/admin/header-footer.php:112
 #, php-format
 msgid "%s settings"
 msgstr ""
 
 #. translators: %s: element name.
-#: includes/admin/header-footer.php:112
+#: includes/admin/header-footer.php:110
 #, php-format
 msgid "Remove %s"
 msgstr ""
 
-#: includes/admin/header-footer.php:115
-#: includes/admin/templates.php:146
+#: includes/admin/header-footer.php:113
+#: includes/admin/templates.php:147
 #: includes/modules/post-types/portfolio-single.php:165
 #: includes/modules/sections/sections.php:214
-#: assets/js/templates.js:181
+#: assets/js/templates.js:180
 msgid "Close"
 msgstr ""
 
-#: includes/admin/header-footer.php:116
+#: includes/admin/header-footer.php:114
 msgid "Done"
 msgstr ""
 
 #. translators: 1: element name, 2: zone name.
-#: includes/admin/header-footer.php:118
+#: includes/admin/header-footer.php:116
 #, php-format
 msgid "%1$s moved to %2$s."
 msgstr ""
 
 #. translators: 1: element name, 2: zone name.
-#: includes/admin/header-footer.php:120
+#: includes/admin/header-footer.php:118
 #, php-format
 msgid "%1$s added to %2$s."
 msgstr ""
 
 #. translators: %s: element name.
-#: includes/admin/header-footer.php:122
+#: includes/admin/header-footer.php:120
 #, php-format
 msgid "%s removed."
 msgstr ""
 
-#: includes/admin/header-footer.php:123
+#: includes/admin/header-footer.php:121
 msgid "Drag to move, or focus an element and use the left and right arrow keys."
 msgstr ""
 
-#: includes/admin/header-footer.php:124
+#: includes/admin/header-footer.php:122
 msgid "Locked: activate your Sanctoria Pro license to edit. It keeps showing on your site."
 msgstr ""
 
-#: includes/admin/header-footer.php:125
-msgid "This layout is locked until a Pro license is activated. If one is saved, it keeps showing on your site."
-msgstr ""
-
-#: includes/admin/header-footer.php:126
-msgid "Activate license"
-msgstr ""
-
-#: includes/admin/header-footer.php:128
+#: includes/admin/header-footer.php:124
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:99
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:110
 msgid "Network"
 msgstr ""
 
-#: includes/admin/header-footer.php:129
+#: includes/admin/header-footer.php:125
 msgid "Link, email or phone"
 msgstr ""
 
-#: includes/admin/header-footer.php:130
+#: includes/admin/header-footer.php:126
 msgid "Add link"
 msgstr ""
 
-#: includes/admin/header-footer.php:131
+#: includes/admin/header-footer.php:127
 msgid "Remove link"
 msgstr ""
 
-#: includes/admin/header-footer.php:132
+#: includes/admin/header-footer.php:128
 msgid "You have unsaved changes."
 msgstr ""
 
-#: includes/admin/header-footer.php:133
+#: includes/admin/header-footer.php:129
 msgid "On phones, menus move into the slide-in menu (opened by a menu button added to the main row), the center zone stays, and buttons hide on small screens."
 msgstr ""
 
-#: includes/admin/header-footer.php:134
+#: includes/admin/header-footer.php:130
 msgid "Drop elements here"
 msgstr ""
 
-#: includes/admin/header-footer.php:135
+#: includes/admin/header-footer.php:131
 msgid "Area"
 msgstr ""
 
-#: includes/admin/header-footer.php:138
+#: includes/admin/header-footer.php:134
 msgid "Use this builder for the site header"
 msgstr ""
 
-#: includes/admin/header-footer.php:139
+#: includes/admin/header-footer.php:135
 msgid "Use this builder for the site footer"
 msgstr ""
 
-#: includes/admin/header-footer.php:140
+#: includes/admin/header-footer.php:136
 msgid "On: visitors see this layout"
 msgstr ""
 
-#: includes/admin/header-footer.php:141
+#: includes/admin/header-footer.php:137
 msgid "Off: Theme Options layout is used"
 msgstr ""
 
-#: includes/admin/header-footer.php:142
+#: includes/admin/header-footer.php:138
 msgid "Layout for"
 msgstr ""
 
-#: includes/admin/header-footer.php:143
+#: includes/admin/header-footer.php:139
 msgid "Leave the phone layout empty to use the desktop layout on phones too."
 msgstr ""
 
-#: includes/admin/header-footer.php:161
+#: includes/admin/header-footer.php:157
 msgid "Header & Footer Builder"
 msgstr ""
 
-#: includes/admin/header-footer.php:164
+#: includes/admin/header-footer.php:160
 msgid "Header and footer saved."
 msgstr ""
 
-#: includes/admin/header-footer.php:167
+#: includes/admin/header-footer.php:163
 msgid "Header and footer reset to the defaults."
 msgstr ""
 
-#: includes/admin/header-footer.php:170
+#: includes/admin/header-footer.php:166
 msgid "Build the site header and footer from rows and elements. While the builder is off for an area, the header or footer from Theme Options is used."
 msgstr ""
 
-#: includes/admin/header-footer.php:176
+#: includes/admin/header-footer.php:172
 msgid "The builder needs JavaScript."
 msgstr ""
 
-#: includes/admin/header-footer.php:179
+#: includes/admin/header-footer.php:175
 msgid "Save header & footer"
 msgstr ""
 
-#: includes/admin/header-footer.php:180
-#: includes/admin/templates.php:68
-#: includes/admin/templates.php:170
+#: includes/admin/header-footer.php:176
+#: includes/admin/templates.php:69
+#: includes/admin/templates.php:171
 msgid "View site"
 msgstr ""
 
-#: includes/admin/header-footer.php:185
+#: includes/admin/header-footer.php:181
 msgid "More with Sanctoria Pro"
 msgstr ""
 
-#: includes/admin/header-footer.php:191
+#: includes/admin/header-footer.php:187
 msgid "See what Pro adds"
 msgstr ""
 
-#: includes/admin/header-footer.php:196
+#: includes/admin/header-footer.php:192
 msgid "Live preview"
 msgstr ""
 
-#: includes/admin/header-footer.php:197
+#: includes/admin/header-footer.php:193
 msgid "Updates as you edit. Visitors see changes only after you save."
 msgstr ""
 
-#: includes/admin/header-footer.php:198
+#: includes/admin/header-footer.php:194
 msgid "Preview width"
 msgstr ""
 
-#: includes/admin/header-footer.php:199
+#: includes/admin/header-footer.php:195
 #: includes/admin/speed-check.php:510
 #: includes/admin/speed-check.php:528
-#: includes/header-footer/builder.php:49
+#: includes/header-footer/builder.php:51
 msgid "Desktop"
 msgstr ""
 
-#: includes/admin/header-footer.php:200
+#: includes/admin/header-footer.php:196
+#: includes/header-footer/builder.php:54
 #: includes/header-footer/social-icons.php:36
 msgid "Phone"
 msgstr ""
 
-#: includes/admin/header-footer.php:203
+#: includes/admin/header-footer.php:199
 msgid "Site preview"
 msgstr ""
 
-#: includes/admin/header-footer.php:212
+#: includes/admin/header-footer.php:208
 msgid "Reset the header and footer layouts to the defaults?"
 msgstr ""
 
-#: includes/admin/header-footer.php:212
+#: includes/admin/header-footer.php:208
 msgid "Reset layouts to defaults"
 msgstr ""
 
-#: includes/admin/header-footer.php:223
-#: includes/admin/header-footer.php:238
+#: includes/admin/header-footer.php:219
+#: includes/admin/header-footer.php:235
 msgid "You are not allowed to change the header and footer."
 msgstr ""
 
@@ -805,7 +802,7 @@ msgstr ""
 
 #: includes/admin/icons-manager.php:166
 #: includes/admin/post-type-builder.php:181
-#: includes/admin/recommended-plugins.php:366
+#: includes/admin/recommended-plugins.php:374
 msgid "You are not allowed to view this page."
 msgstr ""
 
@@ -922,7 +919,7 @@ msgid "Pre-made Templates"
 msgstr ""
 
 #: includes/admin/menu.php:52
-#: includes/admin/recommended-plugins.php:375
+#: includes/admin/recommended-plugins.php:383
 msgid "Recommended Plugins"
 msgstr ""
 
@@ -937,16 +934,16 @@ msgid "System Status"
 msgstr ""
 
 #. translators: %s: version.
-#: includes/admin/menu.php:234
+#: includes/admin/menu.php:256
 #, php-format
 msgid "Companion %s"
 msgstr ""
 
-#: includes/admin/menu.php:249
+#: includes/admin/menu.php:271
 msgid "The Sanctoria theme is not active, so theme options and starter sites are hidden."
 msgstr ""
 
-#: includes/admin/menu.php:251
+#: includes/admin/menu.php:273
 msgid "Go to Themes"
 msgstr ""
 
@@ -1169,7 +1166,7 @@ msgid "Remove, keep content"
 msgstr ""
 
 #: includes/admin/post-type-builder.php:487
-#: includes/admin/templates.php:168
+#: includes/admin/templates.php:169
 msgid "Cancel"
 msgstr ""
 
@@ -1222,55 +1219,55 @@ msgid "Makes sure emails from your site (forms, orders) actually arrive."
 msgstr ""
 
 #. translators: 1: plugin name, 2: error.
-#: includes/admin/recommended-plugins.php:307
-#: includes/admin/recommended-plugins.php:316
+#: includes/admin/recommended-plugins.php:315
+#: includes/admin/recommended-plugins.php:324
 #, php-format
 msgid "%1$s could not be installed: %2$s"
 msgstr ""
 
-#: includes/admin/recommended-plugins.php:315
+#: includes/admin/recommended-plugins.php:323
 msgid "WordPress could not write to the plugins folder. Please install it from Plugins > Add New."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/admin/recommended-plugins.php:320
+#: includes/admin/recommended-plugins.php:328
 #, php-format
 msgid "%s installed."
 msgstr ""
 
 #. translators: 1: plugin name, 2: error.
-#: includes/admin/recommended-plugins.php:328
+#: includes/admin/recommended-plugins.php:336
 #, php-format
 msgid "%1$s could not be activated: %2$s"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/admin/recommended-plugins.php:332
+#: includes/admin/recommended-plugins.php:340
 #, php-format
 msgid "%s activated."
 msgstr ""
 
-#: includes/admin/recommended-plugins.php:343
+#: includes/admin/recommended-plugins.php:351
 msgid "The update could not be completed."
 msgstr ""
 
 #. translators: 1: plugin name, 2: error.
-#: includes/admin/recommended-plugins.php:345
+#: includes/admin/recommended-plugins.php:353
 #, php-format
 msgid "%1$s could not be updated: %2$s"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/admin/recommended-plugins.php:352
+#: includes/admin/recommended-plugins.php:360
 #, php-format
 msgid "%s updated."
 msgstr ""
 
-#: includes/admin/recommended-plugins.php:356
+#: includes/admin/recommended-plugins.php:364
 msgid "Nothing to do for the selected plugins."
 msgstr ""
 
-#: includes/admin/recommended-plugins.php:381
+#: includes/admin/recommended-plugins.php:389
 msgid "Plugins that work well with this theme. Nothing here is required except Elementor for the pre-made templates. Install, activate or update several at once with the checkboxes and Bulk actions."
 msgstr ""
 
@@ -1670,121 +1667,121 @@ msgstr ""
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:131
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-accordion.php:144
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:69
-#: assets/js/templates.js:121
+#: assets/js/templates.js:120
 msgid "None"
 msgstr ""
 
-#: includes/admin/templates.php:50
+#: includes/admin/templates.php:51
 msgid "Pre-made Website Templates"
 msgstr ""
 
 #. translators: %s: starter site name.
-#: includes/admin/templates.php:62
+#: includes/admin/templates.php:63
 #, php-format
 msgid "The %s import did not finish. Remove what was imported, then try again."
 msgstr ""
 
 #. translators: %s: starter site name.
-#: includes/admin/templates.php:65
+#: includes/admin/templates.php:66
 #, php-format
 msgid "Imported starter site: %s. To import a different one, remove it first."
 msgstr ""
 
-#: includes/admin/templates.php:69
+#: includes/admin/templates.php:70
 msgid "Remove the imported pages, products, images, menu and widgets, and restore the settings the import changed? Content you created yourself is not touched."
 msgstr ""
 
-#: includes/admin/templates.php:69
+#: includes/admin/templates.php:70
 msgid "Remove imported demo"
 msgstr ""
 
-#: includes/admin/templates.php:75
+#: includes/admin/templates.php:76
 msgid "Filter templates"
 msgstr ""
 
-#: includes/admin/templates.php:81
 #: includes/admin/templates.php:82
+#: includes/admin/templates.php:83
 msgid "Search templates"
 msgstr ""
 
-#: includes/admin/templates.php:109
+#: includes/admin/templates.php:110
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/templates.php:112
+#: includes/admin/templates.php:113
 msgid "No live preview for this starter"
 msgstr ""
 
-#: includes/admin/templates.php:112
+#: includes/admin/templates.php:113
 msgid "No preview"
 msgstr ""
 
-#: includes/admin/templates.php:118
-#: assets/js/templates.js:95
+#: includes/admin/templates.php:119
+#: assets/js/templates.js:94
 msgid "Import"
 msgstr ""
 
-#: includes/admin/templates.php:131
+#: includes/admin/templates.php:132
 msgid "9 more starter sites with Sanctoria Pro"
 msgstr ""
 
-#: includes/admin/templates.php:132
+#: includes/admin/templates.php:133
 msgid "Agency, law firm, medical practice, real estate, fitness studio, wedding, photography, fashion shop and Catholic goods shop, built with the Pro widgets and sections."
 msgstr ""
 
-#: includes/admin/templates.php:135
+#: includes/admin/templates.php:136
 msgid "Learn about Pro"
 msgstr ""
 
-#: includes/admin/templates.php:140
+#: includes/admin/templates.php:141
 msgid "No templates match yet. More are on the way."
 msgstr ""
 
-#: includes/admin/templates.php:149
+#: includes/admin/templates.php:150
 msgid "Required plugins"
 msgstr ""
 
-#: includes/admin/templates.php:151
+#: includes/admin/templates.php:152
 msgid "What to import"
 msgstr ""
 
-#: includes/admin/templates.php:153
+#: includes/admin/templates.php:154
 msgid "Import options"
 msgstr ""
 
-#: includes/admin/templates.php:154
+#: includes/admin/templates.php:155
 msgid "Pages, images and sample content"
 msgstr ""
 
-#: includes/admin/templates.php:154
+#: includes/admin/templates.php:155
 msgid "(including sample products)"
 msgstr ""
 
-#: includes/admin/templates.php:155
+#: includes/admin/templates.php:156
 msgid "Customizer settings (colors, fonts, header and footer)"
 msgstr ""
 
-#: includes/admin/templates.php:156
+#: includes/admin/templates.php:157
 msgid "Elementor global colors and fonts (site kit)"
 msgstr ""
 
-#: includes/admin/templates.php:157
+#: includes/admin/templates.php:158
 msgid "Menu and footer widgets"
 msgstr ""
 
-#: includes/admin/templates.php:158
+#: includes/admin/templates.php:159
 msgid "Use the imported home page as the front page"
 msgstr ""
 
-#: includes/admin/templates.php:160
+#: includes/admin/templates.php:161
 msgid "Nothing you already have is deleted. Imported items are tagged so you can remove them later with one click."
 msgstr ""
 
-#: includes/admin/templates.php:163
+#: includes/admin/templates.php:164
 msgid "Import progress"
 msgstr ""
 
-#: includes/admin/templates.php:169
+#: includes/admin/templates.php:170
 msgid "Start import"
 msgstr ""
 
@@ -1794,16 +1791,12 @@ msgstr ""
 msgid "White Label"
 msgstr ""
 
-#: includes/admin/white-label-teaser.php:50
-msgid "Locked: included with Sanctoria Companion Pro."
-msgstr ""
-
-#: includes/admin/white-label-teaser.php:52
+#: includes/admin/white-label-teaser.php:48
 msgid "For client sites, Pro can rename the theme and the Sanctoria plugins, swap the theme screenshot, set a custom author and description, and hide Sanctoria branding, notices and this screen. Your client still gets every feature; they just will not see the Sanctoria name."
 msgstr ""
 
-#: includes/admin/white-label-teaser.php:53
-msgid "White label is a Pro setting. Nothing on this screen can be changed until Sanctoria Companion Pro is installed and a license is activated."
+#: includes/admin/white-label-teaser.php:49
+msgid "White label is a feature of the separate Sanctoria Companion Pro add-on. Nothing in this free plugin is limited by it."
 msgstr ""
 
 #: includes/class-sanctoria-companion-importer.php:38
@@ -1854,114 +1847,114 @@ msgstr ""
 msgid "The import was not started. Please start again."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:219
+#: includes/class-sanctoria-companion-importer.php:214
 msgid "Activate the Sanctoria theme before importing a starter site."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:222
+#: includes/class-sanctoria-companion-importer.php:217
 msgid "This starter site needs an active Pro license."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: includes/class-sanctoria-companion-importer.php:227
+#: includes/class-sanctoria-companion-importer.php:222
 #, php-format
 msgid "%s must be installed and active."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:232
+#: includes/class-sanctoria-companion-importer.php:227
 msgid "A starter site is already imported. Remove it first, then import another one."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:255
+#: includes/class-sanctoria-companion-importer.php:250
 msgid "Requirements met."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:280
-#: includes/class-sanctoria-companion-importer.php:402
+#: includes/class-sanctoria-companion-importer.php:275
+#: includes/class-sanctoria-companion-importer.php:407
 msgid "Skipped (content not selected)."
 msgstr ""
 
 #. translators: %d: number of images.
-#: includes/class-sanctoria-companion-importer.php:337
+#: includes/class-sanctoria-companion-importer.php:341
 #, php-format
 msgid "%d image imported."
 msgid_plural "%d images imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sanctoria-companion-importer.php:408
+#: includes/class-sanctoria-companion-importer.php:413
 msgid "Content already imported."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:443
+#: includes/class-sanctoria-companion-importer.php:448
 msgid "WooCommerce is not active, so products were skipped."
 msgstr ""
 
 #. translators: %d: number of pages.
-#: includes/class-sanctoria-companion-importer.php:560
+#: includes/class-sanctoria-companion-importer.php:565
 #, php-format
 msgid "%d page imported."
 msgid_plural "%d pages imported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sanctoria-companion-importer.php:743
-#: includes/class-sanctoria-companion-importer.php:807
-#: includes/class-sanctoria-companion-importer.php:876
+#: includes/class-sanctoria-companion-importer.php:748
+#: includes/class-sanctoria-companion-importer.php:812
+#: includes/class-sanctoria-companion-importer.php:881
 msgid "Skipped."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:749
+#: includes/class-sanctoria-companion-importer.php:754
 msgid "Settings already applied."
 msgstr ""
 
 #. translators: %d: number of settings.
-#: includes/class-sanctoria-companion-importer.php:758
+#: includes/class-sanctoria-companion-importer.php:763
 #, php-format
 msgid "%d setting applied."
 msgid_plural "%d settings applied."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sanctoria-companion-importer.php:813
+#: includes/class-sanctoria-companion-importer.php:818
 msgid "Global settings already applied."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:825
+#: includes/class-sanctoria-companion-importer.php:830
 msgid "The Elementor kit could not be found."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:845
+#: includes/class-sanctoria-companion-importer.php:850
 msgid "Global colors and fonts applied."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:908
+#: includes/class-sanctoria-companion-importer.php:913
 msgid "Widgets added to empty footer areas; areas that already had widgets were left as they were."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:908
+#: includes/class-sanctoria-companion-importer.php:913
 msgid "Footer widgets added."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:932
+#: includes/class-sanctoria-companion-importer.php:937
 msgid "Menu created and set as the primary menu."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:946
+#: includes/class-sanctoria-companion-importer.php:953
 msgid "Header and footer builder layout applied."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:950
+#: includes/class-sanctoria-companion-importer.php:957
 msgid "Nothing to add."
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:1012
+#: includes/class-sanctoria-companion-importer.php:1019
 #: includes/modules/post-types/portfolio-single.php:97
 #: includes/modules/post-types/post-types.php:25
 msgid "Portfolio"
 msgstr ""
 
-#: includes/class-sanctoria-companion-importer.php:1117
+#: includes/class-sanctoria-companion-importer.php:1125
 msgid "Import complete."
 msgstr ""
 
@@ -1989,102 +1982,102 @@ msgstr ""
 msgid "Loaded from Google (Elementor default; Sanctoria default turned off by a filter)"
 msgstr ""
 
-#: includes/header-footer/builder.php:57
+#: includes/header-footer/builder.php:61
 msgid "All screens"
 msgstr ""
 
-#: includes/header-footer/builder.php:88
+#: includes/header-footer/builder.php:105
 msgid "Same tab"
 msgstr ""
 
-#: includes/header-footer/builder.php:89
+#: includes/header-footer/builder.php:106
 msgid "New tab"
 msgstr ""
 
-#: includes/header-footer/builder.php:92
+#: includes/header-footer/builder.php:109
 msgid "Filled"
 msgstr ""
 
-#: includes/header-footer/builder.php:93
+#: includes/header-footer/builder.php:110
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:176
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:159
 msgid "Outline"
 msgstr ""
 
-#: includes/header-footer/builder.php:94
+#: includes/header-footer/builder.php:111
 msgid "Text link"
 msgstr ""
 
-#: includes/header-footer/builder.php:100
+#: includes/header-footer/builder.php:117
 msgid "Logo / site title"
 msgstr ""
 
-#: includes/header-footer/builder.php:103
+#: includes/header-footer/builder.php:120
 msgid "Uses the logo and site title from Appearance > Customize > Site Identity."
 msgstr ""
 
-#: includes/header-footer/builder.php:107
+#: includes/header-footer/builder.php:124
 msgid "Logo height (px)"
 msgstr ""
 
-#: includes/header-footer/builder.php:114
+#: includes/header-footer/builder.php:131
 msgid "Show tagline"
 msgstr ""
 
-#: includes/header-footer/builder.php:121
+#: includes/header-footer/builder.php:138
 msgid "Primary menu"
 msgstr ""
 
-#: includes/header-footer/builder.php:124
+#: includes/header-footer/builder.php:141
 msgid "The menu assigned to the Primary location. On phones it moves into the off-canvas menu."
 msgstr ""
 
-#: includes/header-footer/builder.php:129
+#: includes/header-footer/builder.php:146
 msgid "Secondary menu"
 msgstr ""
 
-#: includes/header-footer/builder.php:132
+#: includes/header-footer/builder.php:149
 msgid "The menu assigned to the Secondary location (handy for a top bar). One level deep."
 msgstr ""
 
-#: includes/header-footer/builder.php:137
+#: includes/header-footer/builder.php:154
 #: includes/header-footer/render.php:396
 msgid "Search"
 msgstr ""
 
-#: includes/header-footer/builder.php:143
-#: includes/header-footer/builder.php:188
-#: includes/header-footer/builder.php:219
+#: includes/header-footer/builder.php:160
+#: includes/header-footer/builder.php:205
+#: includes/header-footer/builder.php:236
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:170
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-animated-headline.php:89
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:156
 msgid "Style"
 msgstr ""
 
-#: includes/header-footer/builder.php:146
+#: includes/header-footer/builder.php:163
 msgid "Icon that opens a search field"
 msgstr ""
 
-#: includes/header-footer/builder.php:147
+#: includes/header-footer/builder.php:164
 msgid "Search field"
 msgstr ""
 
-#: includes/header-footer/builder.php:155
+#: includes/header-footer/builder.php:172
 msgid "Cart"
 msgstr ""
 
-#: includes/header-footer/builder.php:158
+#: includes/header-footer/builder.php:175
 msgid "WooCommerce cart with a live item count and the mini-cart panel."
 msgstr ""
 
 #. translators: %d: button number.
-#: includes/header-footer/builder.php:166
+#: includes/header-footer/builder.php:183
 #, php-format
 msgid "Button %d"
 msgstr ""
 
-#: includes/header-footer/builder.php:172
-#: includes/header-footer/builder.php:285
+#: includes/header-footer/builder.php:189
+#: includes/header-footer/builder.php:302
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:124
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:270
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:82
@@ -2097,11 +2090,11 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: includes/header-footer/builder.php:173
+#: includes/header-footer/builder.php:190
 msgid "Get in touch"
 msgstr ""
 
-#: includes/header-footer/builder.php:177
+#: includes/header-footer/builder.php:194
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:142
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:95
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-info-box.php:135
@@ -2109,70 +2102,70 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: includes/header-footer/builder.php:182
+#: includes/header-footer/builder.php:199
 msgid "Open in"
 msgstr ""
 
-#: includes/header-footer/builder.php:197
+#: includes/header-footer/builder.php:214
 msgid "Social icons"
 msgstr ""
 
-#: includes/header-footer/builder.php:200
+#: includes/header-footer/builder.php:217
 msgid "One set of links, usable in the header and the footer."
 msgstr ""
 
-#: includes/header-footer/builder.php:204
+#: includes/header-footer/builder.php:221
 msgid "Links"
 msgstr ""
 
-#: includes/header-footer/builder.php:222
+#: includes/header-footer/builder.php:239
 msgid "Icons only"
 msgstr ""
 
-#: includes/header-footer/builder.php:223
+#: includes/header-footer/builder.php:240
 msgid "Circles"
 msgstr ""
 
 #. translators: %d: block number.
-#: includes/header-footer/builder.php:237
+#: includes/header-footer/builder.php:254
 #, php-format
 msgid "Text / HTML %d"
 msgstr ""
 
-#: includes/header-footer/builder.php:240
+#: includes/header-footer/builder.php:257
 msgid "Text with basic HTML and shortcodes, for a phone number, a notice or an address."
 msgstr ""
 
-#: includes/header-footer/builder.php:244
+#: includes/header-footer/builder.php:261
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:91
 msgid "Content"
 msgstr ""
 
-#: includes/header-footer/builder.php:245
+#: includes/header-footer/builder.php:262
 msgid "A short line about your business, with an address or opening hours."
 msgstr ""
 
-#: includes/header-footer/builder.php:245
+#: includes/header-footer/builder.php:262
 msgid "Call us: (555) 010-0000"
 msgstr ""
 
-#: includes/header-footer/builder.php:253
+#: includes/header-footer/builder.php:270
 msgid "Dark mode switch"
 msgstr ""
 
-#: includes/header-footer/builder.php:256
+#: includes/header-footer/builder.php:273
 msgid "Shows when Theme Options > Dark mode is set to \"Toggle in header\"."
 msgstr ""
 
-#: includes/header-footer/builder.php:261
+#: includes/header-footer/builder.php:278
 msgid "Footer menu"
 msgstr ""
 
-#: includes/header-footer/builder.php:264
+#: includes/header-footer/builder.php:281
 msgid "The menu assigned to the Footer location. One level deep."
 msgstr ""
 
-#: includes/header-footer/builder.php:268
+#: includes/header-footer/builder.php:285
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:125
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-icon-list.php:124
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:130
@@ -2181,56 +2174,56 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
-#: includes/header-footer/builder.php:271
+#: includes/header-footer/builder.php:288
 msgid "In a row"
 msgstr ""
 
-#: includes/header-footer/builder.php:272
+#: includes/header-footer/builder.php:289
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-call-to-action.php:129
 msgid "Stacked"
 msgstr ""
 
-#: includes/header-footer/builder.php:279
+#: includes/header-footer/builder.php:296
 msgid "Copyright"
 msgstr ""
 
-#: includes/header-footer/builder.php:287
+#: includes/header-footer/builder.php:304
 msgid "Use {year} for the current year and {site} for the site name."
 msgstr ""
 
-#: includes/header-footer/builder.php:329
+#: includes/header-footer/builder.php:346
 msgid "Minimum height (px, 0 = auto)"
 msgstr ""
 
-#: includes/header-footer/builder.php:336
+#: includes/header-footer/builder.php:353
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-team-member.php:202
 msgid "Width"
 msgstr ""
 
-#: includes/header-footer/builder.php:339
+#: includes/header-footer/builder.php:356
 msgid "Contained"
 msgstr ""
 
-#: includes/header-footer/builder.php:340
+#: includes/header-footer/builder.php:357
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-tabs.php:148
 msgid "Full width"
 msgstr ""
 
-#: includes/header-footer/builder.php:345
+#: includes/header-footer/builder.php:362
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-alert.php:229
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-social-icons.php:251
 msgid "Background"
 msgstr ""
 
-#: includes/header-footer/builder.php:350
+#: includes/header-footer/builder.php:367
 msgid "Text and links"
 msgstr ""
 
-#: includes/header-footer/builder.php:355
+#: includes/header-footer/builder.php:372
 msgid "Hide on phones"
 msgstr ""
 
-#: includes/header-footer/builder.php:364
+#: includes/header-footer/builder.php:381
 #: includes/mega-menu.php:102
 #: includes/modules/elements/widgets/class-sanctoria-companion-widget-counter.php:136
 msgid "Columns"
@@ -3817,7 +3810,7 @@ msgid "Date"
 msgstr ""
 
 #: includes/modules/post-types/portfolio-single.php:114
-#: includes/modules/post-types/post-types.php:715
+#: includes/modules/post-types/post-types.php:722
 msgid "Project page gallery"
 msgstr ""
 
@@ -3826,12 +3819,12 @@ msgid "How a project page shows its featured image and gallery. A project can ch
 msgstr ""
 
 #: includes/modules/post-types/portfolio-single.php:119
-#: includes/modules/post-types/post-types.php:719
+#: includes/modules/post-types/post-types.php:726
 msgid "Grid"
 msgstr ""
 
 #: includes/modules/post-types/portfolio-single.php:120
-#: includes/modules/post-types/post-types.php:720
+#: includes/modules/post-types/post-types.php:727
 msgid "Slider"
 msgstr ""
 
@@ -4023,97 +4016,97 @@ msgstr ""
 msgid "Not featured"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:531
+#: includes/modules/post-types/post-types.php:538
 msgid "Portfolio base"
 msgstr ""
 
 #. translators: %s: example address.
-#: includes/modules/post-types/post-types.php:551
+#: includes/modules/post-types/post-types.php:558
 #, php-format
 msgid "Address of the Portfolio archive and projects, for example %s. Leave empty for \"portfolio\"."
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:553
+#: includes/modules/post-types/post-types.php:560
 msgid "Set in code with the sanctoria_portfolio_slug filter."
 msgstr ""
 
 #. translators: 1: page title, 2: address, 3: link to Settings > Permalinks.
-#: includes/modules/post-types/post-types.php:600
+#: includes/modules/post-types/post-types.php:607
 #, php-format
 msgid "The page \"%1$s\" uses the same address as the Portfolio archive (%2$s), so visitors see the archive instead of the page. Rename the page's slug or change the Portfolio base in %3$s."
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:603
+#: includes/modules/post-types/post-types.php:610
 msgid "Settings > Permalinks"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:666
-#: includes/modules/post-types/post-types.php:683
-#: includes/modules/post-types/post-types.php:703
+#: includes/modules/post-types/post-types.php:673
+#: includes/modules/post-types/post-types.php:690
+#: includes/modules/post-types/post-types.php:710
 msgid "Project gallery"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:684
+#: includes/modules/post-types/post-types.php:691
 msgid "Add to gallery"
 msgstr ""
 
 #. translators: %d: image position.
-#: includes/modules/post-types/post-types.php:686
+#: includes/modules/post-types/post-types.php:693
 #, php-format
 msgid "Image %d"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:688
+#: includes/modules/post-types/post-types.php:695
 msgid "Move earlier"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:689
+#: includes/modules/post-types/post-types.php:696
 msgid "Move later"
 msgstr ""
 
 #. translators: 1: image position, 2: number of images.
-#: includes/modules/post-types/post-types.php:691
+#: includes/modules/post-types/post-types.php:698
 #, php-format
 msgid "Moved to position %1$d of %2$d."
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:692
+#: includes/modules/post-types/post-types.php:699
 msgid "Image removed."
 msgstr ""
 
 #. translators: %d: number of images added.
-#: includes/modules/post-types/post-types.php:694
+#: includes/modules/post-types/post-types.php:701
 #, php-format
 msgid "%d images added."
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:695
+#: includes/modules/post-types/post-types.php:702
 msgid "All images removed."
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:696
-#: includes/modules/post-types/post-types.php:711
+#: includes/modules/post-types/post-types.php:703
+#: includes/modules/post-types/post-types.php:718
 msgid "Add images"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:697
-#: includes/modules/post-types/post-types.php:711
+#: includes/modules/post-types/post-types.php:704
+#: includes/modules/post-types/post-types.php:718
 msgid "Add more images"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:710
+#: includes/modules/post-types/post-types.php:717
 msgid "Shown with the featured image on the project page and in Portfolio Grid lightboxes. Drag images to reorder them, or focus an image and use the arrow keys; Delete removes it."
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:712
+#: includes/modules/post-types/post-types.php:719
 msgid "Remove all"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:718
+#: includes/modules/post-types/post-types.php:725
 msgid "Site default (Customizer)"
 msgstr ""
 
-#: includes/modules/post-types/post-types.php:721
+#: includes/modules/post-types/post-types.php:728
 msgid "Hide the gallery"
 msgstr ""
 
@@ -4234,19 +4227,19 @@ msgstr ""
 msgid "%d sections"
 msgstr ""
 
-#: includes/modules/sections/sections.php:398
+#: includes/modules/sections/sections.php:404
 msgid "You are not allowed to edit this page."
 msgstr ""
 
-#: includes/modules/sections/sections.php:403
+#: includes/modules/sections/sections.php:409
 msgid "Unknown section."
 msgstr ""
 
-#: includes/modules/sections/sections.php:409
+#: includes/modules/sections/sections.php:415
 msgid "This section needs an active Pro license."
 msgstr ""
 
-#: includes/modules/sections/sections.php:417
+#: includes/modules/sections/sections.php:423
 msgid "This section file is missing or damaged."
 msgstr ""
 
@@ -4699,19 +4692,19 @@ msgstr ""
 msgid "Next project:"
 msgstr ""
 
-#: assets/js/templates.js:58
+#: assets/js/templates.js:57
 msgid "The server returned an unexpected response."
 msgstr ""
 
-#: assets/js/templates.js:62
+#: assets/js/templates.js:61
 msgid "Something went wrong."
 msgstr ""
 
-#: assets/js/templates.js:132
+#: assets/js/templates.js:131
 msgid "Install and activate the required plugins first."
 msgstr ""
 
-#: assets/js/templates.js:222
+#: assets/js/templates.js:225
 msgid "Removing…"
 msgstr ""
 

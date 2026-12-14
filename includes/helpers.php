@@ -172,3 +172,33 @@ function sanctoria_companion_seo_plugin_name() {
 function sanctoria_companion_seo_plugin_active() {
 	return '' !== sanctoria_companion_seo_plugin_name();
 }
+
+/**
+ * Sanitize posted data recursively: keys with sanitize_key(), values as plain text.
+ *
+ * Objects and other non-scalar values are dropped. Nesting is limited to 8 levels.
+ *
+ * @param mixed $value Value (already unslashed).
+ * @param int   $depth Current depth.
+ * @return mixed
+ */
+function sanctoria_companion_sanitize_deep( $value, $depth = 0 ) {
+	if ( is_array( $value ) ) {
+		$out = array();
+		if ( $depth >= 8 ) {
+			return $out;
+		}
+		foreach ( $value as $key => $item ) {
+			$key = is_int( $key ) ? $key : sanitize_key( (string) $key );
+			if ( '' === $key ) {
+				continue;
+			}
+			$out[ $key ] = sanctoria_companion_sanitize_deep( $item, $depth + 1 );
+		}
+		return $out;
+	}
+	if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) ) {
+		return $value;
+	}
+	return is_string( $value ) ? sanitize_text_field( $value ) : '';
+}

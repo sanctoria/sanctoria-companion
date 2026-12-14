@@ -45,6 +45,7 @@ function sanctoria_companion_render_templates() {
 			'locked'   => $site['locked'],
 		);
 	}
+	wp_add_inline_script( 'sanctoria-companion-templates', 'window.sanctoriaCompanionSites = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	?>
 	<div class="wrap sc-wrap">
 		<?php sanctoria_companion_screen_header( __( 'Pre-made Website Templates', 'sanctoria-companion' ) ); ?>
@@ -171,7 +172,6 @@ function sanctoria_companion_render_templates() {
 					</footer>
 				</form>
 			</dialog>
-			<script type="application/json" id="sc-sites-data"><?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 		<?php endif; ?>
 	</div>
 	<?php

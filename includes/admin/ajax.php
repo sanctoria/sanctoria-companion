@@ -49,11 +49,11 @@ add_action( 'wp_ajax_sanctoria_companion_import', 'sanctoria_companion_ajax_impo
 function sanctoria_companion_ajax_remove() {
 	sanctoria_companion_ajax_guard();
 	$removed = Sanctoria_Companion_Importer::remove();
-	wp_send_json_success(
-		array(
-			/* translators: 1: posts, 2: terms, 3: menus. */
-			'message' => sprintf( __( 'Removed %1$d items, %2$d categories and %3$d menus.', 'sanctoria-companion' ), $removed['posts'], $removed['terms'], $removed['menus'] ),
-		)
-	);
+	/* translators: 1: posts, 2: terms, 3: menus. */
+	$message = sprintf( __( 'Removed %1$d items, %2$d categories and %3$d menus.', 'sanctoria-companion' ), $removed['posts'], $removed['terms'], $removed['menus'] );
+	if ( ! empty( $removed['kept'] ) ) {
+		$message .= ' ' . __( 'Settings you changed after the import, such as your header and footer layout, were kept as they are.', 'sanctoria-companion' );
+	}
+	wp_send_json_success( array( 'message' => $message ) );
 }
 add_action( 'wp_ajax_sanctoria_companion_remove', 'sanctoria_companion_ajax_remove' );

@@ -3,7 +3,7 @@
  * Plugin Name:       Sanctoria Companion – All-in-One Site Builder Toolkit
  * Plugin URI:        https://wordpress.org/plugins/sanctoria-companion/
  * Description:       Companion for the Sanctoria theme: a Sanctoria admin menu with dashboard, system status and a Speed check (Google PageSpeed Insights), one-click Elementor starter sites, recommended plugins, an icons manager for Elementor, a visual header and footer builder, mega menus, a post type builder, optional Portfolio, Team and Testimonials post types, and WP-CLI commands.
- * Version:           1.0.0
+ * Version:           1.0.2
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Sanctoria
@@ -20,12 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SANCTORIA_COMPANION_VERSION', '1.0.0' );
+define( 'SANCTORIA_COMPANION_VERSION', '1.0.2' );
 define( 'SANCTORIA_COMPANION_FILE', __FILE__ );
 define( 'SANCTORIA_COMPANION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SANCTORIA_COMPANION_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SANCTORIA_COMPANION_DIR . 'includes/helpers.php';
+require_once SANCTORIA_COMPANION_DIR . 'includes/migrations.php';
 require_once SANCTORIA_COMPANION_DIR . 'includes/modules.php';
 require_once SANCTORIA_COMPANION_DIR . 'includes/library.php';
 require_once SANCTORIA_COMPANION_DIR . 'includes/class-sanctoria-companion-importer.php';

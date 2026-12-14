@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $code Message code.
  */
 function sanctoria_companion_icons_redirect( $code ) {
-	wp_safe_redirect( sanctoria_companion_admin_url( 'icons', array( 'sc_msg' => $code ) ) );
+	wp_safe_redirect( sanctoria_companion_admin_url( 'icons', array( 'sanctoria_msg' => $code ) ) );
 	exit;
 }
 
@@ -108,9 +108,9 @@ function sanctoria_companion_icons_upload() {
 		sanctoria_companion_admin_url(
 			'icons',
 			array(
-				'sc_msg'   => 'uploaded',
-				'added'    => $added,
-				'rejected' => $rejected,
+				'sanctoria_msg' => 'uploaded',
+				'added'         => $added,
+				'rejected'      => $rejected,
 			)
 		)
 	);
@@ -167,7 +167,7 @@ function sanctoria_companion_render_icons() {
 	}
 	$sets = sanctoria_companion_icon_sets();
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Display-only message codes.
-	$msg      = isset( $_GET['sc_msg'] ) ? sanitize_key( wp_unslash( $_GET['sc_msg'] ) ) : '';
+	$msg      = isset( $_GET['sanctoria_msg'] ) ? sanitize_key( wp_unslash( $_GET['sanctoria_msg'] ) ) : '';
 	$added    = isset( $_GET['added'] ) ? absint( $_GET['added'] ) : 0;
 	$rejected = isset( $_GET['rejected'] ) ? absint( $_GET['rejected'] ) : 0;
 	// phpcs:enable

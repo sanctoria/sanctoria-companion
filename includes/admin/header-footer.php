@@ -37,7 +37,6 @@ function sanctoria_companion_hf_pro_teasers() {
 		return array();
 	}
 	return array(
-		__( 'Separate mobile header layout', 'sanctoria-companion' ),
 		__( 'Headers and footers built with Elementor, shown by conditions (pages, posts, archives, shop, specific IDs)', 'sanctoria-companion' ),
 		__( 'Per-page header and footer choice', 'sanctoria-companion' ),
 		__( 'Account, widget area, off-canvas button and Elementor template elements', 'sanctoria-companion' ),
@@ -85,14 +84,13 @@ function sanctoria_companion_hf_admin_assets( $hook ) {
 				'footer' => sanctoria_companion_hf_zones( 'footer' ),
 			),
 			'previewUrl' => home_url( '/' ),
-			'licenseUrl' => class_exists( 'Sanctoria_Pro_License' ) ? Sanctoria_Pro_License::admin_url() : '',
 			'i18n'       => array(
-				'rows'         => array(
+				'rows'        => array(
 					'top'    => __( 'Top row', 'sanctoria-companion' ),
 					'main'   => __( 'Main row', 'sanctoria-companion' ),
 					'bottom' => __( 'Bottom row', 'sanctoria-companion' ),
 				),
-				'zones'        => array(
+				'zones'       => array(
 					'start'  => __( 'Start', 'sanctoria-companion' ),
 					'center' => __( 'Center', 'sanctoria-companion' ),
 					'end'    => __( 'End', 'sanctoria-companion' ),
@@ -101,46 +99,44 @@ function sanctoria_companion_hf_admin_assets( $hook ) {
 					'c3'     => __( 'Column 3', 'sanctoria-companion' ),
 					'c4'     => __( 'Column 4', 'sanctoria-companion' ),
 				),
-				'add'          => __( 'Add element', 'sanctoria-companion' ),
+				'add'         => __( 'Add element', 'sanctoria-companion' ),
 				/* translators: %s: zone name, e.g. "Main row, End". */
-				'addTo'        => __( 'Add element to %s', 'sanctoria-companion' ),
-				'noneLeft'     => __( 'Every element is already placed.', 'sanctoria-companion' ),
-				'settings'     => __( 'Settings', 'sanctoria-companion' ),
+				'addTo'       => __( 'Add element to %s', 'sanctoria-companion' ),
+				'noneLeft'    => __( 'Every element is already placed.', 'sanctoria-companion' ),
+				'settings'    => __( 'Settings', 'sanctoria-companion' ),
 				/* translators: %s: element name. */
-				'settingsFor'  => __( '%s settings', 'sanctoria-companion' ),
+				'settingsFor' => __( '%s settings', 'sanctoria-companion' ),
 				/* translators: %s: element name. */
-				'remove'       => __( 'Remove %s', 'sanctoria-companion' ),
+				'remove'      => __( 'Remove %s', 'sanctoria-companion' ),
 				/* translators: %s: row name. */
-				'rowSettings'  => __( '%s settings', 'sanctoria-companion' ),
-				'close'        => __( 'Close', 'sanctoria-companion' ),
-				'done'         => __( 'Done', 'sanctoria-companion' ),
+				'rowSettings' => __( '%s settings', 'sanctoria-companion' ),
+				'close'       => __( 'Close', 'sanctoria-companion' ),
+				'done'        => __( 'Done', 'sanctoria-companion' ),
 				/* translators: 1: element name, 2: zone name. */
-				'moved'        => __( '%1$s moved to %2$s.', 'sanctoria-companion' ),
+				'moved'       => __( '%1$s moved to %2$s.', 'sanctoria-companion' ),
 				/* translators: 1: element name, 2: zone name. */
-				'added'        => __( '%1$s added to %2$s.', 'sanctoria-companion' ),
+				'added'       => __( '%1$s added to %2$s.', 'sanctoria-companion' ),
 				/* translators: %s: element name. */
-				'removed'      => __( '%s removed.', 'sanctoria-companion' ),
-				'moveHelp'     => __( 'Drag to move, or focus an element and use the left and right arrow keys.', 'sanctoria-companion' ),
-				'locked'       => __( 'Locked: activate your Sanctoria Pro license to edit. It keeps showing on your site.', 'sanctoria-companion' ),
-				'lockedDevice' => __( 'This layout is locked until a Pro license is activated. If one is saved, it keeps showing on your site.', 'sanctoria-companion' ),
-				'activate'     => __( 'Activate license', 'sanctoria-companion' ),
-				'pro'          => __( 'Pro', 'sanctoria-companion' ),
-				'network'      => __( 'Network', 'sanctoria-companion' ),
-				'url'          => __( 'Link, email or phone', 'sanctoria-companion' ),
-				'addLink'      => __( 'Add link', 'sanctoria-companion' ),
-				'removeLink'   => __( 'Remove link', 'sanctoria-companion' ),
-				'unsaved'      => __( 'You have unsaved changes.', 'sanctoria-companion' ),
-				'mobileAuto'   => __( 'On phones, menus move into the slide-in menu (opened by a menu button added to the main row), the center zone stays, and buttons hide on small screens.', 'sanctoria-companion' ),
-				'empty'        => __( 'Drop elements here', 'sanctoria-companion' ),
-				'areas'        => __( 'Area', 'sanctoria-companion' ),
-				'tabHeader'    => __( 'Header', 'sanctoria-companion' ),
-				'tabFooter'    => __( 'Footer', 'sanctoria-companion' ),
-				'useHeader'    => __( 'Use this builder for the site header', 'sanctoria-companion' ),
-				'useFooter'    => __( 'Use this builder for the site footer', 'sanctoria-companion' ),
-				'builderOn'    => __( 'On: visitors see this layout', 'sanctoria-companion' ),
-				'builderOff'   => __( 'Off: Theme Options layout is used', 'sanctoria-companion' ),
-				'devices'      => __( 'Layout for', 'sanctoria-companion' ),
-				'mobileEmpty'  => __( 'Leave the phone layout empty to use the desktop layout on phones too.', 'sanctoria-companion' ),
+				'removed'     => __( '%s removed.', 'sanctoria-companion' ),
+				'moveHelp'    => __( 'Drag to move, or focus an element and use the left and right arrow keys.', 'sanctoria-companion' ),
+				'locked'      => __( 'Locked: activate your Sanctoria Pro license to edit. It keeps showing on your site.', 'sanctoria-companion' ),
+				'pro'         => __( 'Pro', 'sanctoria-companion' ),
+				'network'     => __( 'Network', 'sanctoria-companion' ),
+				'url'         => __( 'Link, email or phone', 'sanctoria-companion' ),
+				'addLink'     => __( 'Add link', 'sanctoria-companion' ),
+				'removeLink'  => __( 'Remove link', 'sanctoria-companion' ),
+				'unsaved'     => __( 'You have unsaved changes.', 'sanctoria-companion' ),
+				'mobileAuto'  => __( 'On phones, menus move into the slide-in menu (opened by a menu button added to the main row), the center zone stays, and buttons hide on small screens.', 'sanctoria-companion' ),
+				'empty'       => __( 'Drop elements here', 'sanctoria-companion' ),
+				'areas'       => __( 'Area', 'sanctoria-companion' ),
+				'tabHeader'   => __( 'Header', 'sanctoria-companion' ),
+				'tabFooter'   => __( 'Footer', 'sanctoria-companion' ),
+				'useHeader'   => __( 'Use this builder for the site header', 'sanctoria-companion' ),
+				'useFooter'   => __( 'Use this builder for the site footer', 'sanctoria-companion' ),
+				'builderOn'   => __( 'On: visitors see this layout', 'sanctoria-companion' ),
+				'builderOff'  => __( 'Off: Theme Options layout is used', 'sanctoria-companion' ),
+				'devices'     => __( 'Layout for', 'sanctoria-companion' ),
+				'mobileEmpty' => __( 'Leave the phone layout empty to use the desktop layout on phones too.', 'sanctoria-companion' ),
 			),
 		)
 	);
@@ -223,7 +219,8 @@ function sanctoria_companion_hf_save() {
 		wp_die( esc_html__( 'You are not allowed to change the header and footer.', 'sanctoria-companion' ), 403 );
 	}
 	check_admin_referer( 'sanctoria_companion_hf_save' );
-	$raw = isset( $_POST['sanctoria_hf'] ) ? json_decode( wp_unslash( $_POST['sanctoria_hf'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, sanitized field by field below.
+	// Capability and nonce are checked above. The JSON is decoded, then sanitized against the builder schema.
+	$raw = isset( $_POST['sanctoria_hf'] ) ? sanctoria_companion_hf_decode_json( wp_unslash( $_POST['sanctoria_hf'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized field by field in sanctoria_companion_hf_sanitize().
 	update_option( SANCTORIA_COMPANION_HF_OPTION, sanctoria_companion_hf_sanitize( $raw ), true );
 	wp_safe_redirect( sanctoria_companion_admin_url( 'header-footer', array( 'updated' => 1 ) ) );
 	exit;

@@ -6,7 +6,7 @@ Sanctoria Companion – All-in-One Site Builder Toolkit is the free companion pl
 
 - WordPress 6.6 or later
 - PHP 7.4 or later
-- Tested up to WordPress 7.1
+- Tested up to WordPress 7.2
 - Intended to be used with the Sanctoria theme
 
 ## Installation

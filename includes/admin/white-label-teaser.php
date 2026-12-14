@@ -1,6 +1,6 @@
 <?php
 /**
- * White Label submenu: a labelled Pro upsell when Companion Pro is not active.
+ * White Label submenu: an information notice about the Pro add-on when it is not active.
  *
  * @package Sanctoria_Companion
  */
@@ -32,7 +32,7 @@ function sanctoria_companion_white_label_teaser_page( $pages ) {
 add_filter( 'sanctoria_companion_admin_pages', 'sanctoria_companion_white_label_teaser_page' );
 
 /**
- * Locked White Label upsell.
+ * White Label information notice (a Pro add-on feature, not part of this plugin).
  */
 function sanctoria_companion_render_white_label_teaser() {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -45,12 +45,8 @@ function sanctoria_companion_render_white_label_teaser() {
 			<span class="sc-badge sc-badge--pro"><?php esc_html_e( 'Pro', 'sanctoria-companion' ); ?></span>
 			<?php esc_html_e( 'White Label', 'sanctoria-companion' ); ?>
 		</h2>
-		<p class="sc-locked" style="margin:0 0 12px">
-			<span class="dashicons dashicons-lock" aria-hidden="true"></span>
-			<?php esc_html_e( 'Locked: included with Sanctoria Companion Pro.', 'sanctoria-companion' ); ?>
-		</p>
 		<p><?php esc_html_e( 'For client sites, Pro can rename the theme and the Sanctoria plugins, swap the theme screenshot, set a custom author and description, and hide Sanctoria branding, notices and this screen. Your client still gets every feature; they just will not see the Sanctoria name.', 'sanctoria-companion' ); ?></p>
-		<p><?php esc_html_e( 'White label is a Pro setting. Nothing on this screen can be changed until Sanctoria Companion Pro is installed and a license is activated.', 'sanctoria-companion' ); ?></p>
+		<p><?php esc_html_e( 'White label is a feature of the separate Sanctoria Companion Pro add-on. Nothing in this free plugin is limited by it.', 'sanctoria-companion' ); ?></p>
 	</div>
 	<?php
 }

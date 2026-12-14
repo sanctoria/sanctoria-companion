@@ -6,8 +6,7 @@
 	var __ = ( window.wp && wp.i18n && wp.i18n.__ ) || function ( s ) {
 		return s;
 	};
-	var dataEl = document.getElementById( 'sc-sites-data' );
-	var sites = dataEl ? JSON.parse( dataEl.textContent ) : {};
+	var sites = window.sanctoriaCompanionSites || {};
 	var cards = [].slice.call( document.querySelectorAll( '.sc-template' ) );
 	var empty = document.querySelector( '.sc-empty' );
 	var search = document.querySelector( '.sc-search__input' );
@@ -185,6 +184,10 @@
 			}
 			items[ i ].className = 'is-running';
 			post( { action: 'sanctoria_companion_import', site: current, step: cfg.steps[ i ].id, options: options } ).then( function ( data ) {
+				if ( data && data.more ) {
+					next(); // Same step again: it works through its items a few per request.
+					return;
+				}
 				items[ i ].className = 'is-done';
 				if ( data && data.message ) {
 					var note = document.createElement( 'span' );

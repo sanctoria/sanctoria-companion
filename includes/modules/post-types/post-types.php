@@ -86,7 +86,7 @@ function sanctoria_companion_register_post_types() {
 	}
 
 	register_taxonomy(
-		'portfolio_category',
+		'sanctoria_portfolio_cat',
 		array( 'sanctoria_portfolio' ),
 		array(
 			'labels'            => array(
@@ -154,7 +154,7 @@ add_action( 'init', 'sanctoria_companion_register_post_types' );
 
 /**
  * Archive templates: the theme wins when it has archive-{type}.php or
- * taxonomy-portfolio_category.php; otherwise the plugin's templates are used,
+ * taxonomy-sanctoria_portfolio_cat.php (or the older taxonomy-portfolio_category.php); otherwise the plugin's templates are used,
  * and they load the theme's header, footer and sidebar.
  *
  * @param string $template Template path.
@@ -168,7 +168,7 @@ function sanctoria_companion_archive_template( $template ) {
 		if ( ! locate_template( array( 'archive-' . $type . '.php' ) ) ) {
 			return SANCTORIA_COMPANION_DIR . 'templates/archive-cpt.php';
 		}
-	} elseif ( is_tax( 'portfolio_category' ) && ! locate_template( array( 'taxonomy-portfolio_category.php' ) ) ) {
+	} elseif ( is_tax( 'sanctoria_portfolio_cat' ) && ! locate_template( array( 'taxonomy-sanctoria_portfolio_cat.php', 'taxonomy-portfolio_category.php' ) ) ) {
 		return SANCTORIA_COMPANION_DIR . 'templates/archive-cpt.php';
 	}
 	return $template;
@@ -181,7 +181,7 @@ add_filter( 'template_include', 'sanctoria_companion_archive_template', 20 );
  * @param WP_Query $query Query.
  */
 function sanctoria_companion_archive_query( $query ) {
-	if ( ! is_admin() && $query->is_main_query() && ( $query->is_post_type_archive( array_keys( sanctoria_companion_post_types() ) ) || $query->is_tax( 'portfolio_category' ) ) ) {
+	if ( ! is_admin() && $query->is_main_query() && ( $query->is_post_type_archive( array_keys( sanctoria_companion_post_types() ) ) || $query->is_tax( 'sanctoria_portfolio_cat' ) ) ) {
 		$query->set( 'posts_per_page', (int) apply_filters( 'sanctoria_companion_archive_per_page', 12 ) );
 		if ( ! $query->is_post_type_archive( 'sanctoria_portfolio' ) && ! $query->is_tax() ) {
 			$query->set( 'orderby', 'menu_order date' );
@@ -207,7 +207,7 @@ function sanctoria_companion_grid_style() {
  * Register the grid stylesheet early so archives can enqueue it in the head.
  */
 function sanctoria_companion_maybe_enqueue_grid() {
-	if ( is_post_type_archive( array_keys( sanctoria_companion_post_types() ) ) || is_tax( 'portfolio_category' ) ) {
+	if ( is_post_type_archive( array_keys( sanctoria_companion_post_types() ) ) || is_tax( 'sanctoria_portfolio_cat' ) ) {
 		sanctoria_companion_grid_style();
 	}
 }
@@ -249,7 +249,7 @@ function sanctoria_companion_card( $post ) {
 			$html .= '<p class="sc-card__meta">' . esc_html( $role ) . '</p>';
 		}
 	} else {
-		$terms = get_the_terms( $post, 'portfolio_category' );
+		$terms = get_the_terms( $post, 'sanctoria_portfolio_cat' );
 		if ( $terms && ! is_wp_error( $terms ) ) {
 			$html .= '<p class="sc-card__meta">' . esc_html( implode( ', ', wp_list_pluck( $terms, 'name' ) ) ) . '</p>';
 		}
@@ -286,7 +286,7 @@ function sanctoria_companion_grid_shortcode( $type, $atts ) {
 	if ( 'sanctoria_portfolio' === $type && '' !== $atts['category'] ) {
 		$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Optional, bounded by limit.
 			array(
-				'taxonomy' => 'portfolio_category',
+				'taxonomy' => 'sanctoria_portfolio_cat',
 				'field'    => 'slug',
 				'terms'    => array_map( 'sanitize_title', explode( ',', $atts['category'] ) ),
 			),
@@ -474,14 +474,21 @@ add_action( 'manage_sanctoria_portfolio_posts_custom_column', 'sanctoria_compani
 
 /**
  * Projects list: narrow column.
+ *
+ * @param string $hook Admin page hook.
  */
-function sanctoria_companion_portfolio_column_css() {
+function sanctoria_companion_portfolio_column_css( $hook ) {
+	if ( 'edit.php' !== $hook ) {
+		return;
+	}
 	$screen = get_current_screen();
 	if ( $screen && 'edit-sanctoria_portfolio' === $screen->id ) {
-		echo '<style>.column-sanctoria_featured{width:5.5em;text-align:center}</style>';
+		wp_register_style( 'sanctoria-companion-portfolio-list', false, array(), SANCTORIA_COMPANION_VERSION );
+		wp_enqueue_style( 'sanctoria-companion-portfolio-list' );
+		wp_add_inline_style( 'sanctoria-companion-portfolio-list', '.column-sanctoria_featured{width:5.5em;text-align:center}' );
 	}
 }
-add_action( 'admin_head', 'sanctoria_companion_portfolio_column_css' );
+add_action( 'admin_enqueue_scripts', 'sanctoria_companion_portfolio_column_css' );
 
 /**
  * Portfolio address base (archive and single projects). Default "portfolio";

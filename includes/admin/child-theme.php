@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function sanctoria_companion_child_theme_admin_page( $pages ) {
 	$pages['sanctoria-child-theme'] = array(
 		'title'      => __( 'Child Theme', 'sanctoria-companion' ),
-		'capability' => 'switch_themes',
+		'capability' => 'install_themes',
 		'callback'   => 'sanctoria_companion_render_child_theme',
 		'theme_only' => true,
 		'position'   => 70,
@@ -26,6 +26,15 @@ function sanctoria_companion_child_theme_admin_page( $pages ) {
 	return $pages;
 }
 add_filter( 'sanctoria_companion_admin_pages', 'sanctoria_companion_child_theme_admin_page' );
+
+/**
+ * Whether the current user may create or download a child theme (adds a theme to the site).
+ *
+ * @return bool
+ */
+function sanctoria_companion_child_theme_can() {
+	return current_user_can( 'install_themes' ) && current_user_can( 'switch_themes' );
+}
 
 /**
  * Path to the bundled Sanctoria Child starter files.
@@ -60,7 +69,7 @@ add_action( 'admin_enqueue_scripts', 'sanctoria_companion_child_theme_assets' );
  * Render the Child Theme screen.
  */
 function sanctoria_companion_render_child_theme() {
-	if ( ! current_user_can( 'switch_themes' ) ) {
+	if ( ! sanctoria_companion_child_theme_can() ) {
 		return;
 	}
 	if ( ! sanctoria_companion_theme_active() ) {
@@ -81,13 +90,18 @@ function sanctoria_companion_render_child_theme() {
 	sanctoria_companion_screen_header( __( 'Child Theme', 'sanctoria-companion' ) );
 	?>
 	<?php if ( is_array( $notice ) && ! empty( $notice['message'] ) ) : ?>
-		<div class="notice notice-<?php echo 'ok' === $notice['type'] ? 'success' : 'error'; ?> is-dismissible"><p><?php echo esc_html( $notice['message'] ); ?></p></div>
+		<div class="notice notice-<?php echo 'ok' === $notice['type'] ? 'success' : 'error'; ?> is-dismissible">
+			<p><?php echo esc_html( $notice['message'] ); ?></p>
+			<?php if ( ! empty( $notice['link'] ) ) : ?>
+				<p><a class="button button-primary" href="<?php echo esc_url( $notice['link'] ); ?>"><?php esc_html_e( 'Go to Appearance > Themes', 'sanctoria-companion' ); ?></a></p>
+			<?php endif; ?>
+		</div>
 	<?php endif; ?>
 
 	<div class="sc-card" style="max-width:720px;margin-bottom:20px">
 		<h2><?php esc_html_e( 'Do you need a child theme?', 'sanctoria-companion' ); ?></h2>
 		<p><?php esc_html_e( 'Most sites do not. Colors, fonts, layouts, the header and the footer are all changed in the Customizer, in Header & Footer, or in Elementor. Those settings are stored in the database and are kept when the theme is updated. You only need a child theme if you want to add your own CSS or PHP files that should survive those updates.', 'sanctoria-companion' ); ?></p>
-		<p><?php esc_html_e( 'A child theme is a small extra theme that uses Sanctoria underneath. WordPress loads your files from the child, and everything else from Sanctoria. After it is created, this site will switch to the child automatically and will look the same as it does now: your Customizer settings, menus and widgets are copied over.', 'sanctoria-companion' ); ?></p>
+		<p><?php esc_html_e( 'A child theme is a small extra theme that uses Sanctoria underneath. WordPress loads your files from the child, and everything else from Sanctoria. After it is created, it appears under Appearance > Themes and you activate it yourself. Your Customizer settings are copied to it, so the site looks the same once you do.', 'sanctoria-companion' ); ?></p>
 		<?php if ( $is_child ) : ?>
 			<p class="sc-muted">
 				<?php
@@ -124,7 +138,7 @@ function sanctoria_companion_render_child_theme() {
 					</td>
 				</tr>
 			</table>
-			<?php submit_button( __( 'Create and activate child theme', 'sanctoria-companion' ) ); ?>
+			<?php submit_button( __( 'Create child theme', 'sanctoria-companion' ) ); ?>
 		</form>
 	</div>
 
@@ -145,13 +159,15 @@ function sanctoria_companion_render_child_theme() {
  *
  * @param string $type    ok or error.
  * @param string $message Message.
+ * @param string $link    Optional URL for a button under the message.
  */
-function sanctoria_companion_child_theme_notice( $type, $message ) {
+function sanctoria_companion_child_theme_notice( $type, $message, $link = '' ) {
 	set_transient(
 		'sanctoria_companion_child_notice_' . get_current_user_id(),
 		array(
 			'type'    => $type,
 			'message' => $message,
+			'link'    => $link,
 		),
 		60
 	);
@@ -227,7 +243,7 @@ function sanctoria_companion_child_theme_filesystem() {
  * Handle child theme creation.
  */
 function sanctoria_companion_handle_create_child() {
-	if ( ! current_user_can( 'switch_themes' ) ) {
+	if ( ! sanctoria_companion_child_theme_can() ) {
 		wp_die( esc_html__( 'You are not allowed to create a child theme.', 'sanctoria-companion' ), 403 );
 	}
 	check_admin_referer( 'sanctoria_companion_create_child' );
@@ -324,10 +340,8 @@ function sanctoria_companion_handle_create_child() {
 		update_option( 'theme_mods_' . $slug, array_merge( $parent_mods, is_array( $child_mods ) ? $child_mods : array() ) );
 	}
 
-	switch_theme( $slug );
-
 	/* translators: %s: child theme name. */
-	sanctoria_companion_child_theme_notice( 'ok', sprintf( __( '“%s” is now the active theme. Your Customizer settings, menus and widgets were copied across, so the site should look the same. Add your own CSS in the child’s style.css, or PHP in functions.php.', 'sanctoria-companion' ), $name ) );
+	sanctoria_companion_child_theme_notice( 'ok', sprintf( __( '“%s” was created. It is not active yet: activate it under Appearance > Themes when you are ready. Your Customizer settings were copied to it, so the site should look the same. Add your own CSS in the child’s style.css, or PHP in functions.php.', 'sanctoria-companion' ), $name ), admin_url( 'themes.php' ) );
 	sanctoria_companion_child_theme_redirect();
 }
 add_action( 'admin_post_sanctoria_companion_create_child', 'sanctoria_companion_handle_create_child' );
@@ -336,7 +350,7 @@ add_action( 'admin_post_sanctoria_companion_create_child', 'sanctoria_companion_
  * Stream the official Sanctoria Child zip.
  */
 function sanctoria_companion_handle_download_child() {
-	if ( ! current_user_can( 'switch_themes' ) ) {
+	if ( ! sanctoria_companion_child_theme_can() ) {
 		wp_die( esc_html__( 'You are not allowed to download this file.', 'sanctoria-companion' ), 403 );
 	}
 	check_admin_referer( 'sanctoria_companion_download_child' );

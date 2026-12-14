@@ -2,9 +2,9 @@
 Contributors: sanctoria
 Tags: starter sites, elementor, portfolio, demo import, theme dashboard
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Sanctoria Companion adds the parts that a WordPress.org theme is not allowed to 
 
 * A top-level Sanctoria admin menu with a Dashboard (getting started, Customizer shortcuts, system summary and a Modules tab), Theme Options, Pre-made Templates, Recommended Plugins, Icons Manager, Post Type Builder, Speed check and System Status.
 * Speed check (Sanctoria > Speed check) runs Google PageSpeed Insights on a URL on your site, for mobile and desktop. Results come from Google (Lighthouse lab data and, when available, Chrome UX Report field data). A free Google API key is required; the key is never shown in full after it is saved. Results are cached, and the tested URL is sent to Google when you run a test.
-* Header & Footer Builder: build the header and footer from rows and elements (logo, menus, search, cart, buttons, social icons, text/HTML, dark mode switch, footer menu, copyright) with drag and drop or the keyboard. While it is off, the theme's Customizer header and footer are used.
+* Header & Footer Builder: build the header and footer from rows and elements (logo, menus, search, cart, buttons, social icons, text/HTML, dark mode switch, footer menu, copyright) with drag and drop or the keyboard. The header has its own Desktop and Phone layouts, both free; leave the Phone layout empty to use the desktop layout on phones. While it is off, the theme's Customizer header and footer are used.
 * Mega menus: turn any top-level menu item into a 2 to 6 column panel with column headings and link descriptions, and add Icons Manager icons to menu items.
 * Pre-made Templates: filter by Elementor, Shop or Single Page, search, preview and import. The import window checks required plugins, lets you choose what to import (content, Customizer settings, Elementor global colors and fonts, menu and widgets, front page) and shows progress.
 * Six starter sites built with free Elementor widgets and flexbox containers: Business, Shop (with eight sample WooCommerce products), Portfolio, Church and Parish, Nonprofit, and Restaurant.
@@ -32,7 +32,7 @@ Modules can be switched off on Sanctoria > Dashboard > Modules. White label mode
 
 = For developers =
 
-Hooks for add-ons: `sanctoria_companion_loaded`, `sanctoria_companion_admin_pages`, `sanctoria_companion_admin_menu`, `sanctoria_companion_dashboard_tabs`, `sanctoria_companion_dashboard_cards`, `sanctoria_companion_modules`, `sanctoria_companion_module_definitions`, `sanctoria_companion_library_sources`, `sanctoria_companion_starter_sites`, `sanctoria_companion_site_unlocked` (Pro starter sites), `sanctoria_companion_template_categories`, `sanctoria_companion_import_steps`, `sanctoria_companion_import_step_{step}`, `sanctoria_companion_after_import`, `sanctoria_companion_after_remove`, `sanctoria_companion_status_rows`, `sanctoria_companion_customize_register`, `sanctoria_companion_elementor_categories`, `sanctoria_companion_register_elementor_widgets`, `sanctoria_companion_cli_register`, `sanctoria_companion_recommended_plugins`, `sanctoria_companion_icon_sets`, `sanctoria_companion_ptb_post_type_args`, `sanctoria_companion_ptb_taxonomy_args`, `sanctoria_companion_preview_url`.
+Hooks for add-ons: `sanctoria_companion_loaded`, `sanctoria_companion_admin_pages`, `sanctoria_companion_admin_menu`, `sanctoria_companion_dashboard_tabs`, `sanctoria_companion_dashboard_cards`, `sanctoria_companion_modules`, `sanctoria_companion_module_definitions`, `sanctoria_companion_library_sources`, `sanctoria_companion_starter_sites`, `sanctoria_companion_site_unlocked` (Pro starter sites). `sanctoria_companion_template_categories`, `sanctoria_companion_import_steps`, `sanctoria_companion_import_step_{step}`, `sanctoria_companion_after_import`, `sanctoria_companion_after_remove`, `sanctoria_companion_status_rows`, `sanctoria_companion_customize_register`, `sanctoria_companion_elementor_categories`, `sanctoria_companion_register_elementor_widgets`, `sanctoria_companion_cli_register`, `sanctoria_companion_recommended_plugins`, `sanctoria_companion_icon_sets`, `sanctoria_companion_ptb_post_type_args`, `sanctoria_companion_ptb_taxonomy_args`, `sanctoria_companion_preview_url`.
 
 == Installation ==
 
@@ -57,7 +57,59 @@ Speed check (Sanctoria > Speed check) runs Google PageSpeed Insights on a URL on
 
 Not by default. While Elementor's "Google Fonts" setting (Elementor > Settings > Advanced) has never been saved, Sanctoria Companion makes its default "Disable", so pages make no requests to fonts.googleapis.com. If you choose "Enable" there, your choice is kept. Developers can keep Elementor's own default with `add_filter( 'sanctoria_companion_disable_elementor_google_fonts', '__return_false' );`. Sanctoria > System Status shows the current state.
 
+== External services ==
+
+Sanctoria Companion connects to the services below. Nothing is sent to them until the action described happens, and the plugin sends no data to Sanctoria.
+
+= Google PageSpeed Insights API (Speed check) =
+
+Used by Sanctoria > Speed check to test a page of your own site.
+
+* What is sent: the URL of the page being tested (the home page by default, or another URL on your site that an administrator enters), the test strategy (mobile or desktop), and the Google API key that the administrator saved on the Speed check screen. Your server's IP address is visible to Google as with any request.
+* When: only when an administrator runs a speed check (mobile and desktop are requested together). Nothing is sent on a schedule or when the screen is just opened. Results are cached for six hours.
+* Why: Google runs the test and returns the scores, lab metrics and field data that the screen shows.
+* Service: Google PageSpeed Insights API (www.googleapis.com/pagespeedonline). Google APIs Terms of Service: https://developers.google.com/terms . Google Privacy Policy: https://policies.google.com/privacy
+
+= OpenStreetMap (Map widget for Elementor) =
+
+Used only on pages where you place the Sanctoria Map widget.
+
+* What is sent: your visitor's browser loads the map frame from www.openstreetmap.org, so OpenStreetMap receives the visitor's IP address and browser details, and the map position (coordinates and zoom) that you set in the widget.
+* When: by default only after the visitor clicks "Load map". If you set the widget to load the map "Right away", it loads when the page opens.
+* Why: to display the map.
+* Service: OpenStreetMap Foundation. Terms of Use: https://osmfoundation.org/wiki/Terms_of_Use . Privacy Policy: https://osmfoundation.org/wiki/Privacy_Policy
+
+= WordPress.org plugin directory (Recommended Plugins) =
+
+Used by Sanctoria > Recommended Plugins to show the latest version of a suggested plugin and to install or update it.
+
+* What is sent: the plugin slug, through WordPress's own plugins_api() function (the same request the Plugins > Add New screen makes). WordPress adds its usual request details, such as the WordPress version and site URL.
+* When: when an administrator opens Recommended Plugins (version lookups, cached for 12 hours) or installs or updates a plugin from it.
+* Why: to list versions and download the plugin from WordPress.org.
+* Service: WordPress.org. Privacy Policy: https://wordpress.org/about/privacy/
+
+The Preview buttons on Pre-made Templates, and links to sanctoria.com, only open a page in a new browser tab when you click them. The plugin makes no request to those pages.
+
 == Changelog ==
+
+= 1.0.2 =
+* Fix: the one-time Portfolio category migration (from `portfolio_category` to `sanctoria_portfolio_cat`) now moves only terms that Sanctoria Portfolio projects use and that no other post type uses, plus the menu items that link to exactly those terms. It does nothing when another plugin or the theme registers `portfolio_category`, does nothing on a new install, runs only for an administrator in the dashboard (late on init, after every plugin has registered its taxonomies), and never on a visitor's request. The cached library image meta key is likewise moved only on this plugin's imported attachments.
+* Fix: removing an imported starter site restores the previous header and footer layout (and the wishlist page setting) only if it is still exactly what the import saved. If you changed it after the import, your version is kept and the removal message says so.
+* Changed: the starter-site importer adds images a few at a time per request instead of raising PHP's time limit.
+* Fix: the admin header icon is printed through wp_kses(), and an admin style rule is scoped to the plugin's own screens.
+* Tested with WordPress 7.2.
+
+= 1.0.1 =
+* Changed: the header builder's separate Phone layout is part of the free plugin (it was reserved for Pro). Nothing in this plugin is locked, disabled or limited by a license; Sanctoria Companion Pro is a separate add-on and the Pro notices here are plain information.
+* Changed: the White Label screen shown when Pro is not installed is now an information notice and no longer says "Locked".
+* Changed: the Portfolio category taxonomy is now `sanctoria_portfolio_cat` (was `portfolio_category`). The address stays /portfolio-category/. Existing categories are moved over automatically once, with a one-time rewrite flush. If a theme or code of yours uses the old name, update it; a theme file named taxonomy-portfolio_category.php is still honored.
+* Changed: prefixed the remaining short names: the Shop filter URL parameters (`sanctoria_cat`, `sanctoria_stock`), admin screen parameters and the cached library image meta key (moved automatically).
+* Changed: the Sanctoria admin menu sits below the core menu items (position 61) instead of position 3.
+* Changed: the child theme generator needs both the install_themes and switch_themes capabilities, no longer activates the new theme, and shows a link to Appearance > Themes so you can activate it yourself.
+* Security: the header & footer builder, its live preview and mega menu fields sanitize posted data before use, and only sanitized values reach the `sanctoria_companion_mega_save` and `sanctoria_companion_hf_sanitize` filters.
+* Fix: admin styles for the menu screen and the Portfolio list use the WordPress style queue, and the Templates screen data uses wp_add_inline_script(), instead of printing style and script tags.
+* Fix: removed unnecessary loading of WordPress admin files (misc.php, file.php, media.php); the files that are still needed load only when missing.
+* Added: an External services section in this readme (Google PageSpeed Insights, OpenStreetMap and the WordPress.org plugin directory).
 
 = 1.0.0 =
 * First 1.0 release. Same features as 0.11.9.
@@ -187,6 +239,12 @@ Not by default. While Elementor's "Google Fonts" setting (Elementor > Settings >
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Safer one-time Portfolio category migration and demo removal that keeps header and footer changes you made after an import. Safe to update.
+
+= 1.0.1 =
+The header builder's Phone layout is now free, Portfolio categories move to a prefixed taxonomy automatically, and the child theme generator no longer switches your theme. Safe to update.
 
 = 1.0.0 =
 First 1.0 release of Sanctoria Companion. Same features as 0.11.9; safe to update.

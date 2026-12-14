@@ -256,15 +256,21 @@ function sanctoria_companion_sections_image( $rel ) {
 				'post_status'    => 'inherit',
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
-				'meta_key'       => '_sce_library_image', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Runs only when a section is inserted.
+				'meta_key'       => '_sanctoria_library_image', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Runs only when a section is inserted.
 				'meta_value'     => $rel, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Same.
 			)
 		);
 		$id    = $found ? (int) $found[0] : 0;
 		if ( ! $id ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			require_once ABSPATH . 'wp-admin/includes/media.php';
-			require_once ABSPATH . 'wp-admin/includes/image.php';
+			if ( ! function_exists( 'wp_tempnam' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
+			if ( ! function_exists( 'media_handle_sideload' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/media.php';
+			}
+			if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+			}
 			$tmp = wp_tempnam( basename( $path ) );
 			if ( $tmp && copy( $path, $tmp ) ) {
 				$new = media_handle_sideload(
@@ -278,7 +284,7 @@ function sanctoria_companion_sections_image( $rel ) {
 					wp_delete_file( $tmp );
 				} else {
 					$id = (int) $new;
-					update_post_meta( $id, '_sce_library_image', $rel );
+					update_post_meta( $id, '_sanctoria_library_image', $rel );
 				}
 			}
 		}

@@ -213,8 +213,8 @@ function sanctoria_companion_plugin_row_url( $action, $slug ) {
 		sanctoria_companion_admin_url(
 			'plugins',
 			array(
-				'sc_action' => $action,
-				'plugin'    => $slug,
+				'sanctoria_action' => $action,
+				'plugin'           => $slug,
 			)
 		),
 		'sanctoria_companion_plugin_' . $action . '_' . $slug
@@ -231,12 +231,12 @@ function sanctoria_companion_plugins_handle_actions() {
 	}
 	$action = '';
 	$slugs  = array();
-	if ( isset( $_GET['sc_action'], $_GET['plugin'] ) ) {
-		$action = sanitize_key( wp_unslash( $_GET['sc_action'] ) );
+	if ( isset( $_GET['sanctoria_action'], $_GET['plugin'] ) ) {
+		$action = sanitize_key( wp_unslash( $_GET['sanctoria_action'] ) );
 		$slug   = sanitize_key( wp_unslash( $_GET['plugin'] ) );
 		check_admin_referer( 'sanctoria_companion_plugin_' . $action . '_' . $slug );
 		$slugs = array( $slug );
-	} elseif ( isset( $_POST['sc_plugins'] ) ) {
+	} elseif ( isset( $_POST['sanctoria_plugins'] ) ) {
 		// Bulk action values are prefixed (sc-install) so other plugins' request sniffing
 		// for core's "activate" action does not trigger on this form.
 		$bulk = isset( $_POST['action'] ) && '-1' !== $_POST['action'] ? sanitize_key( wp_unslash( $_POST['action'] ) ) : ( isset( $_POST['action2'] ) ? sanitize_key( wp_unslash( $_POST['action2'] ) ) : '' );
@@ -245,7 +245,7 @@ function sanctoria_companion_plugins_handle_actions() {
 		}
 		check_admin_referer( 'bulk-sanctoria-plugins' );
 		$action = substr( $bulk, 3 );
-		$slugs  = array_map( 'sanitize_key', (array) wp_unslash( $_POST['sc_plugins'] ) );
+		$slugs  = array_map( 'sanitize_key', (array) wp_unslash( $_POST['sanctoria_plugins'] ) );
 	}
 	// phpcs:enable
 	if ( ! $action || ! $slugs ) {
@@ -262,7 +262,7 @@ function sanctoria_companion_plugins_handle_actions() {
 
 	$results = sanctoria_companion_plugins_run( $action, $slugs );
 	set_transient( 'sanctoria_companion_plugin_results_' . get_current_user_id(), $results, 120 );
-	wp_safe_redirect( sanctoria_companion_admin_url( 'plugins', array( 'sc_done' => 1 ) ) );
+	wp_safe_redirect( sanctoria_companion_admin_url( 'plugins', array( 'sanctoria_done' => 1 ) ) );
 	exit;
 }
 add_action( 'admin_init', 'sanctoria_companion_plugins_handle_actions' );
@@ -275,11 +275,19 @@ add_action( 'admin_init', 'sanctoria_companion_plugins_handle_actions' );
  * @return array List of array( type, message ).
  */
 function sanctoria_companion_plugins_run( $action, $slugs ) {
-	require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/misc.php';
-	require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+	// Load only what is missing (these files are normally loaded already on admin screens).
+	if ( ! function_exists( 'activate_plugin' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+	if ( ! function_exists( 'WP_Filesystem' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+	}
+	if ( ! function_exists( 'plugins_api' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+	}
+	if ( ! class_exists( 'Plugin_Upgrader' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+	}
 
 	$all     = sanctoria_companion_recommended_plugins();
 	$results = array();
